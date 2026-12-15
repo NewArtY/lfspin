@@ -1,0 +1,74 @@
+0. observed orders of the deposited Table II data (end of pulse)
+  deposit: lab-time RK4, end of pulse                        fitted order  4.824 (5 pts) | pairwise:  4.95  4.92  4.86  4.49  3.88  2.52 -2.72  1.76
+  deposit: light-front RK4, end of pulse                     fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  4.88  3.43  0.60  0.61
+  deposit: Boris-BMT, end of pulse                           fitted order  2.154 (9 pts) | pairwise:  3.08  0.26  1.95  3.28  2.45  2.02  2.00  2.00
+  deposit: Higuera-Cary-BMT, end of pulse                    fitted order  1.998 (9 pts) | pairwise:  1.98  2.00  2.00  2.00  2.00  2.00  2.00  2.00
+1. light-front RK4, surfing electron: end of pulse vs whole trajectory (exact reference)
+  light-front, surfing: end of pulse                         fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  5.09  3.71  2.01 -2.39
+  light-front, surfing: max over trajectory                  fitted order  4.356 (5 pts) | pairwise:  4.91  4.83  3.82  3.89  3.95  3.56  1.25 -0.73
+     (end-of-pulse errors agree with the deposited column to 5.5e-04 relative for the first 5 step counts; the deposit used a DOP853 reference, here the reference is exact)
+2. light-front RK4, electron initially at rest
+  light-front, at rest: end of pulse                         fitted order  4.994 (4 pts) | pairwise:  4.99  5.00  5.00  5.00  5.00  5.03  3.43 -0.97
+  light-front, at rest: max over trajectory                  fitted order  4.012 (5 pts) | pairwise:  4.06  4.00  4.00  4.00  4.00  4.00  3.98  3.22
+3. controls for the end-point order (light-front RK4, surfing electron)
+  stop at eta = 0.5 T (inside the pulse): end point          fitted order  3.199 (4 pts) | pairwise:  2.15  3.53  3.81  3.92  3.55  1.17 -0.63  0.71
+  stop at eta = 0.7 T (inside the pulse): end point          fitted order  5.164 (4 pts) | pairwise:  5.06  5.13  5.31  5.87  4.08  0.53  0.02 -1.36
+  non-integer N = 2.5: end of pulse                          fitted order  4.995 (5 pts) | pairwise:  4.98  5.00  5.00  5.00  5.00  5.06 -0.18 -0.21
+  CEP = 0.0000: end of pulse                                 fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  4.86  5.11  2.00 -3.86
+  CEP = 1.5708: end of pulse                                 fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  5.08  4.51 -1.84  1.36
+  N = 3: end of pulse                                        fitted order  4.993 (5 pts) | pairwise:  4.98  4.99  5.00  5.00  4.99  5.57 -0.06  2.72
+  anomaly a_e = 0.0: end of pulse                            fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  5.00  5.18  1.93  2.60
+  anomaly a_e = 0.0, at rest: end of pulse                   fitted order  4.994 (4 pts) | pairwise:  4.99  5.00  5.00  5.00  5.00  5.01  2.18  0.56
+  anomaly a_e = 0.05: end of pulse                           fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  5.01  3.69 -0.44  0.64
+  anomaly a_e = 0.05, at rest: end of pulse                  fitted order  4.995 (4 pts) | pairwise:  4.99  5.00  5.00  5.00  5.00  4.97  4.33 -2.17
+  anomaly a_e = 0.3: end of pulse                            fitted order  4.998 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  5.00  4.74  0.05 -2.59
+  anomaly a_e = 0.3, at rest: end of pulse                   fitted order  4.841 (5 pts) | pairwise:  4.99  5.00  5.00  4.22  4.00  4.00  4.44  1.21
+4. laboratory-time RK4, surfing electron: end of pulse vs whole trajectory
+  lab-time, surfing: end of pulse (exact end state)          fitted order  4.821 (5 pts) | pairwise:  4.95  4.92  4.86  4.47  4.00  3.56
+  lab-time, surfing: max over trajectory (DOP853 ref.)       fitted order  3.971 (6 pts) | pairwise:  4.06  3.94  3.94  3.97  3.98  4.05
+     (the DOP853 laboratory-time reference itself is accurate to 3.9e-14 at the end of the pulse)
+4b. roundoff floor of the laboratory-time scheme: phase formed as t - z vs phase carried as a variable
+   n =  2048: end-of-pulse error with eta = t - z: 8.98e-14;  with eta integrated: 7.41e-14  (eta(t1) - T = +5.3e-12)
+   n =  4096: end-of-pulse error with eta = t - z: 9.75e-14;  with eta integrated: 1.39e-14  (eta(t1) - T = +3.0e-13)
+   n =  8192: end-of-pulse error with eta = t - z: 1.68e-13;  with eta integrated: 1.59e-13  (eta(t1) - T = +1.3e-13)
+     machine epsilon x t1 = 5.8e-13
+4c. offset test: the same laboratory-time RK4 with t and z both shifted by a constant C
+   C =   0.0e+00: errors 8.98e-14 9.75e-14 1.68e-13   eps (C + t1) = 5.8e-13   median error / [eps (C + t1)] = 0.17
+   C =   1.0e+04: errors 3.54e-13 7.95e-13 1.04e-12   eps (C + t1) = 2.8e-12   median error / [eps (C + t1)] = 0.28
+   C =   1.0e+05: errors 1.63e-12 2.41e-13 8.81e-12   eps (C + t1) = 2.3e-11   median error / [eps (C + t1)] = 0.07
+   C =   1.0e+06: errors 4.59e-11 3.69e-11 4.21e-11   eps (C + t1) = 2.2e-10   median error / [eps (C + t1)] = 0.19
+5. mechanism of the end-point order: error PER COMPONENT at the end of the pulse (electron at rest)
+   e = c4 h^4 + c5 h^5: the transverse component S^1 carries the h^4 term, S^0 = S^3 the h^5 term
+   integer N, g = 2               |dS^1|: 6.36e-16 4.04e-16 4.59e-16 5.37e-16 8.15e-16   orders  0.65 -0.18 -0.23 -0.60
+                                  |dS^0|: 8.55e-06 2.70e-07 8.44e-09 2.64e-10 8.25e-12   orders  4.99  5.00  5.00  5.00
+   non-integer N, g = 2           |dS^1|: 6.51e-06 4.01e-07 2.50e-08 1.56e-09 9.74e-11   orders  4.02  4.01  4.00  4.00   Euler-Maclaurin end-point term at n=32: -6.383e-06 (observed -6.514e-06)
+                                  |dS^0|: 2.44e-05 7.72e-07 2.42e-08 7.57e-10 2.36e-11   orders  4.98  5.00  5.00  5.00
+   integer N, physical anomaly    |dS^1|: 3.65e-09 2.35e-10 1.48e-11 9.24e-13 5.72e-14   orders  3.96  3.99  4.00  4.02
+                                  |dS^0|: 8.55e-06 2.70e-07 8.45e-09 2.64e-10 8.26e-12   orders  4.99  5.00  5.00  5.00
+   integer N, a_e = 0.3           |dS^1|: 1.26e-06 8.15e-08 5.14e-09 3.22e-10 2.01e-11   orders  3.95  3.99  4.00  4.00
+                                  |dS^0|: 9.63e-06 3.03e-07 9.47e-09 2.96e-10 9.24e-12   orders  4.99  5.00  5.00  5.00
+
+SUMMARY (fitted orders on errors between 1e-11 and 1e-03)
+  deposit: lab-time RK4, end of pulse                        4.82404715700839
+  deposit: light-front RK4, end of pulse                     4.995865563905288
+  deposit: Boris-BMT, end of pulse                           2.1538150236999027
+  deposit: Higuera-Cary-BMT, end of pulse                    1.9984994709248967
+  light-front, surfing: end of pulse                         4.995705052612723
+  light-front, surfing: max over trajectory                  4.356348987752811
+  light-front, at rest: end of pulse                         4.994405771055625
+  light-front, at rest: max over trajectory                  4.01177538489402
+  stop at eta = 0.5 T (inside the pulse): end point          3.199448972181087
+  stop at eta = 0.7 T (inside the pulse): end point          5.163555119638153
+  non-integer N = 2.5: end of pulse                          4.994892375598441
+  CEP = 0.0000: end of pulse                                 4.996425494071278
+  CEP = 1.5708: end of pulse                                 4.99622870999421
+  N = 3: end of pulse                                        4.993227988295049
+  anomaly a_e = 0.0: end of pulse                            4.99601647398122
+  anomaly a_e = 0.0, at rest: end of pulse                   4.99439938893764
+  anomaly a_e = 0.05: end of pulse                           4.9961832931387535
+  anomaly a_e = 0.05, at rest: end of pulse                  4.9946447006582115
+  anomaly a_e = 0.3: end of pulse                            4.997902683719791
+  anomaly a_e = 0.3, at rest: end of pulse                   4.841222389810194
+  lab-time, surfing: end of pulse (exact end state)          4.820851417042964
+  lab-time, surfing: max over trajectory (DOP853 ref.)       3.9714712900823064
+wrote data\results\rk4_convergence.json

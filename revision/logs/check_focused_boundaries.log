@@ -1,0 +1,299 @@
+1-2. fields at the switching surfaces (approached from inside the pulse), divided by a0
+     jump defect = max(|E_z|, |B_z|, |B_y - E_x|, |B_x + E_y|): zero for a Maxwell-consistent switch-off
+   isodiffracting N=2 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.58e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, focus         end   |A_x|=1.32e-16 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.58e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=6.26e-05 max|F|=1.38e-02 defect=5.22e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=6.26e-05 max|F|=1.38e-02 defect=5.22e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam y0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=5.21e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=5.21e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=6.61e-17 defect=0.00e+00 |dE/deta|=4.44e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=2.15e-16 |Phi|=0.00e+00 max|F|=6.44e-16 defect=0.00e+00 |dE/deta|=4.44e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=9.38e-04 |Phi|=4.14e-05 max|F|=1.84e-02 defect=1.89e-04 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=9.38e-04 |Phi|=4.14e-05 max|F|=1.84e-02 defect=1.89e-04 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=10.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.57e-02
+   isodiffracting N=2 w0=10.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=8.26e-17 defect=0.00e+00 |dE/deta|=9.57e-02
+   isodiffracting N=2 w0=10.0 lam x0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=3.12e-05 max|F|=1.38e-02 defect=2.60e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=10.0 lam x0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=3.12e-05 max|F|=1.38e-02 defect=2.60e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=10.0 lam y0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=2.60e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=10.0 lam y0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=2.60e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=10.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.16e-16 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=10.0 lam on axis, z0=zR/2       end   |A_x|=2.31e-16 |Phi|=0.00e+00 max|F|=1.82e-15 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=10.0 lam x0=w0/2, z0=zR/2       start |A_x|=9.36e-04 |Phi|=2.07e-05 max|F|=1.84e-02 defect=9.43e-05 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=10.0 lam x0=w0/2, z0=zR/2       end   |A_x|=9.36e-04 |Phi|=2.07e-05 max|F|=1.84e-02 defect=9.43e-05 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=20.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.56e-02
+   isodiffracting N=2 w0=20.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.56e-02
+   isodiffracting N=2 w0=20.0 lam x0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=1.56e-05 max|F|=1.38e-02 defect=1.30e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=20.0 lam x0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=1.56e-05 max|F|=1.38e-02 defect=1.30e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=20.0 lam y0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=1.30e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=20.0 lam y0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=1.30e-04 |dE/deta|=4.01e-02
+   isodiffracting N=2 w0=20.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.32e-16 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=20.0 lam on axis, z0=zR/2       end   |A_x|=1.98e-16 |Phi|=0.00e+00 max|F|=1.80e-15 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=20.0 lam x0=w0/2, z0=zR/2       start |A_x|=9.36e-04 |Phi|=1.03e-05 max|F|=1.84e-02 defect=4.71e-05 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=20.0 lam x0=w0/2, z0=zR/2       end   |A_x|=9.36e-04 |Phi|=1.03e-05 max|F|=1.84e-02 defect=4.71e-05 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=40.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.56e-02
+   isodiffracting N=2 w0=40.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=4.96e-17 defect=0.00e+00 |dE/deta|=9.56e-02
+   isodiffracting N=2 w0=40.0 lam x0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=7.81e-06 max|F|=1.38e-02 defect=6.50e-05 |dE/deta|=4.00e-02
+   isodiffracting N=2 w0=40.0 lam x0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=7.81e-06 max|F|=1.38e-02 defect=6.50e-05 |dE/deta|=4.00e-02
+   isodiffracting N=2 w0=40.0 lam y0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=6.50e-05 |dE/deta|=4.00e-02
+   isodiffracting N=2 w0=40.0 lam y0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=6.50e-05 |dE/deta|=4.00e-02
+   isodiffracting N=2 w0=40.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=9.91e-17 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=40.0 lam on axis, z0=zR/2       end   |A_x|=1.49e-16 |Phi|=0.00e+00 max|F|=2.19e-14 defect=0.00e+00 |dE/deta|=4.43e-02
+   isodiffracting N=2 w0=40.0 lam x0=w0/2, z0=zR/2       start |A_x|=9.36e-04 |Phi|=5.16e-06 max|F|=1.84e-02 defect=2.36e-05 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0=40.0 lam x0=w0/2, z0=zR/2       end   |A_x|=9.36e-04 |Phi|=5.16e-06 max|F|=1.84e-02 defect=2.36e-05 |dE/deta|=4.16e-02
+   isodiffracting N=8 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.99e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.99e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=3.91e-06 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=3.91e-06 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam y0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=0.00e+00 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=1.98e-16 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=5.85e-05 |Phi|=2.59e-06 max|F|=1.15e-03 defect=1.18e-05 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=5.85e-05 |Phi|=2.59e-06 max|F|=1.15e-03 defect=1.18e-05 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=10.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=0.00e+00 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=10.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=4.96e-17 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=10.0 lam x0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=1.95e-06 max|F|=8.58e-04 defect=1.62e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0=10.0 lam x0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=1.95e-06 max|F|=8.58e-04 defect=1.62e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0=10.0 lam y0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=1.62e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0=10.0 lam y0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=1.62e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0=10.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=3.30e-17 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=10.0 lam on axis, z0=zR/2       end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=9.91e-17 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=10.0 lam x0=w0/2, z0=zR/2       start |A_x|=5.84e-05 |Phi|=1.29e-06 max|F|=1.15e-03 defect=5.86e-06 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=10.0 lam x0=w0/2, z0=zR/2       end   |A_x|=5.84e-05 |Phi|=1.29e-06 max|F|=1.15e-03 defect=5.86e-06 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=20.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=0.00e+00 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=20.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=0.00e+00 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=20.0 lam x0=w0/2, focus         start |A_x|=1.45e-04 |Phi|=9.75e-07 max|F|=8.58e-04 defect=8.10e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=20.0 lam x0=w0/2, focus         end   |A_x|=1.45e-04 |Phi|=9.75e-07 max|F|=8.58e-04 defect=8.10e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=20.0 lam y0=w0/2, focus         start |A_x|=1.45e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=8.10e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=20.0 lam y0=w0/2, focus         end   |A_x|=1.45e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=8.10e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=20.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=3.30e-17 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=20.0 lam on axis, z0=zR/2       end   |A_x|=1.65e-17 |Phi|=0.00e+00 max|F|=4.96e-16 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=20.0 lam x0=w0/2, z0=zR/2       start |A_x|=5.84e-05 |Phi|=6.46e-07 max|F|=1.15e-03 defect=2.93e-06 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=20.0 lam x0=w0/2, z0=zR/2       end   |A_x|=5.84e-05 |Phi|=6.46e-07 max|F|=1.15e-03 defect=2.93e-06 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=40.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=40.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.98e-03
+   isodiffracting N=8 w0=40.0 lam x0=w0/2, focus         start |A_x|=1.45e-04 |Phi|=4.87e-07 max|F|=8.58e-04 defect=4.05e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=40.0 lam x0=w0/2, focus         end   |A_x|=1.45e-04 |Phi|=4.87e-07 max|F|=8.58e-04 defect=4.05e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=40.0 lam y0=w0/2, focus         start |A_x|=1.45e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=4.05e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=40.0 lam y0=w0/2, focus         end   |A_x|=1.45e-04 |Phi|=0.00e+00 max|F|=8.58e-04 defect=4.05e-06 |dE/deta|=2.47e-03
+   isodiffracting N=8 w0=40.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=3.30e-17 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=40.0 lam on axis, z0=zR/2       end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=4.63e-16 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0=40.0 lam x0=w0/2, z0=zR/2       start |A_x|=5.84e-05 |Phi|=3.23e-07 max|F|=1.15e-03 defect=1.46e-06 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0=40.0 lam x0=w0/2, z0=zR/2       end   |A_x|=5.84e-05 |Phi|=3.23e-07 max|F|=1.15e-03 defect=1.46e-06 |dE/deta|=2.61e-03
+   equal_waist    N=2 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.18e-04 defect=0.00e+00 |dE/deta|=9.58e-02
+   equal_waist    N=2 w0= 5.0 lam on axis, focus         end   |A_x|=1.32e-16 |Phi|=0.00e+00 max|F|=2.18e-04 defect=0.00e+00 |dE/deta|=9.58e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=2.67e-03 max|F|=1.27e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=2.67e-03 max|F|=1.27e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.70e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=1.70e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.90e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.90e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=3.47e-02 |Phi|=8.83e-04 max|F|=1.33e-02 defect=6.38e-04 |dE/deta|=7.95e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=3.47e-02 |Phi|=8.83e-04 max|F|=1.33e-02 defect=6.38e-04 |dE/deta|=7.95e-02
+   equal_waist    N=2 w0=10.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=5.44e-05 defect=0.00e+00 |dE/deta|=9.57e-02
+   equal_waist    N=2 w0=10.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=5.44e-05 defect=0.00e+00 |dE/deta|=9.57e-02
+   equal_waist    N=2 w0=10.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=1.33e-03 max|F|=3.18e-05 defect=1.06e-05 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=10.0 lam x0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=1.33e-03 max|F|=3.18e-05 defect=1.06e-05 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=10.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=4.24e-05 defect=1.06e-05 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=10.0 lam y0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=4.24e-05 defect=1.06e-05 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=10.0 lam on axis, z0=zR/2       start |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=10.0 lam on axis, z0=zR/2       end   |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=10.0 lam x0=w0/2, z0=zR/2       start |A_x|=3.46e-02 |Phi|=4.41e-04 max|F|=1.33e-02 defect=3.27e-04 |dE/deta|=7.94e-02
+   equal_waist    N=2 w0=10.0 lam x0=w0/2, z0=zR/2       end   |A_x|=3.46e-02 |Phi|=4.41e-04 max|F|=1.33e-02 defect=3.27e-04 |dE/deta|=7.94e-02
+   equal_waist    N=2 w0=20.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.36e-05 defect=0.00e+00 |dE/deta|=9.56e-02
+   equal_waist    N=2 w0=20.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=1.36e-05 defect=0.00e+00 |dE/deta|=9.56e-02
+   equal_waist    N=2 w0=20.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=6.66e-04 max|F|=7.94e-06 defect=2.65e-06 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=20.0 lam x0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=6.66e-04 max|F|=7.94e-06 defect=2.65e-06 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=20.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.06e-05 defect=2.65e-06 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=20.0 lam y0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=1.06e-05 defect=2.65e-06 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=20.0 lam on axis, z0=zR/2       start |A_x|=3.82e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=20.0 lam on axis, z0=zR/2       end   |A_x|=3.82e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=20.0 lam x0=w0/2, z0=zR/2       start |A_x|=3.46e-02 |Phi|=2.20e-04 max|F|=1.33e-02 defect=1.65e-04 |dE/deta|=7.93e-02
+   equal_waist    N=2 w0=20.0 lam x0=w0/2, z0=zR/2       end   |A_x|=3.46e-02 |Phi|=2.20e-04 max|F|=1.33e-02 defect=1.65e-04 |dE/deta|=7.93e-02
+   equal_waist    N=2 w0=40.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=3.40e-06 defect=0.00e+00 |dE/deta|=9.56e-02
+   equal_waist    N=2 w0=40.0 lam on axis, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=3.40e-06 defect=0.00e+00 |dE/deta|=9.56e-02
+   equal_waist    N=2 w0=40.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=3.33e-04 max|F|=1.99e-06 defect=6.62e-07 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=40.0 lam x0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=3.33e-04 max|F|=1.99e-06 defect=6.62e-07 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=40.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.65e-06 defect=6.62e-07 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=40.0 lam y0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=2.65e-06 defect=6.62e-07 |dE/deta|=7.45e-02
+   equal_waist    N=2 w0=40.0 lam on axis, z0=zR/2       start |A_x|=3.82e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=40.0 lam on axis, z0=zR/2       end   |A_x|=3.82e-02 |Phi|=0.00e+00 max|F|=1.91e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0=40.0 lam x0=w0/2, z0=zR/2       start |A_x|=3.46e-02 |Phi|=1.10e-04 max|F|=1.32e-02 defect=8.25e-05 |dE/deta|=7.93e-02
+   equal_waist    N=2 w0=40.0 lam x0=w0/2, z0=zR/2       end   |A_x|=3.46e-02 |Phi|=1.10e-04 max|F|=1.32e-02 defect=8.25e-05 |dE/deta|=7.93e-02
+   equal_waist    N=8 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.04e-05 defect=0.00e+00 |dE/deta|=5.99e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.04e-05 defect=0.00e+00 |dE/deta|=5.99e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=1.27e-04 max|F|=6.06e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=1.27e-04 max|F|=6.06e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=8.09e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=8.09e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.60e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.60e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=1.96e-03 |Phi|=8.79e-06 max|F|=7.42e-04 defect=6.51e-05 |dE/deta|=4.93e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=1.96e-03 |Phi|=8.79e-06 max|F|=7.42e-04 defect=6.51e-05 |dE/deta|=4.93e-03
+   equal_waist    N=8 w0=10.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.59e-06 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=10.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=2.59e-06 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=10.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=6.34e-05 max|F|=1.51e-06 defect=5.05e-07 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0=10.0 lam x0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=6.34e-05 max|F|=1.51e-06 defect=5.05e-07 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0=10.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.02e-06 defect=5.05e-07 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0=10.0 lam y0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.02e-06 defect=5.05e-07 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0=10.0 lam on axis, z0=zR/2       start |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.59e-03
+   equal_waist    N=8 w0=10.0 lam on axis, z0=zR/2       end   |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.59e-03
+   equal_waist    N=8 w0=10.0 lam x0=w0/2, z0=zR/2       start |A_x|=1.95e-03 |Phi|=4.39e-06 max|F|=7.36e-04 defect=3.31e-05 |dE/deta|=4.92e-03
+   equal_waist    N=8 w0=10.0 lam x0=w0/2, z0=zR/2       end   |A_x|=1.95e-03 |Phi|=4.39e-06 max|F|=7.36e-04 defect=3.31e-05 |dE/deta|=4.92e-03
+   equal_waist    N=8 w0=20.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=6.48e-07 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=20.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=6.48e-07 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=20.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=3.17e-05 max|F|=3.78e-07 defect=1.26e-07 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=20.0 lam x0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=3.17e-05 max|F|=3.78e-07 defect=1.26e-07 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=20.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=5.04e-07 defect=1.26e-07 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=20.0 lam y0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=5.04e-07 defect=1.26e-07 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=20.0 lam on axis, z0=zR/2       start |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.58e-03
+   equal_waist    N=8 w0=20.0 lam on axis, z0=zR/2       end   |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.58e-03
+   equal_waist    N=8 w0=20.0 lam x0=w0/2, z0=zR/2       start |A_x|=1.95e-03 |Phi|=2.19e-06 max|F|=7.34e-04 defect=1.66e-05 |dE/deta|=4.92e-03
+   equal_waist    N=8 w0=20.0 lam x0=w0/2, z0=zR/2       end   |A_x|=1.95e-03 |Phi|=2.19e-06 max|F|=7.34e-04 defect=1.66e-05 |dE/deta|=4.92e-03
+   equal_waist    N=8 w0=40.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.62e-07 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=40.0 lam on axis, focus         end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=1.62e-07 defect=0.00e+00 |dE/deta|=5.98e-03
+   equal_waist    N=8 w0=40.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=1.58e-05 max|F|=9.46e-08 defect=3.15e-08 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=40.0 lam x0=w0/2, focus         end   |A_x|=6.61e-17 |Phi|=1.58e-05 max|F|=9.46e-08 defect=3.15e-08 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=40.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.26e-07 defect=3.15e-08 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=40.0 lam y0=w0/2, focus         end   |A_x|=6.61e-17 |Phi|=0.00e+00 max|F|=1.26e-07 defect=3.15e-08 |dE/deta|=4.65e-03
+   equal_waist    N=8 w0=40.0 lam on axis, z0=zR/2       start |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.58e-03
+   equal_waist    N=8 w0=40.0 lam on axis, z0=zR/2       end   |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.58e-03
+   equal_waist    N=8 w0=40.0 lam x0=w0/2, z0=zR/2       start |A_x|=1.95e-03 |Phi|=1.10e-06 max|F|=7.34e-04 defect=8.31e-06 |dE/deta|=4.91e-03
+   equal_waist    N=8 w0=40.0 lam x0=w0/2, z0=zR/2       end   |A_x|=1.95e-03 |Phi|=1.10e-06 max|F|=7.34e-04 defect=8.31e-06 |dE/deta|=4.91e-03
+   defect ~ eps^1.00   (isodiffracting, x0=w0/2, focus, N = 2, start)
+   defect ~ eps^1.00   (isodiffracting, y0=w0/2, focus, N = 2, start)
+   defect ~ eps^1.00   (isodiffracting, x0=w0/2, z0=zR/2, N = 2, start)
+   defect ~ eps^2.00   (equal_waist, x0=w0/2, focus, N = 2, start)
+   defect ~ eps^2.00   (equal_waist, y0=w0/2, focus, N = 2, start)
+   defect ~ eps^0.98   (equal_waist, x0=w0/2, z0=zR/2, N = 2, start)
+   summary: {'on_axis_max_abs_field_over_a0': '2.18e-04', 'on_axis_max_abs_potential_over_a0': '1.32e-16', 'on_axis_max_jump_defect_over_a0': '0.00e+00', 'on_axis_max_abs_dE_deta_over_a0': '9.58e-02', 'off_axis_max_abs_field_over_a0': '1.91e-02', 'off_axis_max_abs_potential_over_a0': '3.83e-02', 'off_axis_max_jump_defect_over_a0': '6.38e-04'}
+
+2b. Maxwell residuals by finite differences (divided by a0) near the switching surfaces
+   truncated                isodiffracting start, 0.05 < eta < 0.5      Gauss 5.1e-10  Ampere 2.8e-08  Faraday 7.7e-12  divB 7.7e-12   (4 eps^4 = 2.6e-07)
+   truncated                isodiffracting interior, 2 < eta < T-2      Gauss 7.3e-09  Ampere 3.2e-07  Faraday 1.0e-11  divB 1.0e-11   (4 eps^4 = 2.6e-07)
+   truncated                isodiffracting end, 0.05 < T-eta < 0.5      Gauss 6.2e-10  Ampere 2.4e-08  Faraday 6.5e-12  divB 6.5e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    start, 0.05 < eta < 0.5      Gauss 1.7e-08  Ampere 1.9e-07  Faraday 5.9e-12  divB 5.9e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    interior, 2 < eta < T-2      Gauss 2.4e-08  Ampere 3.7e-07  Faraday 9.3e-12  divB 9.3e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    end, 0.05 < T-eta < 0.5      Gauss 1.6e-08  Ampere 2.2e-07  Faraday 3.5e-12  divB 3.5e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting start, 0.05 < eta < 0.5      Gauss 7.9e-03  Ampere 7.9e-03  Faraday 5.8e-08  divB 5.8e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting interior, 2 < eta < T-2      Gauss 9.1e-09  Ampere 2.9e-07  Faraday 1.2e-11  divB 1.2e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 3.9e-03  Ampere 3.9e-03  Faraday 7.5e-08  divB 7.5e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    start, 0.05 < eta < 0.5      Gauss 5.1e-02  Ampere 5.1e-02  Faraday 6.1e-08  divB 6.1e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    interior, 2 < eta < T-2      Gauss 2.5e-08  Ampere 3.5e-07  Faraday 7.3e-12  divB 7.3e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 5.3e-02  Ampere 5.3e-02  Faraday 8.5e-08  divB 8.5e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting start, 0.05 < eta < 0.5      Gauss 1.6e-03  Ampere 1.6e-03  Faraday 1.2e-09  divB 1.2e-09   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting interior, 2 < eta < T-2      Gauss 1.1e-08  Ampere 1.9e-07  Faraday 8.7e-12  divB 8.7e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 2.0e-03  Ampere 2.1e-03  Faraday 1.1e-09  divB 1.1e-09   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    start, 0.05 < eta < 0.5      Gauss 1.1e-02  Ampere 1.1e-02  Faraday 9.7e-10  divB 9.7e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    interior, 2 < eta < T-2      Gauss 2.3e-08  Ampere 5.7e-07  Faraday 9.7e-12  divB 9.7e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 9.7e-03  Ampere 9.7e-03  Faraday 9.3e-10  divB 9.3e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting start, 0.05 < eta < 0.5      Gauss 6.9e-04  Ampere 6.9e-04  Faraday 7.3e-11  divB 7.3e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting interior, 2 < eta < T-2      Gauss 1.0e-08  Ampere 1.4e-07  Faraday 1.0e-11  divB 1.0e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 3.6e-04  Ampere 3.6e-04  Faraday 5.1e-11  divB 5.1e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    start, 0.05 < eta < 0.5      Gauss 3.2e-03  Ampere 3.2e-03  Faraday 7.7e-11  divB 7.7e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    interior, 2 < eta < T-2      Gauss 2.7e-08  Ampere 5.9e-07  Faraday 7.4e-12  divB 7.4e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 4.6e-03  Ampere 4.6e-03  Faraday 9.6e-11  divB 9.6e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting start, 0.05 < eta < 0.5      Gauss 9.3e-07  Ampere 7.7e-05  Faraday 1.7e-08  divB 1.7e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting interior, 2 < eta < T-2      Gauss 1.1e-06  Ampere 3.0e-07  Faraday 7.8e-12  divB 7.8e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 8.7e-07  Ampere 1.8e-04  Faraday 1.5e-08  divB 1.5e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    start, 0.05 < eta < 0.5      Gauss 2.7e-06  Ampere 3.5e-04  Faraday 2.6e-08  divB 2.6e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    interior, 2 < eta < T-2      Gauss 4.6e-06  Ampere 4.6e-07  Faraday 9.6e-12  divB 9.6e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 3.6e-06  Ampere 2.5e-04  Faraday 1.0e-07  divB 1.0e-07   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting start, 0.05 < eta < 0.5      Gauss 1.5e-07  Ampere 4.6e-05  Faraday 8.1e-10  divB 8.1e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting interior, 2 < eta < T-2      Gauss 1.2e-06  Ampere 2.8e-07  Faraday 9.8e-12  divB 9.8e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 1.5e-06  Ampere 6.8e-05  Faraday 6.3e-10  divB 6.3e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    start, 0.05 < eta < 0.5      Gauss 1.1e-06  Ampere 3.8e-04  Faraday 1.0e-09  divB 1.0e-09   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    interior, 2 < eta < T-2      Gauss 3.9e-06  Ampere 2.3e-07  Faraday 1.0e-11  divB 1.0e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 2.4e-06  Ampere 2.6e-04  Faraday 7.7e-10  divB 7.7e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting start, 0.05 < eta < 0.5      Gauss 3.7e-08  Ampere 7.7e-06  Faraday 8.6e-11  divB 8.6e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting interior, 2 < eta < T-2      Gauss 2.4e-06  Ampere 1.8e-07  Faraday 1.1e-11  divB 1.1e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 3.1e-06  Ampere 1.5e-05  Faraday 6.2e-11  divB 6.2e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    start, 0.05 < eta < 0.5      Gauss 2.0e-07  Ampere 3.3e-05  Faraday 6.9e-11  divB 6.9e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    interior, 2 < eta < T-2      Gauss 6.3e-06  Ampere 4.6e-07  Faraday 9.8e-12  divB 9.7e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 6.0e-06  Ampere 3.2e-05  Faraday 3.8e-11  divB 3.8e-11   (4 eps^4 = 2.6e-07)
+
+4. focused-pulse diagnostics: truncated fields versus potentials switched off smoothly
+   rest, on axis at focus, N=2, isodiffracting, w0=10 lambda
+      truncated               : delta_kappa 8.2061e-05  delta_zeta 4.8981e-05  net 3.3123e-05 rad
+      window A,Phi delta=0.5  : delta_kappa 8.2039e-05 (-0.0%)  delta_zeta 4.8884e-05 (-0.2%)  net 3.2985e-05 rad (-0.4%)
+      window A,Phi delta=1.0  : delta_kappa 8.1950e-05 (-0.1%)  delta_zeta 4.8198e-05 (-1.6%)  net 3.2175e-05 rad (-2.9%)
+      window A,Phi delta=2.0  : delta_kappa 8.2166e-05 (+0.1%)  delta_zeta 4.3679e-05 (-10.8%)  net 2.9188e-05 rad (-11.9%)
+      Lorenz window delta=0.5 : delta_kappa 8.1643e-05 (-0.5%)  delta_zeta 4.8738e-05 (-0.5%)  net 3.2821e-05 rad (-0.9%)
+      Lorenz window delta=1.0 : delta_kappa 8.0167e-05 (-2.3%)  delta_zeta 4.7535e-05 (-3.0%)  net 3.1438e-05 rad (-5.1%)
+      Lorenz window delta=2.0 : delta_kappa 7.5538e-05 (-7.9%)  delta_zeta 4.1229e-05 (-15.8%)  net 2.6458e-05 rad (-20.1%)
+   rest, on axis at focus, N=8, isodiffracting, w0=10 lambda
+      truncated               : delta_kappa 6.7602e-05  delta_zeta 1.2346e-04  net 1.7823e-06 rad
+      window A,Phi delta=0.5  : delta_kappa 6.7601e-05 (-0.0%)  delta_zeta 1.2346e-04 (-0.0%)  net 1.7694e-06 rad (-0.7%)
+      window A,Phi delta=1.0  : delta_kappa 6.7595e-05 (-0.0%)  delta_zeta 1.2340e-04 (-0.1%)  net 1.7001e-06 rad (-4.6%)
+      window A,Phi delta=2.0  : delta_kappa 6.7612e-05 (+0.0%)  delta_zeta 1.2321e-04 (-0.2%)  net 1.5629e-06 rad (-12.3%)
+      Lorenz window delta=0.5 : delta_kappa 6.7577e-05 (-0.0%)  delta_zeta 1.2343e-04 (-0.0%)  net 1.7154e-06 rad (-3.8%)
+      Lorenz window delta=1.0 : delta_kappa 6.7486e-05 (-0.2%)  delta_zeta 1.2326e-04 (-0.2%)  net 1.4565e-06 rad (-18.3%)
+      Lorenz window delta=2.0 : delta_kappa 6.7204e-05 (-0.6%)  delta_zeta 1.2389e-04 (+0.3%)  net 6.4836e-07 rad (-63.6%)
+   rest, x0=w0/2, N=2, equal waist, w0=10 lambda
+      truncated               : delta_kappa 6.3074e-03  delta_zeta 4.4701e-03  net 3.9974e-03 rad
+      window A,Phi delta=0.5  : delta_kappa 5.7476e-03 (-8.9%)  delta_zeta 4.4144e-03 (-1.2%)  net 4.0048e-03 rad (+0.2%)
+      window A,Phi delta=1.0  : delta_kappa 5.7471e-03 (-8.9%)  delta_zeta 4.4165e-03 (-1.2%)  net 4.0113e-03 rad (+0.3%)
+      window A,Phi delta=2.0  : delta_kappa 5.7464e-03 (-8.9%)  delta_zeta 4.4263e-03 (-1.0%)  net 4.0211e-03 rad (+0.6%)
+      Lorenz window delta=0.5 : delta_kappa 6.2950e-03 (-0.2%)  delta_zeta 4.4727e-03 (+0.1%)  net 4.0037e-03 rad (+0.2%)
+      Lorenz window delta=1.0 : delta_kappa 6.2903e-03 (-0.3%)  delta_zeta 4.4743e-03 (+0.1%)  net 4.0103e-03 rad (+0.3%)
+      Lorenz window delta=2.0 : delta_kappa 6.3096e-03 (+0.0%)  delta_zeta 4.4862e-03 (+0.4%)  net 4.0203e-03 rad (+0.6%)
+   rest, y0=w0/2, N=2, equal waist, w0=10 lambda
+      truncated               : delta_kappa 4.7791e-05  delta_zeta 4.0233e-03  net 4.0233e-03 rad
+      window A,Phi delta=0.5  : delta_kappa 4.7780e-05 (-0.0%)  delta_zeta 4.0233e-03 (+0.0%)  net 4.0233e-03 rad (+0.0%)
+      window A,Phi delta=1.0  : delta_kappa 4.7717e-05 (-0.2%)  delta_zeta 4.0232e-03 (-0.0%)  net 4.0232e-03 rad (-0.0%)
+      window A,Phi delta=2.0  : delta_kappa 4.7963e-05 (+0.4%)  delta_zeta 4.0193e-03 (-0.1%)  net 4.0193e-03 rad (-0.1%)
+      Lorenz window delta=0.5 : delta_kappa 5.4888e-05 (+14.8%)  delta_zeta 4.0233e-03 (+0.0%)  net 4.0233e-03 rad (+0.0%)
+      Lorenz window delta=1.0 : delta_kappa 5.4743e-05 (+14.5%)  delta_zeta 4.0232e-03 (-0.0%)  net 4.0232e-03 rad (-0.0%)
+      Lorenz window delta=2.0 : delta_kappa 5.5219e-05 (+15.5%)  delta_zeta 4.0193e-03 (-0.1%)  net 4.0193e-03 rad (-0.1%)
+   rest, x0=w0/2, N=2, equal waist, w0=80 lambda
+      truncated               : delta_kappa 7.8874e-04  delta_zeta 5.5717e-04  net 5.0137e-04 rad
+      window A,Phi delta=0.5  : delta_kappa 7.1887e-04 (-8.9%)  delta_zeta 5.4955e-04 (-1.4%)  net 5.0148e-04 rad (+0.0%)
+      window A,Phi delta=1.0  : delta_kappa 7.1887e-04 (-8.9%)  delta_zeta 5.4945e-04 (-1.4%)  net 5.0157e-04 rad (+0.0%)
+      window A,Phi delta=2.0  : delta_kappa 7.1887e-04 (-8.9%)  delta_zeta 5.4994e-04 (-1.3%)  net 5.0128e-04 rad (-0.0%)
+      Lorenz window delta=0.5 : delta_kappa 7.8860e-04 (-0.0%)  delta_zeta 5.5717e-04 (-0.0%)  net 5.0146e-04 rad (+0.0%)
+      Lorenz window delta=1.0 : delta_kappa 7.8792e-04 (-0.1%)  delta_zeta 5.5699e-04 (-0.0%)  net 5.0155e-04 rad (+0.0%)
+      Lorenz window delta=2.0 : delta_kappa 7.9011e-04 (+0.2%)  delta_zeta 5.5773e-04 (+0.1%)  net 5.0127e-04 rad (-0.0%)
+   rest, on axis at z0=z_R/2, N=2, equal waist, w0=10 lambda
+      truncated               : delta_kappa 7.1351e-05  delta_zeta 2.5403e-05  net 3.2322e-06 rad
+      window A,Phi delta=0.5  : delta_kappa 6.8665e-05 (-3.8%)  delta_zeta 3.3831e-05 (+33.2%)  net 1.2185e-05 rad (+277.0%)
+      window A,Phi delta=1.0  : delta_kappa 6.8568e-05 (-3.9%)  delta_zeta 2.9985e-05 (+18.0%)  net 5.4230e-06 rad (+67.8%)
+      window A,Phi delta=2.0  : delta_kappa 6.8465e-05 (-4.0%)  delta_zeta 2.2947e-05 (-9.7%)  net 4.0606e-06 rad (+25.6%)
+      Lorenz window delta=0.5 : delta_kappa 6.8560e-05 (-3.9%)  delta_zeta 3.1966e-05 (+25.8%)  net 1.0002e-05 rad (+209.4%)
+      Lorenz window delta=1.0 : delta_kappa 6.8372e-05 (-4.2%)  delta_zeta 2.8112e-05 (+10.7%)  net 3.2193e-06 rad (-0.4%)
+      Lorenz window delta=2.0 : delta_kappa 6.7819e-05 (-5.0%)  delta_zeta 2.1260e-05 (-16.3%)  net 6.0393e-06 rad (+86.8%)
+   co-propagating gamma0=10, on axis, N=2, isodiffracting, w0=100 lambda
+      truncated               : delta_kappa 3.2508e-04  delta_zeta 5.8470e-03  net 2.4527e-04 rad
+      window A,Phi delta=0.5  : delta_kappa 3.2499e-04 (-0.0%)  delta_zeta 5.8474e-03 (+0.0%)  net 2.4466e-04 rad (-0.2%)
+      window A,Phi delta=1.0  : delta_kappa 3.2463e-04 (-0.1%)  delta_zeta 5.8501e-03 (+0.1%)  net 2.4120e-04 rad (-1.7%)
+      window A,Phi delta=2.0  : delta_kappa 3.2543e-04 (+0.1%)  delta_zeta 5.8669e-03 (+0.3%)  net 2.3063e-04 rad (-6.0%)
+      Lorenz window delta=0.5 : delta_kappa 3.2341e-04 (-0.5%)  delta_zeta 5.8473e-03 (+0.0%)  net 2.4512e-04 rad (-0.1%)
+      Lorenz window delta=1.0 : delta_kappa 3.1751e-04 (-2.3%)  delta_zeta 5.8497e-03 (+0.0%)  net 2.4316e-04 rad (-0.9%)
+      Lorenz window delta=2.0 : delta_kappa 2.9904e-04 (-8.0%)  delta_zeta 5.8666e-03 (+0.3%)  net 2.3841e-04 rad (-2.8%)
+   co-propagating gamma0=10, on axis, N=2, isodiffracting, w0=180 lambda
+      truncated               : delta_kappa 1.0077e-04  delta_zeta 1.8059e-03  net 7.7117e-05 rad
+      window A,Phi delta=0.5  : delta_kappa 1.0074e-04 (-0.0%)  delta_zeta 1.8060e-03 (+0.0%)  net 7.6929e-05 rad (-0.2%)
+      window A,Phi delta=1.0  : delta_kappa 1.0063e-04 (-0.1%)  delta_zeta 1.8069e-03 (+0.1%)  net 7.5868e-05 rad (-1.6%)
+      window A,Phi delta=2.0  : delta_kappa 1.0090e-04 (+0.1%)  delta_zeta 1.8120e-03 (+0.3%)  net 7.2691e-05 rad (-5.7%)
+      Lorenz window delta=0.5 : delta_kappa 1.0026e-04 (-0.5%)  delta_zeta 1.8060e-03 (+0.0%)  net 7.7079e-05 rad (-0.0%)
+      Lorenz window delta=1.0 : delta_kappa 9.8449e-05 (-2.3%)  delta_zeta 1.8067e-03 (+0.0%)  net 7.6505e-05 rad (-0.8%)
+      Lorenz window delta=2.0 : delta_kappa 9.2785e-05 (-7.9%)  delta_zeta 1.8119e-03 (+0.3%)  net 7.5191e-05 rad (-2.5%)
+   counter-propagating gamma0=10, on axis, N=2, isodiffracting, w0=10 lambda
+      truncated               : delta_kappa 2.0651e-07  delta_zeta 7.3016e-05  net 1.5039e-08 rad
+      window A,Phi delta=0.5  : delta_kappa 2.0645e-07 (-0.0%)  delta_zeta 7.3013e-05 (-0.0%)  net 9.4607e-09 rad (-37.1%)
+      window A,Phi delta=1.0  : delta_kappa 2.0623e-07 (-0.1%)  delta_zeta 7.2984e-05 (-0.0%)  net 2.5154e-08 rad (+67.3%)
+      window A,Phi delta=2.0  : delta_kappa 2.0679e-07 (+0.1%)  delta_zeta 7.2751e-05 (-0.4%)  net 1.8322e-07 rad (+1118.3%)
+      Lorenz window delta=0.5 : delta_kappa 2.0546e-07 (-0.5%)  delta_zeta 7.2772e-05 (-0.3%)  net 4.2160e-07 rad (+2703.5%)
+      Lorenz window delta=1.0 : delta_kappa 2.0176e-07 (-2.3%)  delta_zeta 7.1949e-05 (-1.5%)  net 1.9382e-06 rad (+12788.3%)
+      Lorenz window delta=2.0 : delta_kappa 1.9016e-07 (-7.9%)  delta_zeta 6.9245e-05 (-5.2%)  net 7.3906e-06 rad (+49044.4%)
+
+4b. CEP dependence of the on-axis net rotation at w0 = 10 lambda, N = 2
+   truncated       : max |net| = 5.1482e-05 rad;  fit +5.148e-05 sin + -5.627e-08 cos + -8.5e-15;  sin coefficient x (k w0)^2 = 0.2032
+   window A,Phi delta=0.5: max |net| = 5.1312e-05 rad;  fit +5.131e-05 sin + -9.342e-08 cos + -7.9e-15;  sin coefficient x (k w0)^2 = 0.2026
+   window A,Phi delta=1.0: max |net| = 5.0329e-05 rad;  fit +5.033e-05 sin + -3.244e-07 cos + -1.3e-14;  sin coefficient x (k w0)^2 = 0.1987
+   window A,Phi delta=2.0: max |net| = 4.6945e-05 rad;  fit +4.695e-05 sin + -1.384e-06 cos + +2.5e-15;  sin coefficient x (k w0)^2 = 0.1853
+   Lorenz window delta=0.5: max |net| = 5.1127e-05 rad;  fit +5.113e-05 sin + -1.509e-07 cos + -4.4e-15;  sin coefficient x (k w0)^2 = 0.2018
+   Lorenz window delta=1.0: max |net| = 4.9697e-05 rad;  fit +4.970e-05 sin + -7.563e-07 cos + +6.7e-16;  sin coefficient x (k w0)^2 = 0.1962
+   Lorenz window delta=2.0: max |net| = 4.5893e-05 rad;  fit +4.589e-05 sin + -4.065e-06 cos + +3.2e-14;  sin coefficient x (k w0)^2 = 0.1812
+
+SUMMARY {'max_abs_rel_change_net_rotation': '4.904e+02', 'max_abs_rel_change_delta_zeta': '3.318e-01', 'max_abs_rel_change_delta_kappa': '1.554e-01', 'max_abs_change_net_rotation_rad': '2.368e-05'}
+wrote data/results/focused_boundaries.json

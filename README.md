@@ -6,13 +6,35 @@ Code and data for the article
 > *Rapidity-Coupled Spin Dynamics in Pulsed Laser Fields: Exact Light-Front Solutions, Numerical Benchmarks, and Physics-Informed Neural Networks*
 > (submitted to Physical Review A).
 
-**Release 1.1.1** · Zenodo concept DOI: `10.5281/zenodo.22779264` (always the latest release) ·
+**Release 1.2.0** · Zenodo concept DOI: `10.5281/zenodo.22779264` (always the latest release) ·
 Repository: <https://github.com/NewArtY/lfspin> ·
 Release history: [`CHANGELOG.md`](CHANGELOG.md)
 
-The package is self-contained. It needs only the Python packages listed in
-`requirements.txt`, and a single command regenerates every number, table and
-figure of the article and its Supplemental Material.
+## Revised article · [arXiv:2609.19756](https://arxiv.org/abs/2609.19756)
+
+The [revision package](revision/README.md) (AWR1129A-R1) contains the additional
+analyses, configurations, results, figures and trained networks. It includes
+the original [version 1.1.1](https://doi.org/10.5281/zenodo.22932396) as an
+unchanged input. Verify the full release before rerunning scripts, which
+can overwrite outputs. Run calculations in a working copy.
+
+```sh
+python reproduce_all.py --verify
+cd revision
+python -m pip install -r requirements.txt
+python scripts/check_manuscript_numbers.py
+python reproduce_all.py --smoke
+```
+
+For the complete revision workflow run `python reproduce_all.py` inside
+`revision/`. See [test results](revision/verification/test_results.md) for
+platform-dependent numerical tolerances.
+
+## Original calculations
+
+The following instructions describe the original calculations at the
+repository root. Use the separate instructions above for the revision.
+
 
 ## Physics in one paragraph
 

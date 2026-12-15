@@ -1,0 +1,33 @@
+manuscript: manuscript_snapshot
+
+1. cross-references typed by hand against main.aux / supplement.aux
+   40 of 40 cross-references agree
+
+2. numbers quoted in the text
+   403 of 403 quoted numbers agree with the result files
+
+2b. qualitative statements about the invariant-penalty ablation
+   13 of 13 statements hold
+
+3. tables added in the revision
+   tab:units                41 of   41 numbers agree
+   tab:general              28 of   28 numbers agree
+   tab:residual             28 of   28 numbers agree
+   tab:focus_boundaries     64 of   64 numbers agree
+   tab:bminus               60 of   60 numbers agree
+   tab:spread               60 of   60 numbers agree
+   tab:Ktests               68 of   68 numbers agree
+   tab:chi                  12 of   12 numbers agree
+   tab:rr                   10 of   10 numbers agree
+   tab:largea0              48 of   48 numbers agree
+   tab:focus                84 of   84 numbers agree
+   tab:focus_other          42 of   42 numbers agree
+   tab:attribution          45 of   45 numbers agree
+   tab:rk4                 102 of  102 numbers agree
+   tab:times                19 of   19 numbers agree
+   tab:inv_ablation        116 of  116 numbers agree
+   tab:inv_runs            200 of  200 numbers agree
+   tab:inv_paired          120 of  120 numbers agree
+
+ALL CHECKS PASSED
+wrote data/results/manuscript_number_check.json

@@ -1,0 +1,99 @@
+test_deviation_scales_as_inverse_waist_squared (test_focused_fields.TestFocusedFields.test_deviation_scales_as_inverse_waist_squared) ... ok
+test_fields_follow_from_potentials (test_focused_fields.TestFocusedFields.test_fields_follow_from_potentials) ... ok
+test_focal_field_amplitude_is_a0 (test_focused_fields.TestFocusedFields.test_focal_field_amplitude_is_a0)
+Amplitude convention: the on-site focal waveform is the cos^2 pulse of amplitude a0 up to O(eps^2/N). ... ok
+test_homogeneous_maxwell_equations_hold_identically (test_focused_fields.TestFocusedFields.test_homogeneous_maxwell_equations_hold_identically) ... ok
+test_inhomogeneous_equations_hold_to_paraxial_order (test_focused_fields.TestFocusedFields.test_inhomogeneous_equations_hold_to_paraxial_order)
+Gauss and Ampere residuals, relative to the field amplitude a0, are of the order of the paraxial ... ok
+test_on_axis_transverse_fields_are_equal (test_focused_fields.TestFocusedFields.test_on_axis_transverse_fields_are_equal) ... ok
+test_plane_wave_limit_and_decomposition (test_focused_fields.TestFocusedFields.test_plane_wave_limit_and_decomposition) ... ok
+test_evaluate_reproduces_the_deposited_numbers (test_pinn_ablation.TestEvaluation.test_evaluate_reproduces_the_deposited_numbers)
+The evaluation used for the ablation, applied to the deposited main network, must return ... ok
+test_missing_checkpoint_fails_clearly (test_pinn_ablation.TestEvaluation.test_missing_checkpoint_fails_clearly) ... ok
+test_disabled_penalty_has_no_gradient (test_pinn_ablation.TestMaskedLoss.test_disabled_penalty_has_no_gradient) ... ok
+test_masks (test_pinn_ablation.TestMaskedLoss.test_masks) ... ok
+test_step_zero_reproduces_the_deposited_run (test_pinn_ablation.TestMaskedLoss.test_step_zero_reproduces_the_deposited_run)
+The loss before the first update depends only on the seeded initialization and collocation ... FAIL
+test_variant_A_is_the_deposited_training_bit_for_bit (test_pinn_ablation.TestMaskedLoss.test_variant_A_is_the_deposited_training_bit_for_bit) ... ok
+test_summary_without_runs (test_scripts_smoke.TestMissingInputsFailClearly.test_summary_without_runs)
+A summary must never be produced from nothing. ... ok
+test_ablation_pipeline (test_scripts_smoke.TestScriptsSmoke.test_ablation_pipeline) ... ok
+test_cep_amplitude (test_scripts_smoke.TestScriptsSmoke.test_cep_amplitude) ... ok
+test_check_units (test_scripts_smoke.TestScriptsSmoke.test_check_units) ... ok
+test_energy_spin_relation (test_scripts_smoke.TestScriptsSmoke.test_energy_spin_relation) ... ok
+test_focused_maxwell (test_scripts_smoke.TestScriptsSmoke.test_focused_maxwell) ... ok
+test_focused_pulse (test_scripts_smoke.TestScriptsSmoke.test_focused_pulse) ... ok
+test_general_initial_conditions (test_scripts_smoke.TestScriptsSmoke.test_general_initial_conditions) ... ok
+test_holonomy (test_scripts_smoke.TestScriptsSmoke.test_holonomy) ... ok
+test_large_N_scaling (test_scripts_smoke.TestScriptsSmoke.test_large_N_scaling) ... ok
+test_quantum_parameters (test_scripts_smoke.TestScriptsSmoke.test_quantum_parameters) ... ok
+test_radiation_reaction (test_scripts_smoke.TestScriptsSmoke.test_radiation_reaction) ... ok
+test_rk4 (test_scripts_smoke.TestScriptsSmoke.test_rk4) ... ok
+test_closed_form_coefficients (test_transfer_and_holonomy.TestHolonomy.test_closed_form_coefficients) ... ok
+test_direct_integration_matches_prediction (test_transfer_and_holonomy.TestHolonomy.test_direct_integration_matches_prediction) ... ok
+test_precision_guard (test_transfer_and_holonomy.TestHolonomy.test_precision_guard) ... ok
+test_quadrature_matches_closed_form (test_transfer_and_holonomy.TestHolonomy.test_quadrature_matches_closed_form) ... ok
+test_reproduces_deposited_high_precision_value (test_transfer_and_holonomy.TestHolonomy.test_reproduces_deposited_high_precision_value) ... ok
+test_sin4_edge_does_not_stop_the_series_early (test_transfer_and_holonomy.TestHolonomy.test_sin4_edge_does_not_stop_the_series_early)
+Regression test: at a sin^4 edge the first three Taylor coefficients of the generator vanish. ... ok
+test_against_direct_integration (test_transfer_and_holonomy.TestTransferOperator.test_against_direct_integration) ... ok
+test_generators_are_unit_rotations (test_transfer_and_holonomy.TestTransferOperator.test_generators_are_unit_rotations) ... ok
+test_initial_condition_and_constraints (test_transfer_and_holonomy.TestTransferOperator.test_initial_condition_and_constraints) ... ok
+test_null_rotation_nilpotent_and_volkov (test_transfer_and_holonomy.TestTransferOperator.test_null_rotation_nilpotent_and_volkov) ... ok
+test_rest_frame_triad_is_orthonormal (test_transfer_and_holonomy.TestTransferOperator.test_rest_frame_triad_is_orthonormal) ... ok
+test_single_angle_form_in_plane (test_transfer_and_holonomy.TestTransferOperator.test_single_angle_form_in_plane) ... ok
+test_special_case_is_the_article_formula (test_transfer_and_holonomy.TestTransferOperator.test_special_case_is_the_article_formula) ... ok
+test_b_minus_against_brute_force (test_units_cep_radiation.TestCep.test_b_minus_against_brute_force) ... ok
+test_decomposition_and_maximum (test_units_cep_radiation.TestCep.test_decomposition_and_maximum) ... ok
+test_large_N_expansion (test_units_cep_radiation.TestCep.test_large_N_expansion) ... ok
+test_one_cycle_value (test_units_cep_radiation.TestCep.test_one_cycle_value) ... ok
+test_field_bound (test_units_cep_radiation.TestRadiation.test_field_bound) ... ok
+test_integral_closed_form (test_units_cep_radiation.TestRadiation.test_integral_closed_form) ... ok
+test_landau_lifshitz_closed_form (test_units_cep_radiation.TestRadiation.test_landau_lifshitz_closed_form) ... ok
+test_no_radiation_reaction_limit (test_units_cep_radiation.TestRadiation.test_no_radiation_reaction_limit) ... ok
+test_envelope_fwhm (test_units_cep_radiation.TestUnits.test_envelope_fwhm) ... ok
+test_photon_energy_independent_formula (test_units_cep_radiation.TestUnits.test_photon_energy_independent_formula) ... ok
+test_radiation_reaction_prefactor_two_ways (test_units_cep_radiation.TestUnits.test_radiation_reaction_prefactor_two_ways) ... ok
+test_reference_intensity_scaling (test_units_cep_radiation.TestUnits.test_reference_intensity_scaling)
+I lambda^2 = 1.37e18 a0^2 W cm^-2 um^2 for linear polarization (textbook relation). ... ok
+test_schwinger_ratio_identity (test_units_cep_radiation.TestUnits.test_schwinger_ratio_identity) ... ok
+test_unit_frequency_is_not_electron_rest_energy (test_units_cep_radiation.TestUnits.test_unit_frequency_is_not_electron_rest_energy)
+omega = 1 is a choice of time unit: hbar omega_L / m_e c^2 is ~3e-6, not 1. ... ok
+
+======================================================================
+FAIL: test_step_zero_reproduces_the_deposited_run (test_pinn_ablation.TestMaskedLoss.test_step_zero_reproduces_the_deposited_run)
+The loss before the first update depends only on the seeded initialization and collocation
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/smoketest/pkg/tests/test_pinn_ablation.py", line 38, in test_step_zero_reproduces_the_deposited_run
+    np.testing.assert_allclose(h[0][1:4], dep[1:4], rtol=1e-8)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-08, atol=0
+
+Mismatched elements: 1 / 3 (33.3%)
+Mismatch at index:
+ [2]: 0.020603380499530363 (ACTUAL), 0.02060338148598241 (DESIRED)
+Max absolute difference among violations: 9.86452049e-10
+Max relative difference among violations: 4.78781626e-08
+ ACTUAL: array([3.272279e+01, 6.620354e-02, 2.060338e-02])
+ DESIRED: array([3.272279e+01, 6.620354e-02, 2.060338e-02])
+
+----------------------------------------------------------------------
+Ran 53 tests in 52.181s
+
+FAILED (failures=1)
+
+real	0m54.508s
+user	0m56.837s
+sys	0m4.930s
+EXIT 1

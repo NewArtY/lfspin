@@ -1,0 +1,20 @@
+deposited main network (a0 = 0.42, N = 2, CEP = 0.7): this evaluation vs the stored figures
+  max_err_gamma          4.731068e-04   stored 4.731068e-04
+  max_err_S              3.898624e-05   stored 3.898624e-05
+  max_abs_uu_minus_1     9.475306e-04   stored 9.475306e-04
+  max_abs_SS_plus_1      3.416490e-05   stored 3.416490e-05
+  max_abs_S_dot_u        2.170277e-05   stored 2.170277e-05
+  largest relative difference 1.6e-11 -> REPRODUCED
+additional quantities (not stored with the deposit):
+  max_err_u                  4.676672e-04
+  max_err_zeta               4.235045e-05
+  max_err_Sigma_rad          3.663055e-05
+  max_err_Sigma_deg          2.098776e-03
+  max_abs_zeta_norm_minus_1  1.705512e-05
+  end of pulse: gamma - 1 = 9.968e-05, max |u| = 4.650e-04, residual Sigma = -9.539e-06 rad = -5.465e-04 deg (exact values: 0)
+documented training times of the deposited networks (s):
+  main        Adam    3853  L-BFGS   1387  total  87.3 min  (8 threads, 69384 weights)
+  ablation    Adam    3991  L-BFGS    477  total  74.5 min  (6 threads, 67336 weights)
+  baseline    Adam    1048  L-BFGS      0  total  17.5 min  (4 threads, 13128 weights)
+  elliptical  Adam    4601  L-BFGS    512  total  85.2 min  (6 threads, 69384 weights)
+wrote data\results\deposited_network_evaluation.json

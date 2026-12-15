@@ -1,0 +1,76 @@
+Illustrative laser: lambda_L = 800.0 nm, a0 = 0.42
+  omega_L                                         2.354564e+15 rad/s      
+  optical_period                                  2.668513e+00 fs         
+  photon_energy                                   1.549802e+00 eV         hbar omega_L
+  epsilon_L                                       3.032888e-06            hbar omega_L / m_e c^2  (NOT 1)
+  E_unit(a=1)                                     4.013376e+12 V/m        m_e c omega_L / |e|
+  B_unit(a=1)                                     1.338718e+04 T          m_e omega_L / |e|
+  E_ref                                           1.685618e+12 V/m        a0 m_e c omega_L / |e|
+  B_ref                                           5.622617e+03 T          E_ref / c
+  I_ref                                           3.771011e+17 W/cm^2     eps0 c E_ref^2 / 2 (reference scale)
+  E_schwinger                                     1.323285e+18 V/m        m_e^2 c^3 / (|e| hbar)
+  E_ref_over_E_S                                  1.273813e-06            = a0 epsilon_L
+  length_unit_c_over_omega                        1.273240e+02 nm         
+  time_unit_1_over_omega                          4.247070e-01 fs         
+  rr_prefactor_(2/3)alpha_epsilon_L               1.475470e-08            
+
+Pulse of N = 2 cycles (cos^2 envelope)
+  pulse_support_N2                                5.337026e+00 fs         N lambda_L / c (full support)
+  pulse_length_N2                                 1.600000e+00 um         N lambda_L
+  fwhm_field_envelope_N2                          2.668513e+00 fs         FWHM of the vector-potential envelope
+  fwhm_intensity_envelope_N2                      1.942980e+00 fs         FWHM of the envelope squared
+  peak_field_over_E_ref_min_N2                    9.060248e-01            min over CEP of max|a'|/a0
+  peak_field_over_E_ref_max_N2                    1.000000e+00            max over CEP (attained at phi0 = pi/2)
+  peak_field_min_N2                               1.527212e+12 V/m        
+  peak_field_max_N2                               1.685618e+12 V/m        
+  kinetic_energy_peak_max_N2                      4.507011e+01 keV        largest transient K_kin over CEP
+  kinetic_energy_peak_min_N2                      3.408369e+01 keV        smallest peak K_kin over CEP
+  kinetic_energy_peak_min_N2_deposit              3.408369e+01 keV        from deposited cep_scan.json (49-point CEP grid)
+  kinetic_energy_peak_max_N2_deposit              4.507010e+01 keV        from deposited cep_scan.json
+  quiver_amplitude_N2                             7.130141e+01 nm         max |x| of an electron initially at rest
+  forward_drift_N2                                2.646000e+01 nm         (3/32) N a0^2 lambda_L
+  forward_drift_formula_N2                        2.646000e+01 nm         
+  lab_crossing_time_rest_N2                       5.425287e+00 fs         electron initially at rest; exceeds the pulse support by the drift
+
+Pulse of N = 8 cycles (cos^2 envelope)
+  pulse_support_N8                                2.134810e+01 fs         N lambda_L / c (full support)
+  pulse_length_N8                                 6.400000e+00 um         N lambda_L
+  fwhm_field_envelope_N8                          1.067405e+01 fs         FWHM of the vector-potential envelope
+  fwhm_intensity_envelope_N8                      7.771919e+00 fs         FWHM of the envelope squared
+  peak_field_over_E_ref_min_N8                    9.906860e-01            min over CEP of max|a'|/a0
+  peak_field_over_E_ref_max_N8                    1.000000e+00            max over CEP (attained at phi0 = pi/2)
+  peak_field_min_N8                               1.669918e+12 V/m        
+  peak_field_max_N8                               1.685618e+12 V/m        
+  kinetic_energy_peak_max_N8                      4.507011e+01 keV        largest transient K_kin over CEP
+  kinetic_energy_peak_min_N8                      4.421491e+01 keV        smallest peak K_kin over CEP
+  kinetic_energy_peak_min_N8_deposit              4.421486e+01 keV        from deposited cep_scan.json (49-point CEP grid)
+  kinetic_energy_peak_max_N8_deposit              4.507004e+01 keV        from deposited cep_scan.json
+  quiver_amplitude_N8                             5.432488e+01 nm         max |x| of an electron initially at rest
+  forward_drift_N8                                1.058400e+02 nm         (3/32) N a0^2 lambda_L
+  forward_drift_formula_N8                        1.058400e+02 nm         
+  lab_crossing_time_rest_N8                       2.170115e+01 fs         electron initially at rest; exceeds the pulse support by the drift
+
+Co-propagating ('surfing') electron of the convergence study
+  surfing_kappa                                   5.012563e-02            
+  surfing_kinetic_energy                          4.598991e+00 MeV        
+  surfing_crossing_time_phase                     2.589686e+03 1/omega_L  deposited convergence.json: t1
+  surfing_crossing_time                           1.099858e+00 ps         
+  surfing_interaction_length                      3.281290e+02 um         distance travelled inside the two-cycle pulse
+  surfing_interaction_length_in_wavelengths       4.101613e+02 lambda_L   
+
+Consistency with the approximate target values supplied with the revision task
+  photon_energy_eV                 computed 1.549802e+00  target 1.550e+00  deviation -0.01%
+  epsilon_L                        computed 3.032888e-06  target 3.030e-06  deviation +0.10%
+  E_ref_V_per_m                    computed 1.685618e+12  target 1.690e+12  deviation -0.26%
+  I_ref_W_per_cm2                  computed 3.771011e+17  target 3.800e+17  deviation -0.76%
+  E_ref_over_E_schwinger           computed 1.273813e-06  target 1.270e-06  deviation +0.30%
+  pulse_support_fs_N2              computed 5.337026e+00  target 5.340e+00  deviation -0.06%
+  pulse_support_fs_N8              computed 2.134810e+01  target 2.135e+01  deviation -0.01%
+  max_kinetic_energy_keV           computed 4.507011e+01  target 4.510e+01  deviation -0.07%
+  kinetic_energy_min_keV_N2        computed 3.408369e+01  target 3.410e+01  deviation -0.05%
+  kinetic_energy_min_keV_N8        computed 4.421491e+01  target 4.420e+01  deviation +0.03%
+  surfing_crossing_time_ps         computed 1.099858e+00  target 1.100e+00  deviation -0.01%
+  chi_characteristic_kappa1        computed 1.273813e-06  target 1.300e-06  deviation -2.01%
+  chi_characteristic_surfing       computed 6.385067e-08  target 6.400e-08  deviation -0.23%
+worst deviation 2.01% (tolerance 4%; the targets are rounded to two or three digits) -> CONSISTENT
+wrote data\results\units.json and data/results/units_table.csv

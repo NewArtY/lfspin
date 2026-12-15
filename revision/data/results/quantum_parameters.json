@@ -1,0 +1,217 @@
+{
+ "config": {
+  "_comment": "Illustrative dimensional interpretation (NOT an experiment performed by the authors): a Ti:sapphire wavelength and the amplitude used in the article. 'targets' are approximate consistency values supplied with the revision task, rounded to two or three significant digits (hence the 4% tolerance); the scripts compute every quantity independently from CODATA constants and the deposited data and only COMPARE with these.",
+  "wavelength_nm": 800.0,
+  "a0": 0.42,
+  "N_list": [
+   2,
+   8
+  ],
+  "surfing_gamma0": 10.0,
+  "n_phi_scan": 361,
+  "targets": {
+   "photon_energy_eV": 1.55,
+   "epsilon_L": 3.03e-06,
+   "E_ref_V_per_m": 1690000000000.0,
+   "I_ref_W_per_cm2": 3.8e+17,
+   "E_ref_over_E_schwinger": 1.27e-06,
+   "pulse_support_fs_N2": 5.34,
+   "pulse_support_fs_N8": 21.35,
+   "max_kinetic_energy_keV": 45.1,
+   "kinetic_energy_min_keV_N2": 34.1,
+   "kinetic_energy_min_keV_N8": 44.2,
+   "surfing_crossing_time_ps": 1.1,
+   "chi_characteristic_kappa1": 1.3e-06,
+   "chi_characteristic_surfing": 6.4e-08
+  },
+  "target_tolerance_relative": 0.04,
+  "radiation_reaction": {
+   "inflated_sigma": [
+    0.01,
+    0.001,
+    0.0001
+   ],
+   "phi_list": [
+    0.0,
+    0.7,
+    1.5707963267948966
+   ],
+   "large_a0_list": [
+    0.42,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    30.0,
+    63.0,
+    100.0
+   ],
+   "fit_sigma": [
+    0.01,
+    0.005,
+    0.0025
+   ],
+   "noise_floor_rad": 1e-12
+  }
+ },
+ "epsilon_L": 3.032887794225396e-06,
+ "kappas": {
+  "electron initially at rest": 1.0,
+  "co-propagating, gamma0 = 10": 0.05012562893380057,
+  "counter-propagating, gamma0 = 10": 19.9498743710662
+ },
+ "chi": {
+  "linear, N=2": {
+   "max_abs_da_over_a0": 1.0,
+   "min_over_cep_over_a0": 0.9060248235438075,
+   "phi_at_max": 1.5707963267948966,
+   "eta_at_max_over_T": 0.5,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": 0.0,
+   "chi_max": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  },
+  "linear, N=8": {
+   "max_abs_da_over_a0": 1.0,
+   "min_over_cep_over_a0": 0.9906859598264686,
+   "phi_at_max": 1.5707963267948966,
+   "eta_at_max_over_T": 0.5,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": 0.0,
+   "chi_max": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  },
+  "elliptical delta=0.5, N=2": {
+   "max_abs_da_over_a0": 0.8944271909999159,
+   "min_over_cep_over_a0": 0.812481154660587,
+   "phi_at_max": 1.5707963267948966,
+   "eta_at_max_over_T": 0.5,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": -0.10557280900008414,
+   "chi_max": {
+    "electron initially at rest": 1.1393328703709196e-06,
+    "co-propagating, gamma0 = 10": 5.710977669229463e-08,
+    "counter-propagating, gamma0 = 10": 2.27295476307261e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  },
+  "elliptical delta=0.5, N=8": {
+   "max_abs_da_over_a0": 0.8944271909999159,
+   "min_over_cep_over_a0": 0.886117433838068,
+   "phi_at_max": 1.5707963267948966,
+   "eta_at_max_over_T": 0.5,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": -0.10557280900008414,
+   "chi_max": {
+    "electron initially at rest": 1.1393328703709196e-06,
+    "co-propagating, gamma0 = 10": 5.710977669229463e-08,
+    "counter-propagating, gamma0 = 10": 2.27295476307261e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  },
+  "circular, N=2": {
+   "max_abs_da_over_a0": 0.7071067811865476,
+   "min_over_cep_over_a0": 0.7071067811865472,
+   "phi_at_max": 0.008726646259971648,
+   "eta_at_max_over_T": 0.5000000000000917,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": -0.2928932188134524,
+   "chi_max": {
+    "electron initially at rest": 9.00721720867369e-07,
+    "co-propagating, gamma0 = 10": 4.5149242752812034e-08,
+    "counter-propagating, gamma0 = 10": 1.7969285174594568e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  },
+  "circular, N=8": {
+   "max_abs_da_over_a0": 0.7071067811865476,
+   "min_over_cep_over_a0": 0.7071067811865472,
+   "phi_at_max": 0.008726646259971648,
+   "eta_at_max_over_T": 0.5000000000003234,
+   "convergence_cep_grid": 0.0,
+   "convergence_phase_grid": 0.0,
+   "exceeds_a0_by": -0.2928932188134524,
+   "chi_max": {
+    "electron initially at rest": 9.00721720867369e-07,
+    "co-propagating, gamma0 = 10": 4.5149242752812034e-08,
+    "counter-propagating, gamma0 = 10": 1.7969285174594568e-05
+   },
+   "chi_characteristic": {
+    "electron initially at rest": 1.2738128735746663e-06,
+    "co-propagating, gamma0 = 10": 6.385067143190195e-08,
+    "counter-propagating, gamma0 = 10": 2.5412406800061427e-05
+   }
+  }
+ },
+ "envelope_bound_max_f2_plus_df2": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "8": 1.0
+ },
+ "field_invariants_plane_wave": {
+  "linear": {
+   "max_abs_E2_minus_B2": 0.0,
+   "max_abs_E_dot_B": 0.0,
+   "max_E2": 0.16605696625580585
+  },
+  "elliptical delta=0.5": {
+   "max_abs_E2_minus_B2": 2.7755575615628914e-17,
+   "max_abs_E_dot_B": 0.0,
+   "max_E2": 0.13305428777641354
+  }
+ },
+ "linear_bound_holds": true,
+ "summary": {
+  "chi_max_rest_linear": 1.2738128735746663e-06,
+  "chi_max_surfing_linear": 6.385067143190195e-08,
+  "chi_max_counter_linear": 2.5412406800061427e-05,
+  "linear_max_exceeds_a0_by": 0.0
+ },
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:05:28+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

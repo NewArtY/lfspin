@@ -1,0 +1,13 @@
+{
+ "_comment": "Residuals of Maxwell's equations for the focused-pulse model (Report A, comment 2): fourth-order finite differences of the fields at random points inside the beam (|x|, |y| < 0.7 w0, |z| < z_R/2) and inside the pulse.",
+ "a0": 0.42,
+ "N": 2,
+ "phi": 0.7,
+ "modes": ["isodiffracting", "equal_waist"],
+ "waists_in_wavelengths": [5, 7.5, 10, 15, 20],
+ "n_points": 40,
+ "seed": 3,
+ "fd_step": 0.02,
+ "identity_tolerance": 1e-8,
+ "order_one_bound": 2.0
+}

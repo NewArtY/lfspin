@@ -1,0 +1,23 @@
+# 2026-12-13 23:56:36 start (pid 24716)
+=== variant A (both penalties), seed 1, threads 1, Adam 32000, L-BFGS 3000 ===
+step      0 loss 3.5177e+01 orb 6.012e-02 spin 1.894e-02 inv_used 1.749e+00 uu 3.495e+00 SS 2.588e-03 best 3.5177e+01 t=0s
+step   2000 loss 1.1064e-03 orb 5.333e-05 spin 4.641e-05 inv_used 4.260e-05 uu 6.185e-06 SS 7.902e-05 best 1.0347e-03 t=198s
+step   4000 loss 4.7387e-05 orb 7.024e-06 spin 1.753e-06 inv_used 7.130e-07 uu 1.341e-06 SS 8.522e-08 best 4.7387e-05 t=421s
+step   6000 loss 4.4166e-04 orb 5.568e-06 spin 5.217e-06 inv_used 2.022e-05 uu 1.074e-05 SS 2.970e-05 best 1.5582e-05 t=640s
+step   8000 loss 1.0260e-04 orb 7.299e-06 spin 9.042e-06 inv_used 2.128e-06 uu 2.604e-06 SS 1.651e-06 best 1.5582e-05 t=851s
+step  10000 loss 2.2129e-05 orb 2.257e-06 spin 1.456e-06 inv_used 2.217e-07 uu 3.563e-07 SS 8.709e-08 best 8.7329e-06 t=1038s
+step  12000 loss 1.4273e-05 orb 8.146e-07 spin 3.632e-07 inv_used 3.813e-07 uu 6.211e-07 SS 1.415e-07 best 5.3113e-06 t=1245s
+step  14000 loss 2.4465e-05 orb 4.720e-07 spin 3.365e-07 inv_used 9.941e-07 uu 2.638e-07 SS 1.724e-06 best 4.2924e-06 t=1451s
+step  16000 loss 1.0729e-05 orb 5.544e-07 spin 3.387e-07 inv_used 2.639e-07 uu 2.647e-07 SS 2.631e-07 best 3.2174e-06 t=1671s
+step  18000 loss 1.9221e-05 orb 3.384e-07 spin 3.247e-07 inv_used 7.770e-07 uu 1.841e-07 SS 1.370e-06 best 2.4914e-06 t=1888s
+step  20000 loss 7.5285e-06 orb 4.002e-07 spin 8.823e-08 inv_used 2.031e-07 uu 3.872e-07 SS 1.904e-08 best 1.9307e-06 t=2115s
+step  22000 loss 5.2086e-06 orb 1.734e-07 spin 5.661e-08 inv_used 1.826e-07 uu 9.734e-08 SS 2.678e-07 best 1.8580e-06 t=2327s
+step  24000 loss 3.5401e-06 orb 1.577e-07 spin 5.542e-08 inv_used 1.056e-07 uu 7.423e-08 SS 1.370e-07 best 1.1409e-06 t=2538s
+step  26000 loss 2.5068e-06 orb 1.176e-07 spin 3.415e-08 inv_used 7.317e-08 uu 4.179e-08 SS 1.045e-07 best 9.8213e-07 t=2749s
+step  28000 loss 1.4422e-06 orb 1.195e-07 spin 1.246e-08 inv_used 2.244e-08 uu 4.403e-08 SS 8.493e-10 best 5.9566e-07 t=2956s
+step  30000 loss 1.5284e-06 orb 1.374e-07 spin 1.054e-08 inv_used 1.989e-08 uu 3.955e-08 SS 2.258e-10 best 5.2140e-07 t=3168s
+step  31999 loss 1.5026e-06 orb 1.277e-07 spin 8.736e-09 inv_used 2.275e-08 uu 4.544e-08 SS 5.695e-11 best 5.0260e-07 t=3388s
+after Adam: {"max_err_gamma": 0.0005138625989788981, "max_err_u": 0.00042310347449411867, "max_err_S": 5.304183614485841e-05, "max_err_zeta": 5.529432370678263e-05, "max_err_Sigma_deg": 0.003050508224505139, "max_abs_uu_minus_1": 0.0010279597991988965, "max_abs_SS_plus_1": 3.8390780018326964e-05, "max_abs_S_dot_u": 8.076907924137427e-05}
+final: {"max_err_gamma": 0.0005152751115828913, "max_err_u": 0.0005802651618079628, "max_err_S": 3.3058202360901345e-05, "max_err_zeta": 3.3722143571010915e-05, "max_err_Sigma_deg": 0.0018858062201618567, "max_abs_uu_minus_1": 0.001030959332420034, "max_abs_SS_plus_1": 3.1686992716162266e-05, "max_abs_S_dot_u": 8.069651461809727e-05}
+Adam 3388 s, L-BFGS 1404 s (3751 closure evaluations)
+# 2026-12-14 01:16:31 wrote data\results\ablation_inv\ablation_inv_A_seed1.json

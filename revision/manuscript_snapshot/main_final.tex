@@ -1,0 +1,2111 @@
+\pdfoutput=1
+\documentclass[
+ aps,
+ pra,
+ reprint,
+ amsmath,
+ amssymb,
+ superscriptaddress,
+ floatfix,
+ nofootinbib
+]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{color}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{\providecommand{\orcidlink}[1]{}}
+
+\newcommand{\ud}{\mathrm{d}}
+\newcommand{\Sv}{\bm{S}}
+\newcommand{\uv}{\bm{u}}
+\newcommand{\CEP}{\varphi_{0}}
+\newcommand{\Ekin}{E_{\mathrm{kin}}}
+\newcommand{\epsL}{\varepsilon_{L}}
+\newcommand{\Kaz}{K_{\mathrm{az}}}
+\newcommand{\Kop}{K_{\mathrm{op}}}
+% References to numbered objects of the Supplemental Material: \SMsec{label}{number},
+% \SMtab{label}{number}, \SMfig{label}{number}.  The numbers are typed by hand and checked
+% against supplement.aux by
+% scripts/check_manuscript_numbers.py.
+\newcommand{\SMsec}[2]{Sec.~#2}
+\newcommand{\SMtab}[2]{Table~S#2}
+\newcommand{\SMfig}[2]{Fig.~S#2}
+
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Rapidity-Coupled Spin Dynamics in Pulsed Laser Fields: Exact Light-Front
+Solutions, Numerical Benchmarks, and Physics-Informed Neural Networks}
+
+\author{N.~S. Akintsov\,\orcidlink{0000-0002-1040-1292}}
+\email[Corresponding author: ]{akintsov777@ntu.edu.cn}
+\affiliation{School of Artificial Intelligence and Computer Science,
+Nantong University, Nantong 226019, China}
+
+\author{A.~P. Nevecheria\,\orcidlink{0000-0001-6736-4691}}
+\email{artiom.nevecherya@gmail.com}
+\affiliation{Department of Mathematical and Computer Methods,
+Kuban State University, Krasnodar 350040, Russia}
+
+\author{S.~N. Andreev\,\orcidlink{0000-0003-3588-2894}}
+\email{andreev.sn@mipt.ru}
+\affiliation{Department of Radiophotonics, Research Center for
+Telecommunications, Moscow Institute of Physics and Technology, National
+Research University, Dolgoprudny 141701, Russia}
+
+\author{Qing-Hua Qin\,\orcidlink{0000-0003-0948-784X}}
+\email{qinghua.qin@smbu.edu.cn}
+\affiliation{Institute of Advanced Interdisciplinary Technology,
+Shenzhen MSU-BIT University, Shenzhen 518172, China}
+
+\date{\today}
+
+\begin{abstract}
+The spin of an electron crossing a few-cycle laser pulse raises two distinct
+questions: what rotation remains after the pulse, and what the polarization
+does while the field is on, where the carrier-envelope phase (CEP) fixes how
+the carrier sits under the envelope. For a plane-wave pulse both have exact
+answers within the classical Lorentz and Bargmann--Michel--Telegdi equations.
+For linear polarization and an electron initially at rest, the rest-frame
+polarization rotates through $\Sigma=2\arctan(a_{x}/2)+a_{e}a_{x}$, with
+$a_{x}$ the normalized vector potential and $a_{e}$ the anomaly; an explicit
+transfer operator extends the solution to arbitrary initial momentum and spin.
+The electric field sets the rate of rotation and the potential the accumulated
+angle, so that, for linear polarization and a potential that returns to its
+initial value, a transient rotation of more than twenty degrees coexists with a
+net rotation that vanishes for every CEP. The peak transient angle varies with the
+CEP by $3.02^{\circ}$ for a two-cycle and by $0.22^{\circ}$ for an eight-cycle
+pulse at $a_{0}=0.42$; this sensitivity is governed by the curvature of the
+envelope and falls as the inverse square of the pulse length. For an 800-nm
+carrier these parameters correspond to a reference intensity of
+$3.8\times10^{17}\,\mathrm{W\,cm^{-2}}$ and transient kinetic energies up to
+45~keV, where the quantum parameter is of order $10^{-6}$; radiation reaction
+and finite focusing are quantified as corrections. For elliptical polarization
+we derive the next-order correction to the net-rotation holonomy in closed
+form. The exact solution finally serves as a benchmark for fixed-step
+integrators and for a physics-informed neural network, which is validated
+against it and is not the source of the physical results.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The spin of an electron that crosses an intense laser pulse poses two questions
+which are easily conflated. The first concerns the final state: by how much has
+the polarization been rotated once the field is gone? The second concerns the
+transient: what does the polarization do while the pulse is on, where a second
+interaction---the emission of a photon, a collision, the action of a
+probe---would find it? The two are not answered by the same quantity. The
+field of the pulse sets the instantaneous rate at which the spin turns, the
+angle reached at a given instant is the integral of that rate, and for a pulse
+of finite duration the integral over the whole pulse can vanish although the
+angle reached on the way is large. Few-cycle pulses sharpen the distinction,
+because the transient then depends on how the carrier sits under the envelope,
+that is, on the carrier-envelope phase (CEP), which is now stabilized and
+controlled in the
+laboratory~\cite{Paulus2001,Baltuska2003,Kienberger2004,Kling2006,Heide2019}.
+
+The practical interest of these questions comes from laser-driven sources of
+polarized particles. Multi-petawatt facilities are in
+operation~\cite{Radier2022}, focused intensities above
+$10^{23}\,\mathrm{W\,cm^{-2}}$ have been reached~\cite{Yoon2021}, and
+spin-polarized electron and photon beams are being developed for
+laser--electron collisions and plasma
+accelerators~\cite{Li2019,Li2020,Nie2021,Wen2019,Wu2020,Buescher2020}. In that
+context the spin is followed numerically, with particle pushers and,
+increasingly, with neural-network solvers whose accuracy is usually quoted
+against another numerical solution. An exactly solvable configuration is
+therefore useful twice over: it shows what the sub-cycle structure of the field
+does to the spin without a numerical intermediary, and it fixes the error of
+any solver applied to it.
+
+The plane-wave pulse is such a configuration, and most of its structure has
+been known for a long time. For a pulse of arbitrary envelope and CEP the orbit
+of a classical electron is given algebraically by the conservation laws that
+underlie the Volkov solution~\cite{Wolkow1935}, because the light-front
+projection $k\cdot u$ is conserved for any potential $A^{\mu}(\eta)$,
+$\eta=k\cdot x$. The Bargmann--Michel--Telegdi (BMT) spin
+equation~\cite{BMT1959,Thomas1926,Costella2001} along that orbit is linear in
+the light-front phase: at $g=2$ its propagator is a null rotation in the little
+group of $k$~\cite{Kupersztych1976}, and for linear polarization the
+anomalous-moment part is a rotation about a fixed axis, so that the spin is an
+algebraic function of the instantaneous vector potential at any
+$g$~\cite{Ternov1968,Bagrov2014,Walser2002}. For elliptical polarization at
+$g\neq2$ no closed-form solution is known to us beyond the constant-modulus
+profile~\cite{Bagrov2014}, and the net rotation left after the pulse is a
+holonomy of second order in the anomaly~\cite{Akintsov2026holonomy}. Beyond the
+classical BMT picture, loop corrections make the spin coupling field
+dependent~\cite{Ilderton2020}, and temporally asymmetric subcycle or chirped
+pulses rotate the spin of relativistic beams~\cite{Wei2023}. The exact
+solvability of the linearly polarized case is thus not a result of the present
+work.
+
+What we do with it is the following. We cast the solution in variables in which
+the transient and the final state can be read off separately: the four-velocity
+is carried by two rapidities tied by the light-front constant, and the spin by
+the angle $\Sigma$ through which the rest-frame polarization has turned. For an
+electron initially at rest that angle is a function of the instantaneous vector
+potential alone, which makes the distinction drawn above explicit---the
+electric field gives the rate, the potential gives the angle, and the angle
+returns to zero with the potential, for every CEP---and which reduces the CEP
+dependence of the transient to that of the largest potential reached. This in
+turn gives the scaling of the effect in closed form: its relative size is fixed
+by the curvature of the envelope and falls as the inverse square of the pulse
+length, while as a function of the amplitude it passes through a maximum
+instead of saturating. Because the scalar angle is tied to particular initial
+conditions, we also write out the transfer operator that applies to an
+arbitrary initial momentum and spin orientation, and state when a single angle
+suffices. For elliptical polarization we derive the next-order correction to
+the holonomy in closed form, confirm it by arbitrary-precision integration, and
+show at which order a dependence on the CEP enters. Since a formula of
+this kind is useful only if one knows where it applies, we restore the physical
+units, evaluate the quantum parameter and the accumulated radiation reaction
+for the pulses considered, and compare the plane-wave results with those for a
+focused pulse along the actual trajectory.
+
+The same solution is then used as a benchmark. Four fixed-step integration
+schemes and a physics-informed neural network are tested against it. The
+network is a solver validated on a problem whose answer is known; it is not the
+origin of any of the physical results, and for a single trajectory it offers no
+computational advantage over direct integration. Its interest here is that a
+differentiable, data-free representation of the coupled orbital and spin
+dynamics can be given an error that is measured against an exact result, and
+that the contribution of its individual ingredients can then be tested by
+controlled ablation.
+
+Two of our recent studies bound the problem from either side. A rapidity-based
+coupled-parameter description and a Lorentz-constrained neural solver were
+developed for \emph{spin-independent} electron motion in focused Gaussian laser
+fields~\cite{AkintsovPPCF2026}; that work does not treat the spin sector. The
+net rotation left \emph{after} an elliptically polarized plane-wave pulse was
+identified as a holonomy of magnitude $\tfrac12a_{e}^{2}|\mathcal{A}|$, with
+$a_{e}$ the electron anomaly and $\mathcal{A}$ twice the signed area enclosed
+by the transverse potential~\cite{Akintsov2026holonomy}; that work concerns the
+post-pulse invariant rather than the dynamics inside the pulse. The present
+article treats the intra-pulse dynamics and recovers the post-pulse statements
+for both polarizations as limits.
+
+The article is organized as follows. Section~\ref{sec:orbital} introduces the
+dimensionless variables, the plane-wave invariants, the algebraic orbit and its
+rapidity parameterization. Section~\ref{sec:spin} derives the spin dynamics in
+these variables: the $g=2$ propagator, the anomalous contribution, the
+closed-form solution for linear polarization, its extension to general initial
+conditions, and its limits. Section~\ref{sec:cep} applies the result to
+CEP-resolved polarization dynamics: the physical scales of the pulses
+considered, the vanishing of the post-pulse rotation, the CEP dependence of the
+transient and its scaling with pulse length and amplitude, the transition to
+elliptical polarization with the higher-order holonomy, and the relation of the
+computed spin trajectory to a measurement. Section~\ref{sec:numerics} uses the
+closed form as a benchmark for four fixed-step integration schemes, and
+Sec.~\ref{sec:pinn} for the physics-informed neural network, including
+ablations of its input embedding and of its invariant penalties.
+Section~\ref{sec:discussion} discusses the physical and numerical implications,
+the regime of validity of the classical plane-wave model and the limitations of
+the treatment, and Sec.~\ref{sec:conclusions} concludes.
+
+
+\section{Plane-wave orbital dynamics}
+\label{sec:orbital}
+
+\subsection{Dimensionless variables and light-front invariants}
+\label{sec:invariants}
+
+All equations are written in dimensionless variables built on the carrier
+angular frequency $\omega_{L}$ of the laser. Time, position and proper time are
+measured in units of $\omega_{L}^{-1}$ and $c/\omega_{L}$, momenta and energies
+in units of $m_{e}c$ and $m_{e}c^{2}$, and the charge in units of $|e|$:
+\begin{equation}
+\begin{gathered}
+t=\omega_{L}t_{\mathrm{ph}},\qquad
+\bm{r}=\frac{\omega_{L}\bm{r}_{\mathrm{ph}}}{c},\qquad
+\tau=\omega_{L}\tau_{\mathrm{ph}},\\
+\bm{a}=\frac{|e|\bm{A}_{\mathrm{ph}}}{m_{e}c},\qquad
+\bm{E}=\frac{|e|\bm{E}_{\mathrm{ph}}}{m_{e}c\,\omega_{L}},\qquad
+\bm{B}=\frac{|e|\bm{B}_{\mathrm{ph}}}{m_{e}\omega_{L}} ,
+\end{gathered}
+\label{eq:units}
+\end{equation}
+where the subscript ``ph'' marks quantities in SI units and is dropped for the
+dimensionless ones used from here on. The electron then has charge $q=-1$ and
+unit mass, the metric is $(+,-,-,-)$, and the carrier has unit angular
+frequency. We keep the symbol $\omega$ in the formulas so that the origin of
+each factor remains visible; in the dimensionless variables $\omega=1$, and all
+numerical results are obtained with that value. This is a choice of the unit
+of time and nothing more. In particular it does not imply
+$\hbar\omega_{L}=m_{e}c^{2}$: the ratio
+\begin{equation}
+\epsL=\frac{\hbar\omega_{L}}{m_{e}c^{2}}
+\label{eq:epsL}
+\end{equation}
+is an independent parameter, which does not appear in the classical equations
+at all and equals $3.03\times10^{-6}$ for a carrier wavelength of 800~nm. The
+physical frequency is restored when the results are converted to dimensional
+quantities (Sec.~\ref{sec:pulse}) and when quantum effects are assessed
+(Sec.~\ref{sec:validity}); the conversion of every quantity used in this
+article is tabulated in the Supplemental Material~\cite{SupplMat}
+(\SMsec{sec:units}{I}).
+
+The field is a plane wave of arbitrary envelope and carrier-envelope phase, so
+that the normalized transverse potential depends on the light-front phase
+alone,
+\begin{equation}
+\bm{a}_{\perp}=\bm{a}_{\perp}(\eta),\qquad \eta=k\cdot x=\omega(t-z),\qquad
+k^{2}=0 ,
+\label{eq:phase}
+\end{equation}
+with $k^{\mu}$ the null wave four-vector; in SI units
+$\eta=\omega_{L}(t_{\mathrm{ph}}-z_{\mathrm{ph}}/c)$. The field tensor is then
+built from $k^{\mu}$ and $\bm{a}_{\perp}'=\ud\bm{a}_{\perp}/\ud\eta$ alone,
+with $\bm{E}_{\perp}=-\omega\bm{a}_{\perp}'$ and
+$\bm{B}=\hat{\bm z}\times\bm{E}$, and
+\begin{equation}
+k_{\mu}F^{\mu\nu}=0
+\label{eq:kF}
+\end{equation}
+identically, whatever the envelope and the carrier-envelope phase. Two
+consequences follow directly from Eq.~(\ref{eq:kF}) and the Lorentz force. The
+light-front projection of the four-velocity,
+\begin{equation}
+\kappa\equiv\frac{k\cdot u}{\omega}=\gamma-u_{z} ,
+\label{eq:kappa}
+\end{equation}
+is conserved, so that $\ud\eta/\ud\tau=\omega\kappa$ with $\tau$ the proper
+time (in SI units $\ud\eta/\ud\tau_{\mathrm{ph}}=\omega_{L}\kappa$), and the
+light-front phase can replace the proper time as the independent variable. The
+transverse canonical momentum $\bm{u}_{\perp}-\bm{a}_{\perp}(\eta)$ is
+conserved as well. An envelope does not break this structure: for a pulse
+propagating in vacuum the envelope is itself a function of $\eta$, so
+Eqs.~(\ref{eq:kF}) and (\ref{eq:kappa}) hold for a pulse of any shape, duration
+and CEP. They do not hold for a focused pulse, in which the field also depends
+on the transverse coordinates; Sec.~\ref{sec:validity} quantifies the
+difference.
+
+\subsection{Volkov orbit}
+\label{sec:volkov}
+
+The two invariants make the orbit algebraic in $\eta$,
+\begin{equation}
+\begin{split}
+\bm{u}_{\perp}&=\bm{u}_{\perp0}+\bm{a}_{\perp}(\eta)-\bm{a}_{\perp}(0),\\
+\gamma&=\frac{1}{2}\Big[\kappa+\frac{1+\bm{u}_{\perp}^{2}}{\kappa}\Big],\qquad
+u_{z}=\gamma-\kappa ,
+\end{split}
+\label{eq:volkov}
+\end{equation}
+the classical counterpart of the Volkov solution~\cite{Wolkow1935}; for an
+initial condition given at a phase $\eta_{i}\neq0$ the potential
+$\bm{a}_{\perp}(0)$ is replaced by $\bm{a}_{\perp}(\eta_{i})$. No differential
+equation remains in the orbital sector: given $\kappa$ and the initial
+transverse velocity, the four-velocity at phase $\eta$ is fixed by the
+instantaneous potential. For an electron initially at rest, which is the
+configuration of the CEP analysis of Sec.~\ref{sec:cep} and of the main
+benchmark of Sec.~\ref{sec:pinn}, one has $\kappa=1$ and
+\begin{equation}
+\gamma-1=\frac{a_{x}^{2}}{2}
+\label{eq:gamma_rest}
+\end{equation}
+exactly for linear polarization along $x$; the reference integrator reproduces
+this identity to $2\times10^{-16}$. The reference solutions, the convergence
+study of Sec.~\ref{sec:numerics} and the neural solver of
+Sec.~\ref{sec:pinn} all rest on Eq.~(\ref{eq:volkov}).
+
+\subsection{Rapidity parameterization}
+\label{sec:rapidity}
+
+Instead of the velocity components we carry the four-velocity by two rapidity
+variables, a longitudinal (light-front) rapidity $\theta$ and a transverse
+rapidity $\phi$, defined as the image of the rest-frame vector under an ordered
+product of two boosts,
+\begin{equation}
+\begin{split}
+u^{\mu}&=\big[e^{\theta K_{z}}e^{\phi K_{x}}\big]^{\mu}{}_{\nu}\,(1,0,0,0)^{\nu}\\
+&=(\cosh\theta\cosh\phi,\ \sinh\phi,\ 0,\ \cosh\phi\sinh\theta) ,
+\end{split}
+\label{eq:urap}
+\end{equation}
+where $K_{x}$ and $K_{z}$ generate boosts along $x$ and $z$. The two generators
+do not commute, and the order of the factors is part of the definition. Three
+properties make this parameterization the natural one for a plane wave. The
+mass shell is satisfied identically,
+$u\cdot u=\cosh^{2}\phi\,(\cosh^{2}\theta-\sinh^{2}\theta)-\sinh^{2}\phi=1$, so
+no constraint has to be imposed or monitored. The energy is
+$\gamma=\cosh\theta\cosh\phi$. And the light-front constant of
+Eq.~(\ref{eq:kappa}) becomes
+\begin{equation}
+\kappa=\gamma-u_{z}=\cosh\phi\,e^{-\theta} ,
+\label{eq:kappa_rap}
+\end{equation}
+which ties the two rapidities together: they are not independent variables but
+a single degree of freedom once $\kappa$ is fixed.
+
+Inserting Eq.~(\ref{eq:urap}) into Eq.~(\ref{eq:volkov}) for a pulse polarized
+along $x$ gives the orbit in rapidity form,
+\begin{equation}
+\sinh\phi=u_{x0}+a_{x}(\eta)-a_{x}(0),\qquad
+\theta=\ln\frac{\cosh\phi}{\kappa} ,
+\label{eq:orbit_rap}
+\end{equation}
+and differentiating at constant $\kappa$ gives the evolution equations
+\begin{equation}
+\frac{\ud\phi}{\ud\eta}=\frac{a_{x}'}{\cosh\phi},\qquad
+\frac{\ud\theta}{\ud\eta}=\tanh\phi\,\frac{\ud\phi}{\ud\eta} .
+\label{eq:rapidity}
+\end{equation}
+Equations~(\ref{eq:orbit_rap}) and (\ref{eq:rapidity}) hold to all orders in
+the field strength, require none of the small-parameter expansions that limit
+perturbative treatments, and reduce to a single longitudinal boost as
+$\phi\to0$. Rapidity-based coupled-parameter descriptions of relativistic
+charged-particle motion were developed in our earlier
+work~\cite{Akintsov2023,Akintsov2024,Akintsov2025} and extended to
+spin-independent electron dynamics in focused Gaussian laser fields with
+Lorentz-constrained neural-network modeling~\cite{AkintsovPPCF2026}. What the
+construction adds here is that the same two ordered rapidities, tied by the
+light-front invariant, carry the covariant spin dynamics as well, as
+Sec.~\ref{sec:spin} shows.
+
+
+\section{Exact spin dynamics}
+\label{sec:spin}
+
+\subsection{Covariant BMT equation}
+\label{sec:bmt}
+
+The spin four-vector $S^{\mu}$, constrained by $S\cdot u=0$ and $S\cdot S=-1$,
+obeys the covariant Bargmann--Michel--Telegdi
+equation~\cite{BMT1959,Thomas1926,Costella2001}
+\begin{equation}
+\frac{\ud S^{\mu}}{\ud\tau}
+=\frac{q}{m}\Big[\frac{g}{2}\,F^{\mu\nu}S_{\nu}
++\Big(\frac{g}{2}-1\Big)u^{\mu}\big(S_{\lambda}F^{\lambda\nu}u_{\nu}\big)\Big],
+\label{eq:bmt}
+\end{equation}
+with $q=-|e|$ the electron charge, $F^{\mu\nu}$ the field tensor and
+$g=2(1+a_{e})$ the gyromagnetic ratio, $a_{e}=(g-2)/2$ the anomaly; in the
+variables of Eq.~(\ref{eq:units}) $q/m=-1$. The orbital block does not depend
+on the spin, and for a plane-wave pulse of any envelope and CEP it is solved
+algebraically by Eq.~(\ref{eq:orbit_rap}). Equation~(\ref{eq:bmt}) is therefore
+a \emph{linear} equation for $S^{\mu}$ with coefficients that are known
+functions of $\eta$ once the orbit is known, and with
+$\ud/\ud\tau=\omega\kappa\,\ud/\ud\eta$ it can be integrated in the light-front
+phase along the exact orbit. This is what makes the configuration exactly
+solvable in the linearly polarized case and, in the general case, cheap to
+integrate: only four equations remain.
+
+\subsection{The \texorpdfstring{$g=2$}{g=2} propagator}
+\label{sec:g2}
+
+At $g=2$ the generator of Eq.~(\ref{eq:bmt}) is a combination of the two null
+rotations $N_{i}=n\wedge e_{i}$ of the little group of $k$, built from the
+normalized null direction $n^{\mu}=k^{\mu}/\omega$ and the two transverse unit
+vectors $e_{i}^{\mu}$. They commute and are nilpotent, and the generator is
+proportional to $\bm{a}_{\perp}'(\eta)$, so the propagator from $\eta=0$ to
+$\eta$ exponentiates the integrated potential
+$\Delta a_{i}(\eta)=a_{i}(\eta)-a_{i}(0)$ exactly,
+\begin{equation}
+\Lambda_{0}(\eta,0)=\exp\Big[\frac{\Delta a_{1}N_{1}+\Delta a_{2}N_{2}}{\kappa}\Big] ,
+\label{eq:nullrot}
+\end{equation}
+for any pulse~\cite{Kupersztych1976}; for the compactly supported pulses used
+here $a_{i}(0)=0$, so $\Delta a_{i}=a_{i}(\eta)$. It is the same Lorentz transformation
+that carries $u(0)$ to $u(\eta)$, so at $g=2$ the spin and the four-velocity
+are transported alike. That does not mean the polarization stands still:
+referred to the instantaneous rest frame through the inverse of the
+rotation-free boost $L(u)$ of Eq.~(\ref{eq:boost}), the same transformation
+contains a Wigner--Thomas rotation, which is the entire $g=2$
+precession and which Sec.~\ref{sec:closedform} evaluates in closed form.
+
+\subsection{Anomalous contribution}
+\label{sec:anomalous}
+
+Factoring the full propagator as $\Lambda_{0}V$, the remaining evolution $V$ is
+a rotation in the rest frame of $u(0)$ driven by the anomaly alone, about the
+axis $\hat{\bm n}\times\bm{a}_{\perp}'$ with $\hat{\bm n}$ the propagation
+direction~\cite{Ternov1968,Bagrov2014,Akintsov2026holonomy}. The whole
+difference between a $g=2$ moment and a real electron is thus a rotation whose
+axis is set by the direction of the transverse field derivative, and whose rate
+is proportional to $a_{e}$.
+
+Whether that rotation integrates in closed form depends on the polarization,
+because it depends on whether the axis stays fixed.
+
+\subsection{Closed form for linear polarization}
+\label{sec:closedform}
+
+For linear polarization along $x$ the axis $\hat{\bm n}\times\bm{a}_{\perp}'$
+is fixed along $\hat{\bm y}$, the rotations at different phases commute, and
+$V$ is a rotation through the angle
+$a_{e}\Delta a_{x}(\eta)$~\cite{Bagrov2014,Walser2002}. For an electron
+initially at rest with $S^{\mu}(0)=(0,0,0,1)$ this gives, with
+$a\equiv\Delta a_{x}(\eta)$,
+\begin{widetext}
+\begin{equation}
+S^{\mu}(\eta)=\Big(\zeta_{x}a-\zeta_{z}\frac{a^{2}}{2},\ \zeta_{x}-\zeta_{z}a,\ 0,\
+\zeta_{x}a+\zeta_{z}\Big(1-\frac{a^{2}}{2}\Big)\Big),\qquad
+\zeta_{x}=-\sin(a_{e}a),\qquad \zeta_{z}=\cos(a_{e}a) ,
+\label{eq:closedS}
+\end{equation}
+\end{widetext}
+at any $g$, envelope, CEP and $a_{0}$. The solution is exact, not perturbative
+in $a_{e}$: the reference integrator of Sec.~\ref{sec:numerics} reproduces
+Eq.~(\ref{eq:closedS}) to $8\times10^{-13}$ for the physical anomaly and for
+anomalies inflated to $a_{e}=0.05$ and $0.3$, for $N=2$ and $8$ cycles and
+several CEP values. The explicit matrix form of the generators, their
+nilpotency, the derivation of Eq.~(\ref{eq:closedS}) step by step and the
+comparison at inflated anomalies are given in the Supplemental
+Material~\cite{SupplMat}.
+
+The physically meaningful observable is not the laboratory direction of
+$S^{\mu}$ but the polarization in the instantaneous rest frame,
+\begin{equation}
+\bm{\zeta}=\bm{S}-\frac{S^{0}\bm{u}}{\gamma+1} ,
+\label{eq:zeta}
+\end{equation}
+where $L(u)$ is the rotation-free boost from the rest frame to the laboratory
+frame, Eq.~(\ref{eq:boost}), so that
+$S^{\mu}=L^{\mu}{}_{\nu}(u)\,(0,\bm{\zeta})^{\nu}$; the instantaneous
+rest-frame polarization is obtained with its inverse,
+$(0,\bm{\zeta})=L^{-1}(u)\,S$. For an electron initially
+at rest and $g=2$ one has $\kappa=1$,
+$u=(1+a^{2}/2,\,a,\,0,\,a^{2}/2)$ and, from Eq.~(\ref{eq:closedS}),
+$S=(-a^{2}/2,\,-a,\,0,\,1-a^{2}/2)$, whence
+\begin{equation}
+\begin{split}
+\bm{\zeta}&=\Big(-\frac{4a}{4+a^{2}},\ 0,\ \frac{4-a^{2}}{4+a^{2}}\Big)\\
+&=(-\sin\Sigma_{0},\,0,\,\cos\Sigma_{0}),\qquad
+\Sigma_{0}=2\arctan\frac{a_{x}}{2} .
+\end{split}
+\label{eq:sigma0}
+\end{equation}
+The null rotation of Eq.~(\ref{eq:nullrot}) is therefore the rotation-free
+boost $L(u)$ composed with a rotation about $\hat{\bm y}$ through $\Sigma_{0}$, and that
+angle is the entire spin precession of a $g=2$ moment along the orbit. For
+$|a_{x}|\ll1$ one has $\ud\Sigma_{0}/\ud\eta\simeq a_{x}'$, the rest-frame
+Larmor precession in the magnetic field of the wave, and the factor
+$(1+a_{x}^{2}/4)^{-1}$ carries its relativistic (Thomas)
+corrections~\cite{Thomas1926}.
+
+The anomalous rotation of Sec.~\ref{sec:anomalous} acts about the same axis
+$\hat{\bm y}$ and in the same sense, so the two angles simply add:
+\begin{equation}
+\Sigma(\eta)=2\arctan\frac{a_{x}(\eta)}{2}+a_{e}a_{x}(\eta) ,
+\label{eq:sigma}
+\end{equation}
+\begin{equation}
+\frac{\ud\Sigma}{\ud\eta}=\Omega_{0}+\Big(\frac{g}{2}-1\Big)\Omega_{a},\qquad
+\Omega_{0}=\frac{a_{x}'}{1+a_{x}^{2}/4},\qquad \Omega_{a}=a_{x}' ,
+\label{eq:sigmadot}
+\end{equation}
+where $\Omega_{0}$ is the $g=2$ precession with its Thomas correction and
+$\Omega_{a}$ the anomalous precession. Together with
+Eq.~(\ref{eq:rapidity}) this is a closed first-order system in the light-front
+phase for the joint orbital and spin evolution, which requires no separate
+integration of the four-velocity and which integrates in closed form. The angle
+$\Sigma$ extracted from the reference solution agrees with
+Eq.~(\ref{eq:sigma}) to $4\times10^{-13}\,\mathrm{rad}$, including for inflated
+anomalies, which also fixes the relative sense of the two rotations.
+
+Equation~(\ref{eq:sigmadot}) separates three things that the word ``rotation''
+tends to merge. The instantaneous \emph{rate} of rotation is proportional to
+$a_{x}'=-E_{x}/\omega$, that is, to the electric field of the wave (and
+equally to its magnetic field, $B_{y}=E_{x}$), reduced at large amplitude by
+the factor in front of it. The \emph{angle accumulated} up to the phase $\eta$
+is the integral of that rate; both terms being total derivatives, it depends
+only on the potential reached, Eq.~(\ref{eq:sigma}). The \emph{residual}
+rotation after the pulse is the same expression evaluated where the potential
+has returned to its initial value. Three consequences are used repeatedly
+below. The angular rate is proportional to the electric field with a
+potential-dependent prefactor,
+$\ud\Sigma/\ud\eta=[(1+a_{x}^{2}/4)^{-1}+a_{e}]\,a_{x}'$. The extrema of the
+angle occur at field zeros, where the potential peaks and the polarization is
+momentarily stationary, whereas the maximum angular rate need not coincide
+exactly with the maximum field magnitude. A transient rotation of tens
+of degrees is compatible with a residual rotation that is exactly zero. And
+whatever shifts the carrier under the envelope---the CEP---changes the transient
+through the largest potential that is reached, without affecting the residual
+rotation. These statements hold under the conditions of the derivation: linear
+polarization, an electron at rest before the pulse, a vanishing potential at
+the initial phase and, for the residual rotation, a potential that returns to
+its initial value.
+
+It matters that $\Sigma$, and not the laboratory angle, is quoted. The angle
+$\theta_{S}$ between the spatial part of $S^{\mu}$ and the propagation axis is
+frame dependent: the direction of the spatial part of the laboratory spin
+four-vector is not the rest-frame polarization direction used in this work,
+from which it differs by the boost. At $|a_{x}|=0.42$ one has $\theta_{S}=24.73^{\circ}$ at $g=2$, whereas
+$\Sigma_{0}=23.72^{\circ}$ and the anomalous term adds only $0.03^{\circ}$: the
+frame convention changes the answer by thirty times more than the anomaly does.
+
+\subsection{General initial momentum and spin orientation}
+\label{sec:general}
+
+Equation~(\ref{eq:sigma}) is the scalar-angle representation for an electron
+that is at rest, with its polarization along the propagation direction, at a
+phase where the potential vanishes. It should not be used without modification
+for other initial conditions. The factorization of Secs.~\ref{sec:g2} and
+\ref{sec:anomalous} is not restricted to them, however, and it gives the
+general solution as a transfer operator acting on the initial spin four-vector.
+
+Let the electron have the four-velocity $u_{i}$ and the rest-frame polarization
+$\bm{\zeta}_{i}$, $|\bm{\zeta}_{i}|=1$, at the phase $\eta_{i}$, so that
+$S_{i}^{\mu}=L^{\mu}{}_{\nu}(u_{i})\,(0,\bm{\zeta}_{i})^{\nu}$ with the
+rotation-free boost from the rest frame to the laboratory frame,
+$L(u)(1,\bm{0})=u$,
+\begin{equation}
+L(u)=\begin{pmatrix}\gamma & \bm{u}^{T}\\[2pt]
+\bm{u} & \ \bm{1}+\dfrac{\bm{u}\bm{u}^{T}}{\gamma+1}\end{pmatrix} ,
+\label{eq:boost}
+\end{equation}
+whose inverse gives Eq.~(\ref{eq:zeta}), $(0,\bm{\zeta})=L^{-1}(u)\,S$. For
+linear polarization along $x$, with
+$\Delta a_{x}=a_{x}(\eta)-a_{x}(\eta_{i})$ and $\kappa=n\cdot u_{i}$,
+\begin{equation}
+\begin{gathered}
+u(\eta)=\Lambda_{0}u_{i},\qquad S(\eta)=U(\eta,\eta_{i};u_{i})\,S_{i},\qquad
+U=\Lambda_{0}V,\\
+\Lambda_{0}=\bm{1}+\frac{\Delta a_{x}}{\kappa}N_{1}
++\frac{\Delta a_{x}^{2}}{2\kappa^{2}}\,n\,n^{T}\mathsf{g},\\
+V=\bm{1}+\sin(a_{e}\Delta a_{x})\,G_{1}
++\big[1-\cos(a_{e}\Delta a_{x})\big]G_{1}^{2},\\
+G_{1}=\frac{PN_{1}P}{\kappa},\qquad
+P=\bm{1}-u_{i}u_{i}^{T}\mathsf{g} ,
+\end{gathered}
+\label{eq:transfer}
+\end{equation}
+where $\mathsf{g}=\mathrm{diag}(1,-1,-1,-1)$ and $P$ projects onto the rest
+space of the initial four-velocity. The operator is algebraic in the increment
+of the potential. It reduces to the identity at $\eta=\eta_{i}$, preserves
+$S\cdot u=0$ and $S\cdot S=-1$ identically, and returns Eq.~(\ref{eq:closedS})
+for $u_{i}=(1,0,0,0)$, $S_{i}=(0,0,0,1)$ and $a_{x}(\eta_{i})=0$. The factor
+$V$ is a rotation of the rest space of $u_{i}$ about a fixed axis orthogonal to
+the propagation direction seen in that frame, through the angle
+$a_{e}\Delta a_{x}$, which does not involve $\kappa$; the factor
+$\Lambda_{0}$ does. The derivation, the operator ordering and the sign
+conventions are given in the Supplemental Material~\cite{SupplMat}
+(\SMsec{sec:general_supp}{II E}).
+
+Whether a single angle still describes the motion depends on the initial
+momentum, not on the initial spin. The polarization $\bm{\zeta}(\eta)$,
+referred to the instantaneous rest frame by Eq.~(\ref{eq:zeta}), is obtained
+from $\bm{\zeta}_{i}$ by two successive rotations: the anomalous one and the
+Wigner rotation contained in $\Lambda_{0}$. If the initial momentum lies in the
+plane of the polarization and propagation directions, $u_{y,i}=0$, both are
+rotations about $\hat{\bm y}$, and for \emph{any} initial spin orientation
+\begin{equation}
+\begin{split}
+\bm{\zeta}(\eta)&=R_{y}(-\Sigma)\,\bm{\zeta}_{i},\\
+\Sigma&=2\arctan\frac{u_{x,i}+\Delta a_{x}}{1+\kappa}
+-2\arctan\frac{u_{x,i}}{1+\kappa}+a_{e}\Delta a_{x} ,
+\end{split}
+\label{eq:sigma_general}
+\end{equation}
+with $R_{y}(\vartheta)$ the rotation about $+\hat{\bm y}$ through $\vartheta$,
+$R_{y}(\vartheta)\hat{\bm z}=(\sin\vartheta,0,\cos\vartheta)$. The component of
+the polarization along $\hat{\bm y}$ is then conserved and the components in
+the $x$--$z$ plane turn rigidly. Equation~(\ref{eq:sigma}) is the case
+$u_{x,i}=0$, $\kappa=1$, $a_{x}(\eta_{i})=0$. For an electron moving initially
+along the propagation axis, in either direction,
+$\Sigma=2\arctan[\Delta a_{x}/(1+\kappa)]+a_{e}\Delta a_{x}$: the $g=2$ part
+depends on the light-front constant---at $\Delta a_{x}=0.42$ it is
+$43.6^{\circ}$ for a co-propagating electron with $\gamma_{i}=10$
+($\kappa=0.050$), $23.7^{\circ}$ for an electron at rest and $2.3^{\circ}$ for a
+counter-propagating electron with $\gamma_{i}=10$ ($\kappa=19.95$)---whereas
+the anomalous part does not. If $u_{y,i}\neq0$ the two rotation axes differ,
+no single angle describes the motion, and the three-component vector
+$\bm{\zeta}(\eta)$ has to be obtained from Eq.~(\ref{eq:transfer}).
+
+We compared Eq.~(\ref{eq:transfer}) with a direct integration of the complete
+Lorentz and BMT system in proper time for 71 combinations of initial momentum
+(at rest; co- and counter-propagating with $\gamma_{i}=10$; transverse in and
+out of the polarization plane; oblique), initial spin orientation, pulse
+length, anomaly and initial phase, seven of which were repeated with an
+independent light-front integrator. The largest deviation of
+$\bm{\zeta}(\eta)$ over the pulse is $7\times10^{-12}$~rad, the level of the
+integration error, and Eq.~(\ref{eq:sigma_general}) agrees to the same level
+wherever $u_{y,i}=0$. For the 62 combinations initialized before the pulse,
+with equal initial and final potentials, the computed net rotation after the
+pulse is below $6\times10^{-12}$~rad. For the nine combinations initialized
+inside the pulse, at $\eta_{i}=T/3$, the final potential increment
+$\Delta a_{x}(T)=-a_{x}(\eta_{i})$ does not vanish: the final polarization is
+rotated by $0.049$--$0.086$~rad, and it is compared with the transfer-operator
+prediction at that increment, which it matches to the same level; no vanishing
+final rotation is assumed. Applied where it does not hold, with $u_{y,i}=0.5$, the
+single-angle formula is wrong by $6\times10^{-2}$~rad, which is the size of the
+effect that the full operator accounts for
+(Supplemental Material~\cite{SupplMat}, \SMtab{tab:general}{3}).
+
+\subsection{Elliptical polarization and the limits of the closed form}
+\label{sec:elliptical_theory}
+
+For elliptical polarization at $g\neq2$ the axis
+$\hat{\bm n}\times\bm{a}_{\perp}'$ turns with the potential, the rotations at
+different phases no longer commute, and beyond linear polarization a
+closed-form solution is known to us only for the constant-modulus
+profile~\cite{Bagrov2014}. Equation~(\ref{eq:sigma}) does not apply; the
+transfer operator keeps the form $U=\Lambda_{0}V$ with $\Lambda_{0}$ the null
+rotation of Eq.~(\ref{eq:nullrot}), but $V$ is then an ordered exponential.
+What survives after the pulse, where $\Lambda_{0}$ is the identity, is $V$
+alone: a rotation in the rest frame of the initial four-velocity which, to
+leading order in the anomaly, is a holonomy of magnitude
+$\tfrac12a_{e}^{2}|\mathcal{A}|$ about the propagation axis, with
+\begin{equation}
+\mathcal{A}=\int\big(a_{x}a_{y}'-a_{y}a_{x}'\big)\,\ud\eta
+\label{eq:area}
+\end{equation}
+twice the signed area enclosed by the curve $\bm{a}_{\perp}(\eta)$ in the
+polarization plane; the derivation is given in the companion
+paper~\cite{Akintsov2026holonomy}. The initial momentum enters $V$ only through
+the orientation of its axes in the rest frame, so the angle of this net
+rotation is the same for every initial momentum (we verified this for seven
+initial momenta, Supplemental Material~\cite{SupplMat}). Section~\ref{sec:ellipticity}
+follows it numerically from the linear case, where it vanishes, to the circular
+one and derives its next-order correction, and Sec.~\ref{sec:pinn_ell} tests
+the neural solver in the regime for which no closed form is available. Beyond
+the classical BMT description the spin of an electron in counterpropagating
+laser beams can also be rotated through its coupling to the photon
+spin~\cite{Bauke2014}.
+
+
+\section{CEP-resolved polarization dynamics}
+\label{sec:cep}
+
+\subsection{Pulse model, initial conditions and physical scales}
+\label{sec:pulse}
+
+We take a linearly polarized pulse with a $\cos^{2}$ envelope,
+\begin{equation}
+\begin{split}
+a_{x}(\eta)&=a_{0}\,\mathcal{E}(\eta)\cos(\eta+\CEP),\\
+\mathcal{E}(\eta)&=\cos^{2}\!\Big(\frac{\pi(\eta-T/2)}{T}\Big)
+=\sin^{2}\!\Big(\frac{\eta}{2N}\Big) ,
+\end{split}
+\label{eq:pulse}
+\end{equation}
+for $\eta\in[0,T]$ with $T=2\pi N$ and zero outside that window, in the
+variables of Eq.~(\ref{eq:units}), where the carrier has unit frequency. This
+compactly supported form has
+a continuous first derivative at the pulse edges, which suppresses
+edge-induced high-frequency components, and carries a single duration
+parameter, the number of optical cycles $N$. Unless stated otherwise $a_{0}=0.42$. The electron starts
+at rest with its spin along the propagation axis,
+\begin{equation}
+u^{\mu}(0)=(1,0,0,0),\qquad S^{\mu}(0)=(0,0,0,1) ,
+\label{eq:ic}
+\end{equation}
+so that $\kappa=1$. For this initial condition the reference solution
+coincides with the closed form of Eq.~(\ref{eq:closedS}) to $8\times10^{-13}$
+at all phases. Other initial conditions are covered by
+Eqs.~(\ref{eq:transfer}) and (\ref{eq:sigma_general}).
+
+To fix the physical scales we take, as an illustration and not as the
+description of a particular experiment, a carrier wavelength of 800~nm, for
+which $\hbar\omega_{L}=1.55$~eV. The amplitude $a_{0}=0.42$ then corresponds to
+a reference field $E_{\mathrm{ref}}=a_{0}m_{e}c\,\omega_{L}/|e|
+=1.69\times10^{12}\,\mathrm{V\,m^{-1}}$ and a reference intensity
+$I_{\mathrm{ref}}=\epsilon_{0}cE_{\mathrm{ref}}^{2}/2
+=3.8\times10^{17}\,\mathrm{W\,cm^{-2}}$. These are scales rather than peak
+values: the electric field is the derivative of the potential, envelope
+included, and its largest value over a two-cycle pulse lies between
+$0.906\,E_{\mathrm{ref}}$ and $E_{\mathrm{ref}}$, depending on the CEP. The
+pulse occupies $N$ optical periods, 5.34~fs for $N=2$ and 21.3~fs for $N=8$;
+this is the full support of the envelope. The full width at half maximum of
+$\mathcal{E}^{2}$ is 1.94~fs and 7.77~fs; these values refer to the squared
+vector-potential envelope, not to the CEP-dependent instantaneous intensity
+profile derived from $|a_{x}'|^{2}$, and no intensity FWHM is used in this
+work. An electron initially at
+rest reaches a transient kinetic energy $\Ekin=(\gamma-1)m_{e}c^{2}$ of at most
+45.1~keV, oscillates transversely with an amplitude of 71~nm and is displaced
+forward by 26~nm in the two-cycle pulse. These energies belong to the
+transient: after the ideal plane-wave pulse the electron is again at rest. The
+complete list of dimensional quantities, with the constants and the script
+that produce them, is given in the Supplemental Material~\cite{SupplMat}
+(\SMtab{tab:units}{1}), and the regime of validity of the classical description at these
+parameters is examined in Sec.~\ref{sec:validity}.
+
+Two quantities are extracted from each trajectory: the peak rest-frame
+polarization angle $\Sigma^{\max}=\max_{\eta}|\Sigma(\eta)|$, with
+$\bm{\zeta}$ from Eq.~(\ref{eq:zeta}), and the spread over CEP of the peak
+kinetic energy relative to its CEP average,
+\begin{equation}
+\Delta\equiv\frac{\max_{\CEP}(\gamma_{\max}-1)-\min_{\CEP}(\gamma_{\max}-1)}
+{\langle\gamma_{\max}-1\rangle_{\CEP}} .
+\label{eq:deltaKE}
+\end{equation}
+Both are evaluated on a grid of 49 uniformly spaced CEP values in $[0,2\pi]$,
+the end points being equivalent. The grids, tolerances and validation data of
+this and of the two scans that follow are collected in the Supplemental
+Material~\cite{SupplMat}.
+
+\subsection{Exact vanishing of the post-pulse rotation}
+\label{sec:exactzero}
+
+Equation~(\ref{eq:sigmadot}) makes an exact statement possible before any
+numerics. For a linearly polarized pulse of compact support both terms of
+$\ud\Sigma/\ud\eta$ are total derivatives of functions of $a_{x}(\eta)$, so
+that
+\begin{equation}
+\Delta\Sigma\big|_{\eta\ge2\pi N}
+=\Big[2\arctan\frac{a_{x}}{2}+a_{e}a_{x}\Big]_{0}^{2\pi N}=0
+\qquad\text{for all }\CEP ,
+\label{eq:invariant}
+\end{equation}
+that is, the electron leaves the pulse with exactly the polarization it entered
+with, independently of the CEP, of $g$, of $a_{0}$ and of the envelope
+shape~\cite{Ternov1968,Bagrov2014,Walser2002}. The statement is not an
+approximation and does not rely on any expansion in the anomaly. Nor is it tied
+to the initial conditions of Eq.~(\ref{eq:ic}): the transfer operator of
+Eq.~(\ref{eq:transfer}) is the identity whenever the potential has returned to
+its initial value, for any initial momentum and any initial spin orientation.
+What the statement does require is that the potential returns to its initial
+value, which holds for any pulse that carries no zero-frequency component.
+
+We verify Eq.~(\ref{eq:invariant}) numerically without imposing it. Scanning
+16 uniformly spaced CEP values in $[0,2\pi)$ we find a residual net rotation of
+at most $3.2\times10^{-13}$ degrees for $N=2$ and $8.8\times10^{-13}$ degrees
+for $N=8$, at the level of the tolerance of the reference integrator. An
+independent cross-check, integrating the complete covariant system---orbital
+four-velocity and spin together---in proper time $\tau$ at the same tolerances,
+gives a final rotation of at most $5.2\times10^{-13}$ degrees and
+$|\gamma-1|\le2\times10^{-14}$ at the end of the pulse for $N=2$.
+
+This is a constraint rather than a null result. For a linearly polarized
+plane-wave pulse whose vector potential returns to its initial value, any
+nonzero CEP-dependent final polarization change requires an ingredient beyond
+the prescribed Lorentz--BMT model---finite focusing, radiative corrections, or
+a scattering event while the pulse is still on---or different initial or
+boundary conditions. This statement does not apply to the higher-order
+elliptical-polarization effects discussed in Sec.~\ref{sec:ellipticity}.
+Section~\ref{sec:validity} estimates the effects of focusing and of radiation
+reaction for the present parameters; both leave a small CEP-dependent net
+rotation.
+
+\subsection{The CEP-dependent transient}
+\label{sec:transient}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{fig1.pdf}
+\caption{Carrier-envelope-phase dependence of the intra-pulse spin dynamics for
+an electron initially at rest in a $\cos^{2}$-envelope pulse with $a_{0}=0.42$.
+(a) Normalized vector potential $a_{x}(\eta)$ (grey) and the rest-frame
+polarization angle $\Sigma(\eta)$ for $\CEP=0$ and $\CEP=\pi/2$ in a two-cycle
+pulse; $\Sigma=2\arctan(a_{x}/2)+a_{e}a_{x}$.
+(b) Peak angle $\Sigma^{\max}=\max_{\eta}|\Sigma|$ versus CEP for $N=2$ and
+$N=8$ cycles; the CEP-induced spread collapses from $3.02^{\circ}$ to
+$0.22^{\circ}$ as the pulse lengthens.
+(c) Peak kinetic energy $\gamma_{\max}-1$, normalized to its CEP average,
+showing a $26.6\%$ spread for $N=2$ against $1.91\%$ for $N=8$;
+$\gamma_{\max}-1=a_{\max}^{2}/2$ exactly, with $a_{\max}=\max_{\eta}|a_{x}|$.
+In all cases the \emph{net} rotation after the pulse vanishes,
+Eq.~(\ref{eq:invariant}).}
+\label{fig:cep}
+\end{figure}
+
+What the CEP does control is the transient. Figure~\ref{fig:cep}(a) shows
+$\Sigma(\eta)$ for two CEP values in a two-cycle pulse: the polarization
+follows the instantaneous vector potential, reaching up to $23.7^{\circ}$ at
+the peak of the potential, where the electric field vanishes, and returns to its
+initial direction. Since the peak of $\Sigma$ is attained where $|a_{x}|$ is
+largest,
+\begin{equation}
+\Sigma^{\max}=2\arctan\frac{a_{\max}}{2}+a_{e}a_{\max},\qquad
+a_{\max}=\max_{\eta}|a_{x}| ,
+\label{eq:sigmamax}
+\end{equation}
+and the whole CEP dependence of the peak angle is the CEP dependence of
+$a_{\max}$. The mechanism is elementary. Changing the CEP shifts the carrier
+under the envelope. When an extremum of the carrier coincides with the maximum
+of the envelope, the potential reaches $a_{0}$; when a zero of the carrier sits
+there instead, the largest potential is reached a quarter of a period away,
+where the envelope has already dropped. The shorter the pulse, the larger that
+drop. The anomalous moment contributes $a_{e}a_{\max}\simeq0.03^{\circ}$
+to the peak, so the excursion itself is kinematic; what the anomaly does not do
+is produce any net rotation, by Eq.~(\ref{eq:invariant}).
+
+The peak kinetic energy is governed by the same quantity. From
+Eq.~(\ref{eq:gamma_rest}), $\Ekin=a_{x}^{2}m_{e}c^{2}/2$ at every phase, so
+that the angle and the energy of an electron initially at rest are tied by
+\begin{equation}
+|\Sigma|=2\arctan\sqrt{\frac{\Ekin}{2m_{e}c^{2}}}
++a_{e}\sqrt{\frac{2\Ekin}{m_{e}c^{2}}} ,
+\label{eq:energy_angle}
+\end{equation}
+which the reference solution satisfies to the accuracy of the integration
+(Supplemental Material~\cite{SupplMat}). The CEP dependences of the peak energy
+and of the peak angle are therefore not two effects but two readings of the
+same vector-potential dependence.
+
+Table~\ref{tab:cep} collects the scan. The spread of $\Sigma^{\max}$ falls from
+$3.02^{\circ}$ at $N=2$ to $0.22^{\circ}$ at $N=8$, a suppression by a factor
+$13.7$, and the peak-kinetic-energy spread falls from $26.6\%$ to $1.91\%$;
+both are the CEP dependence of $a_{\max}$, which ranges over $0.365$--$0.420$
+for $N=2$ and $0.416$--$0.420$ for $N=8$. Repeating the scan at $g=2$ gives
+spreads of $3.021^{\circ}$ and $0.220^{\circ}$, so the anomalous moment
+contributes $0.004^{\circ}$ to the $N=2$ spread, and $\Sigma^{\max}$ coincides
+with Eq.~(\ref{eq:sigmamax}) to $4\times10^{-12}$ degrees on the grid.
+
+\begin{table}[!ht]
+\caption{CEP dependence of the peak rest-frame polarization angle and of the peak-energy
+spread for $a_{0}=0.42$, electron initially at rest, scanned over 49 CEP values
+in $[0,2\pi]$. The last column gives the range of the peak transient kinetic
+energy for a carrier wavelength of 800~nm.}
+\label{tab:cep}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Pulse length & $\max_{\CEP}\Sigma^{\max}$ & $\min_{\CEP}\Sigma^{\max}$ & Spread $\Delta\Sigma^{\max}$ \\
+\hline
+$N=2$ & $23.75^{\circ}$ & $20.72^{\circ}$ & $3.02^{\circ}$ \\
+$N=8$ & $23.75^{\circ}$ & $23.53^{\circ}$ & $0.22^{\circ}$ \\
+\end{tabular}
+\begin{tabular}{lccc}
+Pulse length & $\gamma_{\max}$ range & Spread $\Delta$ & $\Ekin^{\max}$ (keV) \\
+\hline
+$N=2$ & $1.0667$--$1.0882$ & $26.6\%$ & $34.1$--$45.1$ \\
+$N=8$ & $1.0865$--$1.0882$ & $1.91\%$ & $44.2$--$45.1$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Scaling with pulse length and amplitude}
+\label{sec:universality}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{fig_param.pdf}
+\caption{Parametric CEP sensitivity of the intra-pulse observables.
+(a) Relative CEP spread of the peak vector potential $a_{\max}$ and of the peak
+kinetic energy $\gamma_{\max}-1$ versus the number of cycles. Because $a_{0}$
+factors out of $a_{\max}=a_{0}b(N,\CEP)$, both curves are independent of the
+amplitude.
+(b) CEP-induced spread $D$ of the peak rest-frame polarization angle versus
+$a_{0}$ for $N=2$ and $N=8$ (solid lines), with its $g=2$ part $D_{0}$ (dashed)
+and its anomalous part $D_{a}$ (dotted), Eq.~(\ref{eq:spread}). The shaded band
+is the range $0.1\le a_{0}\le2$ of the parametric scan and the vertical dotted
+line marks $a_{0}=0.42$. The spread passes through a maximum near
+$a_{0}\approx2$ and does not saturate; the continuation to $a_{0}\gg1$ shows
+the behavior of the formula only, see the text for the validity of the model
+there. The curves use the continuously unwrapped rotation angle $\Sigma$;
+beyond a half-turn ($a_{0}b_{+}>58.7$) it differs from the principal angular
+separation $\theta_{\mathrm{sep}}$ defined in the text.}
+\label{fig:param}
+\end{figure}
+
+Equation~(\ref{eq:sigmamax}) also settles how the effect scales, without any
+further integration. Writing $a_{\max}=a_{0}\,b(N,\CEP)$ with
+\begin{equation}
+\begin{gathered}
+b(N,\CEP)=\max_{\eta}\big|\mathcal{E}(\eta)\cos(\eta+\CEP)\big|,\\
+b_{+}=\max_{\CEP}b,\qquad b_{-}=\min_{\CEP}b ,
+\end{gathered}
+\label{eq:bfactor}
+\end{equation}
+the peak of the unit-amplitude waveform, the amplitude factors out of $b$. For
+the $\cos^{2}$ envelope $b_{+}=1$, attained at $\CEP=0$, and $b_{-}$ is attained
+at $\CEP=\pi/2$, with $b_{-}=0.8696$ for $N=2$ and $0.9905$ for $N=8$.
+
+\emph{Pulse length.} The \emph{relative} CEP sensitivity of the peak potential,
+and hence of the peak energy through $\gamma_{\max}-1=a_{\max}^{2}/2$, is a
+function of the pulse length alone [Fig.~\ref{fig:param}(a)]. The factorization
+holds for any envelope whose shape is independent of the amplitude, so the
+statement is not tied to the $\cos^{2}$ form; the numbers below are those of
+the $\cos^{2}$ envelope. The spread relative to the CEP average is $13.6\%$ in
+$a_{\max}$ and $26.6\%$ in $\gamma_{\max}-1$ at $N=2$, falling to $0.96\%$ and
+$1.91\%$ at $N=8$ and to $0.61\%$ and $1.23\%$ at $N=10$, while at $N=1$ it
+reaches $39.9\%$ and $73.9\%$. The $26.6\%$ and $1.91\%$ quoted in
+Table~\ref{tab:cep} for $a_{0}=0.42$ are therefore not properties of that
+amplitude but of the two- and eight-cycle envelopes.
+
+The mechanism described in Sec.~\ref{sec:transient} gives this dependence in
+closed form for long pulses. At $\CEP=\pi/2$ the largest potential is reached a
+quarter of a carrier period from the maximum of the envelope, where the
+envelope has dropped by $\sin^{2}(\pi/4N)$; allowing for the small displacement
+of the maximum of the product $\mathcal{E}\cos$ towards the center of the pulse
+gives
+\begin{equation}
+1-b_{-}=\frac{\pi^{2}}{16N^{2}}
+-\Big(\frac{\pi^{2}}{32}+\frac{\pi^{4}}{768}\Big)\frac{1}{N^{4}}+O(N^{-6}) .
+\label{eq:droop}
+\end{equation}
+The CEP sensitivity is thus controlled by the curvature of the envelope at its
+maximum: for a general smooth envelope the leading term is
+$(\pi^{2}/8)\,|\mathcal{E}''|/\mathcal{E}$ evaluated there. Linearizing
+$\Sigma^{\max}$ in the small quantity $a_{0}(1-b_{-})$ then gives the spread of
+the peak angle,
+\begin{equation}
+\Delta\Sigma^{\max}\simeq\Big[\frac{1}{1+a_{0}^{2}/4}+a_{e}\Big]
+\frac{\pi^{2}a_{0}}{16N^{2}}\qquad(N\gg1) .
+\label{eq:largeN}
+\end{equation}
+This is the leading term of an asymptotic expansion, not an exact few-cycle
+result: at $a_{0}=0.42$ it exceeds the exact spread by $1.1\%$ at $N=8$, by
+$4.3\%$ at $N=4$ and by $18\%$ at $N=2$, where it gives $3.56^{\circ}$ instead
+of $3.02^{\circ}$ (Supplemental Material~\cite{SupplMat}, \SMtab{tab:bminus}{7}). The
+numbers quoted in this article for $N=2$ and $N=8$ are the exact ones.
+
+\emph{Amplitude.} The \emph{absolute} spread of the polarization angle depends
+on the amplitude through the two terms of Eq.~(\ref{eq:sigmamax}), which behave
+differently:
+\begin{equation}
+\begin{split}
+D(a_{0})&\equiv\Delta\Sigma^{\max}=D_{0}(a_{0})+D_{a}(a_{0}),\\
+D_{0}&=2\Big[\arctan\frac{a_{0}b_{+}}{2}-\arctan\frac{a_{0}b_{-}}{2}\Big],\\
+D_{a}&=a_{e}a_{0}\,(b_{+}-b_{-}) .
+\end{split}
+\label{eq:spread}
+\end{equation}
+The decomposition is exact for the definition of the spread used here, because
+$\Sigma^{\max}$ is an increasing function of $a_{\max}$, so that its extremes
+over the CEP are attained at $b_{\pm}$; it reproduces the parametric scan to
+$4\times10^{-7}$ degrees and a direct integration of the BMT equation to
+$3\times10^{-8}$ degrees for amplitudes up to $a_{0}=100$. The $g=2$ part
+$D_{0}$ grows linearly for $a_{0}\ll1$, reaches the maximum
+$4\arctan\sqrt{b_{+}/b_{-}}-\pi$ at $a_{0}^{*}=2/\sqrt{b_{+}b_{-}}$ and then
+decreases as $(4/a_{0})(1/b_{-}-1/b_{+})$, because for $a_{0}b_{\pm}\gg2$ both
+arctangents approach $\pi/2$. The anomalous part $D_{a}$ grows linearly without
+bound. For $N=2$ the maximum of $D_{0}$ is $8.00^{\circ}$ at $a_{0}^{*}=2.14$
+[Fig.~\ref{fig:param}(b)].
+
+The flattening seen over the scanned interval $0.1\le a_{0}\le2$, where the
+spread grows from $0.75^{\circ}$ at $a_{0}=0.1$ to $3.02^{\circ}$ at
+$a_{0}=0.42$, $6.14^{\circ}$ at $a_{0}=1$ and $8.00^{\circ}$ at $a_{0}=2$, is
+therefore the approach to a maximum that lies just beyond that interval, and it
+should not be read as an asymptotic saturation of the CEP-induced spread. In
+that interval the anomalous term is negligible: its share $D_{a}/D$ rises from
+$0.12\%$ to $0.22\%$ for $N=2$ ($0.23\%$ for $N=8$), so the flattening is
+entirely due to the arctangent. Beyond the maximum the total spread decreases,
+to $5.84^{\circ}$ at $a_{0}=5$ and $3.37^{\circ}$ at $a_{0}=10$. These
+statements refer to the continuously unwrapped rotation angle $\Sigma$ of
+Eq.~(\ref{eq:sigma}). Beyond a half-turn, $\Sigma^{\max}>\pi$, which for
+$b_{+}=1$ happens at $a_{0}>58.7$, this quantity must be distinguished from the
+principal angular separation
+$\theta_{\mathrm{sep}}=\arccos(\bm{\zeta}\cdot\bm{\zeta}_{i})\in[0,\pi]$ between
+the instantaneous and initial polarization directions; below that amplitude the
+two coincide. For the unwrapped angle the two parts would become equal only at
+$a_{0}\approx63$ for $N=2$ ($a_{0}\approx59$ for $N=8$), where the total spread
+has a minimum of $1.09^{\circ}$ and beyond which the linear anomalous term
+dominates. The CEP spread of the peak principal separation behaves
+differently: it is $0.54^{\circ}$ at $a_{0}=63$ and vanishes once both CEP
+extremes pass a half-turn ($a_{0}>67.5$ for $N=2$). That crossover is thus a
+property of Eq.~(\ref{eq:sigmamax}) for the unwrapped angle rather than a
+prediction we would defend: at
+$a_{0}=63$ and 800~nm the reference intensity is
+$8.5\times10^{21}\,\mathrm{W\,cm^{-2}}$ and, although the quantum parameter
+($1.9\times10^{-4}$) and the accumulated radiation-reaction parameter
+($1.5\times10^{-4}$) of Sec.~\ref{sec:validity} are still small for an electron
+initially at rest, that electron would be carried forward by more than 700
+wavelengths during the two-cycle pulse, so that a plane-wave description would
+presuppose an unrealistically large focal volume. Within the range where the
+model can be taken at face value, the practical statement is that the
+CEP-induced spread is largest for few-cycle pulses at $a_{0}$ of order unity
+and gains little from higher amplitude; shortening the pulse is the effective
+way to enlarge it.
+
+The map is built from the closed form and therefore costs no ODE solves. As a
+check, the closed form was compared pointwise with the reference integrator at
+twelve $(a_{0},N,\CEP)$ points spanning the map, including $a_{0}=2$ and
+$N=5$; the largest deviation of $\Sigma(\eta)$ is $8\times10^{-11}$ degrees.
+
+\subsection{Transition to elliptical polarization}
+\label{sec:ellipticity}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{fig_ellipticity.pdf}
+\caption{Net post-pulse rotation and intra-pulse excursion versus ellipticity,
+for $a_{0}=0.42$ and four CEP values.
+(a) Net rest-frame rotation $|\Theta|$ from the reference integrator (markers)
+against the leading-order holonomy $\tfrac12a_{e}^{2}|\mathcal{A}|$ (lines),
+Eq.~(\ref{eq:area}). At $\delta=0$ the net rotation vanishes identically,
+Eq.~(\ref{eq:invariant}).
+(b) Peak rest-frame angle $\Sigma^{\max}$; the bands give its spread over CEP,
+which closes at $\delta=1$. The CEP-dependent band closes at circular
+polarization for the initial conditions and scalar observable considered
+here.}
+\label{fig:ellipticity}
+\end{figure}
+
+The exact zero of Eq.~(\ref{eq:invariant}) and the holonomy of
+Sec.~\ref{sec:elliptical_theory} are the two ends of one curve. We follow it by
+scanning the ellipticity of
+\begin{equation}
+a_{x}=\frac{a_{0}\mathcal{E}\cos(\eta+\CEP)}{\sqrt{1+\delta^{2}}},\qquad
+a_{y}=\frac{\delta\,a_{0}\mathcal{E}\sin(\eta+\CEP)}{\sqrt{1+\delta^{2}}} ,
+\label{eq:ellip}
+\end{equation}
+from $\delta=0$ (linear) to $\delta=1$ (circular) in steps of $0.1$, at four
+CEP values and at $N=2$ and $8$, with the reference integrator at tolerances
+$10^{-12}$ and $10^{-14}$.
+
+Figure~\ref{fig:ellipticity}(a) shows the outcome. At $\delta=0$ the net
+rotation is zero to machine precision, as it must be. For $\delta>0$ it follows
+$\tfrac12a_{e}^{2}|\mathcal{A}|$ over the whole range: at $\delta=1$ and $N=2$
+the reference integrator gives $2.7947\times10^{-7}$~rad and at $N=8$
+$1.1179\times10^{-6}$~rad, matching the prediction to a relative
+$2\times10^{-8}$ at every $\delta$ and every $N$.
+
+That last figure needs care rather than trust. In double precision it
+corresponds to an absolute difference of $6\times10^{-15}$~rad, which is the
+absolute tolerance of the integrator itself, and the double-precision residual
+does drift, from $3.4\times10^{-8}$ to $2.1\times10^{-8}$, as the tolerances
+are tightened to the limit double precision allows. We therefore repeated the
+circularly polarized case with an arbitrary-precision Taylor-method integration
+of the same equations. The working precision and the requested local tolerance
+were varied together, from 20 to 40 decimal digits and from $10^{-15}$ to
+$10^{-35}$, and the relative residual does not change in the ten digits
+reported: it is $-2.162175171\times10^{-8}$ throughout. An independently
+written arbitrary-precision integrator reproduces the residuals of this study
+to $2\times10^{-20}$ (Supplemental Material~\cite{SupplMat}). The numerical
+accuracy was thus assessed from the convergence of the final observable and
+from the comparison with an independent integration method, not from the
+tolerance setting, and the difference is a property of the solution and not
+of the solver.
+
+Its scaling identifies what it is. Repeating the high-precision calculation for
+amplitudes $a_{0}=0.1$ to $1.2$, and for anomalies inflated to $a_{e}=0.05$,
+gives a residual proportional to $a_{e}^{2}a_{0}^{2}$:
+\begin{equation}
+|\Theta|=\tfrac12a_{e}^{2}|\mathcal{A}|
+\big[\,1-\Kaz\,a_{e}^{2}a_{0}^{2}+\dots\big],\qquad \Kaz=0.09115 ,
+\label{eq:holonomy_correction}
+\end{equation}
+for the circularly polarized two-cycle pulse. Writing
+$K_{\mathrm{eff}}=-[|\Theta|/\Theta_{\mathrm{LO}}-1]/(a_{e}^{2}a_{0}^{2})$, with
+$\Theta_{\mathrm{LO}}=\tfrac12a_{e}^{2}|\mathcal{A}|$, for the effective
+coefficient extracted at finite $a_{e}$ and $a_{0}$, we find
+$K_{\mathrm{eff}}=0.09114583$ at $a_{0}=0.1$, decreasing to $0.09114580$ at
+$a_{0}=1.2$, at the physical anomaly, and $0.0911371$ at the inflated anomaly
+$a_{e}=0.05$. The fitted effective coefficient approaches $35/384$ as $a_{e}a_{0}$
+tends to zero, $K_{\mathrm{eff}}=\Kaz+O(a_{e}^{2}a_{0}^{2})$, and its
+finite-parameter drift is consistent with the next order of the expansion
+(see below). The holonomy of Ref.~\cite{Akintsov2026holonomy} is
+thus the leading term of an expansion in the anomaly, and what the scan
+resolves is the next one, of order $a_{e}^{4}$.
+
+This correction can be derived. In the rest frame of the initial four-velocity
+the anomalous rotation obeys
+$\ud\bm{\zeta}/\ud\eta=a_{e}(\bm{a}_{\perp}'\times\hat{\bm n})\times\bm{\zeta}$,
+whose generator is a total derivative. Removing the instantaneous rotation
+through the angle $a_{e}|\bm{a}_{\perp}|$ by an interaction-picture
+transformation, which is the identity before and after the pulse, leaves a
+generator that starts at second order in the anomaly, and a Magnus
+expansion~\cite{Magnus1954,Blanes2009} of the remainder gives the net rotation
+vector (Supplemental Material~\cite{SupplMat}, \SMsec{sec:holonomy_supp}{V})
+\begin{equation}
+\begin{split}
+\Omega_{z}&=-\tfrac12a_{e}^{2}\mathcal{A}+\tfrac18a_{e}^{4}I_{4}+O(a_{e}^{6}),\\
+\bm{\Omega}_{\perp}&=-\tfrac13a_{e}^{3}\bm{J}+O(a_{e}^{5}),\\
+I_{4}&=\int\ell\,|\bm{a}_{\perp}|^{2}\,\ud\eta,\qquad
+\bm{J}=\int\ell\,\bm{a}_{\perp}\,\ud\eta ,
+\end{split}
+\label{eq:omega_expansion}
+\end{equation}
+with $\ell=a_{x}a_{y}'-a_{y}a_{x}'$ the integrand of Eq.~(\ref{eq:area}). Two
+different ``rotation angles'' have to be distinguished at this order. The
+azimuthal angle through which an initially transverse polarization has
+turned---the quantity $|\Theta|$ of the scan---is $|\Omega_{z}|$ up to terms of
+relative order $a_{e}^{4}$, whereas the angle of the full rotation operator is
+$|\bm{\Omega}|$ and also contains the tilt of the axis. Their coefficients in
+Eq.~(\ref{eq:holonomy_correction}) differ:
+\begin{equation}
+\Kaz=\frac{I_{4}}{4\mathcal{A}\,a_{0}^{2}},\qquad
+\Kop=\Kaz-\frac{2|\bm{J}|^{2}}{9\mathcal{A}^{2}a_{0}^{2}} .
+\label{eq:Kdef}
+\end{equation}
+For the pulse of Eq.~(\ref{eq:ellip}) with the $\cos^{2}$ envelope and an
+integer number of cycles the integrals are elementary,
+\begin{equation}
+\begin{split}
+\Kaz&=\frac{35}{384}+c_{4}(N)\,\frac{1-\delta^{2}}{1+\delta^{2}}\cos2\CEP,\\
+\Kop&=\Kaz-\frac{32}{81}\,c_{3}(N)^{2}\,
+\frac{\cos^{2}\CEP+\delta^{2}\sin^{2}\CEP}{1+\delta^{2}} ,
+\end{split}
+\label{eq:Kclosed}
+\end{equation}
+with $c_{4}(1)=7/192$, $c_{4}(2)=1/768$, $c_{4}(N\ge3)=0$ and
+$c_{3}(1)=-15/32$, $c_{3}(2)=3/16$, $c_{3}(3)=-1/32$, $c_{3}(N\ge4)=0$; the
+coefficients $c_{4}$ and $c_{3}$ are the Fourier components of
+$\mathcal{E}^{4}$ and $\mathcal{E}^{3}$ that are resonant with the second
+harmonic of the carrier and with the carrier itself.
+
+Equation~(\ref{eq:Kclosed}) answers the questions left open by the numerical
+value. The coefficient $35/384=0.0911458\ldots$ is exact at this order for the
+quantity and the pulse of the scan, namely the azimuthal rotation for circular
+polarization, for which the second term of $\Kaz$ vanishes at every $N$; it
+also holds for any ellipticity and CEP once $N\ge3$. For one- and two-cycle
+pulses of intermediate ellipticity $\Kaz$ depends on $\delta$ and on the CEP,
+within $35/384\pm1/768$ at $N=2$. The angle of the full rotation operator has a
+different coefficient whenever $c_{3}\neq0$, for example $\Kop=97/1152\approx0.0842$
+for the circular two-cycle pulse. And the coefficient is not universal: for
+circular polarization $\Kaz$ is the envelope moment
+$\tfrac18\langle\mathcal{E}^{4}\rangle/\langle\mathcal{E}^{2}\rangle$, which
+equals $35/384$ for the $\cos^{2}$ envelope, $1287/14336\approx0.0898$ for a
+$\sin^{4}$ envelope, $0.116$ and $0.120$ for the two flat-top pulses we tested,
+and $1/8$ for a plateau of constant amplitude, in agreement with the resummed
+plateau result of Ref.~\cite{Akintsov2026holonomy}. We tested
+Eqs.~(\ref{eq:omega_expansion})--(\ref{eq:Kclosed}) against a direct
+arbitrary-precision integration, which makes no expansion in the anomaly, for
+55 combinations of ellipticity, pulse length, CEP, envelope, amplitude and
+anomaly: the computed coefficients agree with the predictions to within the
+next order of the expansion, which for the circular two-cycle pulse shifts
+$\Kaz$ by $-0.0198\,a_{e}^{2}a_{0}^{2}$, that is, by less than
+$4\times10^{-8}$ at the physical anomaly for $a_{0}\le1.2$. The
+expansion parameter is $a_{e}a_{0}$, so the two-term formula remains accurate
+throughout the range of amplitudes in which the classical model itself applies.
+
+The two effects separate cleanly in their CEP dependence. In the
+double-precision scan the net rotation is CEP independent to
+$6\times10^{-16}$~rad, nine orders of magnitude below its own size, which is
+the behavior expected of a leading-order holonomy that depends only on the
+enclosed area. Equation~(\ref{eq:Kclosed}) shows where this ends. At the order
+considered, the azimuthal-angle correction can depend on the CEP for one- and
+two-cycle pulses, through $c_{4}$; the correction to the full operator angle
+can retain a CEP dependence also for three-cycle pulses, through the transverse
+rotation-vector contribution $\bm{\Omega}_{\perp}$, that is, through $c_{3}$.
+Both require $\delta<1$: for circular polarization the magnitudes of $\Kaz$, of
+$\Kop$ and of the tilt $|\bm{\Omega}_{\perp}|$ are CEP independent, and the CEP
+only turns the direction of $\bm{\Omega}_{\perp}$ about the propagation axis.
+For $\delta=0.5$ and $N=2$ the predicted peak-to-peak variation of the azimuthal
+angle is $8.3\times10^{-17}$~rad, a fraction $3.7\times10^{-10}$ of the
+rotation, and the arbitrary-precision integration reproduces it; for $N=3$ the
+same integration, at an inflated anomaly, confirms that $\Kop$ varies with the
+CEP as predicted while $\Kaz$ does not (Supplemental Material~\cite{SupplMat}). The intra-pulse peak angle
+[Fig.~\ref{fig:ellipticity}(b)] is the opposite case: at $N=2$ it varies by
+$2.9^{\circ}$ over the CEP at $\delta=0$ and the band narrows only as the field
+becomes circular, closing at $\delta=1$. For circular polarization, changing
+the CEP rotates the transverse waveform about the propagation axis. The peak
+excursion considered here is invariant under this rotation for the stated
+longitudinal initial polarization; this does not imply CEP independence of
+every spin component for arbitrary initial conditions. The peak angle itself falls from $22.9^{\circ}$ to
+$16.9^{\circ}$ as $\delta$ goes from $0$ to $1$, since at fixed $a_{0}$ the
+peak modulus of the transverse potential drops by $\sqrt{2}$.
+
+Throughout the scan the reference solution preserves the constraints it is
+never asked to impose: $|S\cdot u|\le1.5\times10^{-13}$, together with
+$|u\cdot u-1|$ and $|S\cdot S+1|$ at the same level.
+
+\subsection{From the spin trajectory to a measurement}
+\label{sec:probe}
+
+Because the net rotation after a linearly polarized plane-wave pulse
+vanishes identically, a CEP signature in the polarization exists, within that
+model, only while the pulse is on.
+Figure~\ref{fig:cep}(b) describes the ideal single-particle polarization
+excursion: it is a property of the computed spin trajectory, not a detector
+signal. A probe acting at phase $\eta_{s}$ would find the rest-frame
+polarization rotated about $\hat{\bm y}$ by $\Sigma(\eta_{s})$, that is, a
+spin-flip fraction $\sin^{2}[\Sigma(\eta_{s})/2]$ relative to the initial axis,
+whereas a probe acting after the pulse would find none. A detector-level signal
+would in addition depend on the polarization sensitivity of the probe, on its
+temporal profile relative to the optical cycle, on the scattering probability
+and on the CEP fluctuations of the laser, none of which is modeled here.
+CEP-resolved nonlinear Compton
+scattering~\cite{Mackenroth2010,Krajewska2012} is a process in which the
+sub-cycle structure of the field is known to be accessible, but we do not
+compute scattering cross sections and make no claim of direct observability.
+The ingredients that a signal model would need from the present work are the
+curves of Fig.~\ref{fig:cep}(b) and the pulse-length dependence of
+Fig.~\ref{fig:param}(a).
+
+
+\section{Numerical integration benchmarked against the closed form}
+\label{sec:numerics}
+
+The closed form of Sec.~\ref{sec:closedform} fixes the error of any solver
+applied to this configuration, which is what makes an exactly solvable case
+useful. This section uses it to compare four fixed-step schemes in the regime
+where a laboratory-time formulation is hardest: a co-propagating electron.
+
+\subsection{Reference solution and error metric}
+\label{sec:reference}
+
+The reference is the light-front DOP853 solution, an eighth-order
+Dormand--Prince integration of the four spin equations along the algebraic
+orbit of Eq.~(\ref{eq:volkov}), at relative and absolute tolerances $10^{-13}$
+and $10^{-15}$. Because the orbital four-velocity is obtained algebraically
+from the two exact plane-wave invariants, only the BMT equation is integrated
+numerically, and the accuracy of the reference is limited by the spin sector
+alone. Where a closed form exists the reference agrees with it to
+$8\times10^{-13}$, so the two are interchangeable as a benchmark.
+
+The comparison is carried out for a ``surfing'' electron with a large initial
+forward drift,
+\begin{equation}
+\begin{split}
+\gamma_{0}&=10,\qquad u_{z,0}=\sqrt{\gamma_{0}^{2}-1}\approx9.9499,\\
+\kappa&=\gamma_{0}-u_{z,0}=0.050 ,
+\end{split}
+\label{eq:surfing}
+\end{equation}
+driven by the pulse of Eq.~(\ref{eq:pulse}) with $a_{0}=0.42$, $N=2$ and
+$\CEP=0.7$~rad. The spin starts longitudinal,
+$S^{\mu}(0)=(u_{z,0},0,0,\gamma_{0})$, which satisfies $S\cdot u=0$ and
+$S\cdot S=-1$. The laboratory-time crossing duration is $t_{1}=2589.69$ in
+units of $\omega_{L}^{-1}$; for an 800-nm carrier this is 1.10~ps, during which
+the electron, of kinetic energy 4.6~MeV, travels 0.33~mm. The error metric is
+\begin{equation}
+\max\Big(\frac{|\Delta\gamma|}{\gamma_{\mathrm{ref}}},\
+\frac{\max_{\mu}|\Delta S^{\mu}|}{\max_{\mu}|S^{\mu}_{\mathrm{ref}}|}\Big)
+\label{eq:errmetric}
+\end{equation}
+evaluated at the end of the pulse. It measures the error of the final state,
+which is not the same as the largest error along the trajectory; the
+distinction matters for the observed order of convergence and is taken up in
+Sec.~\ref{sec:convresults}.
+
+\subsection{The four schemes}
+\label{sec:schemes}
+
+At identical step counts $N_{\mathrm{steps}}$ we compare:
+
+(i) a laboratory-time fourth-order Runge--Kutta (RK4) integration of the
+Lorentz-force and BMT equations, ten coupled equations;
+
+(ii) the Boris pusher~\cite{Boris1970} and (iii) the Higuera--Cary
+pusher~\cite{HigueraCary2017} in laboratory-frame Cartesian coordinates, with
+positions at integer and velocity and spin at half-integer steps. The velocity
+is advanced by the respective magnetic rotation, and the spin by the Cayley
+transform of the BMT generator evaluated at the integer step, which is second
+order and preserves $S\cdot S$ to roundoff;
+
+(iv) an RK4 integration of the four light-front spin equations along the
+algebraic orbit, Eq.~(\ref{eq:volkov}).
+
+Schemes (ii) and (iii) are the workhorses of particle-in-cell codes, which is
+why their behavior on an exactly solvable spin problem is worth recording.
+
+\subsection{Convergence results}
+\label{sec:convresults}
+
+\begin{table*}[t]
+\caption{Relative error of the end-of-pulse state, Eq.~(\ref{eq:errmetric}),
+at fixed step budget for a surfing electron
+($\gamma_{0}=10$, $\kappa=0.050$, longitudinal initial spin) driven by a
+$\cos^{2}$-envelope pulse with $a_{0}=0.42$, $N=2$ cycles,
+$\CEP=0.7$~rad, relative to the DOP853 light-front reference.}
+\label{tab:convergence}
+\begin{ruledtabular}
+\begin{tabular}{rcccc}
+$N_{\mathrm{steps}}$ & Lab-time RK4 & Boris--BMT & Higuera--Cary--BMT & Light-front RK4 \\
+\hline
+32    & $1.0\times10^{-5}$ & $9.1\times10^{-1}$ & $6.6\times10^{-5}$ & $1.7\times10^{-5}$ \\
+64    & $3.3\times10^{-7}$ & $1.1\times10^{-1}$ & $1.7\times10^{-5}$ & $5.4\times10^{-7}$ \\
+128   & $1.1\times10^{-8}$ & $9.0\times10^{-2}$ & $4.2\times10^{-6}$ & $1.7\times10^{-8}$ \\
+256   & $3.7\times10^{-10}$ & $2.3\times10^{-2}$ & $1.0\times10^{-6}$ & $5.3\times10^{-10}$ \\
+512   & $1.7\times10^{-11}$ & $2.4\times10^{-3}$ & $2.6\times10^{-7}$ & $1.6\times10^{-11}$ \\
+1024  & $1.1\times10^{-12}$ & $4.4\times10^{-4}$ & $6.5\times10^{-8}$ & $5.6\times10^{-13}$ \\
+2048  & $2.0\times10^{-13}$ & $1.1\times10^{-4}$ & $1.6\times10^{-8}$ & $5.2\times10^{-14}$ \\
+4096  & $1.3\times10^{-12}$ & $2.7\times10^{-5}$ & $4.1\times10^{-9}$ & $3.4\times10^{-14}$ \\
+8192  & $3.9\times10^{-13}$ & $6.7\times10^{-6}$ & $1.0\times10^{-9}$ & $2.2\times10^{-14}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{fig_conv.pdf}
+\caption{Relative error of the end-of-pulse state versus fixed step
+budget for the surfing electron of Eq.~(\ref{eq:surfing}), comparing
+laboratory-time RK4, the Boris and Higuera--Cary pushers (both with a Cayley
+spin update) and the light-front rapidity parameterization, against the DOP853
+light-front reference. The data are those of Table~\ref{tab:convergence}.}
+\label{fig:conv}
+\end{figure}
+
+Table~\ref{tab:convergence} and Fig.~\ref{fig:conv} give the outcome, and four
+statements follow from them.
+
+Both Runge--Kutta schemes are formally of fourth order~\cite{Hairer1993}, and
+the light-front formulation does not change that. What is observed depends on
+the metric (Supplemental Material~\cite{SupplMat},
+\SMsec{sec:rk4_supp}{VIII}). The error maximized over the whole trajectory
+decreases at the formal order: the observed order is $3.97$ for the
+laboratory-time scheme and, for the light-front scheme, between $3.8$ and
+$3.95$ beyond 128 steps ($4.00$ for an electron initially at rest). The
+end-of-pulse error of Table~\ref{tab:convergence} decreases faster over the
+resolved range: its observed order is $5.0$ for the light-front scheme between
+32 and 512 steps, and falls from $4.95$ to $4.5$ for the laboratory-time
+scheme. The reason is that the coefficient of the $h^{4}$ term of the final
+state is small for this pulse. At $g=2$ and an integer number of cycles we
+find no $h^{4}$ term in the final state within the resolution of double
+precision; for an electron initially at rest the transverse spin component is
+then a composite Simpson quadrature of one period of a smooth periodic
+function, for which the end-point terms of the Euler--Maclaurin formula
+cancel~\cite{Trefethen2014}, and with a non-integer number of cycles the
+$h^{4}$ term reappears with the coefficient which that formula predicts. At
+$g\neq2$ an $h^{4}$ term is present; its size increases with the anomaly, and
+at the physical value it is too small to be seen above the $h^{5}$ term in
+double precision. The end-point errors of the two schemes stay within a factor
+$1.7$ of each other down to $2\times10^{-11}$ at 512 steps.
+
+Laboratory-time RK4 then stops improving at a roundoff floor between
+$2\times10^{-13}$ and $1\times10^{-12}$, while the light-front scheme continues
+to $2\times10^{-14}$ at 8192 steps. The phase $\eta=t-z$ that enters the field
+is formed in the laboratory-time scheme by subtracting two numbers of order
+$10^{3}$, and the rounding of that difference is of the right size to account
+for the floor: shifting $t$ and $z$ by a common constant, which leaves the
+problem unchanged, raises the floor roughly in proportion to the size of the
+two numbers, to $4\times10^{-11}$ for a shift of $10^{6}$. Carrying the phase as an
+additional integrated variable does not remove the floor, because the rounding
+accumulated in that variable is of the same order. The light-front scheme has
+neither problem---its orbit is algebraic and its independent variable is
+$\eta$ itself.
+
+The Boris--BMT pusher approaches second order only for
+$N_{\mathrm{steps}}\ge1024$, where the observed order is $2.0$, after an
+irregular pre-asymptotic range; its error falls from $0.91$ at 32 steps to
+$7\times10^{-6}$ at 8192 steps. The Higuera--Cary pusher, which removes the
+spurious force that the Boris rotation produces for a relativistic particle
+whose electric and magnetic forces nearly
+cancel~\cite{Vay2008,HigueraCary2017}, converges at second order throughout,
+with an error constant smaller by a factor of about $7\times10^{3}$, from
+$7\times10^{-5}$ to $1\times10^{-9}$. For a co-propagating electron---exactly
+the configuration in which the two forces nearly cancel---the choice of pusher
+is therefore worth three to four digits at fixed cost.
+
+Finally, the advantage of the light-front variables here is precision and cost,
+not the removal of a stiffness. Along this orbit $\ud\eta/\ud t=\kappa/\gamma$
+varies only between $4.3\times10^{-3}$ and $5.0\times10^{-3}$, so equal steps
+in $t$ and in $\eta$ resolve the carrier equally well; what differs is that the
+light-front scheme integrates four equations instead of ten and uses the phase
+itself as the independent variable.
+
+
+\section{Physics-informed neural solver}
+\label{sec:pinn}
+
+The light-front orbital and BMT equations are a natural target for a
+physics-informed neural network~\cite{Raissi2019}, and the closed form of
+Sec.~\ref{sec:closedform} provides an exact benchmark for it: the error of the
+network can be quoted against the solution rather than against another solver.
+The purpose of this section should be stated at the outset. For the
+single-trajectory problem considered here the network does not offer a
+computational advantage over direct integration, and none over the analytical
+solution; a conventional integrator returns the same trajectory in a fraction
+of a second. Its role is to test a differentiable, data-free representation of
+the orbital and spin dynamics against an exact benchmark, and to find out which
+ingredients of the method are responsible for the accuracy it reaches. A
+related Lorentz-constrained network was applied to spin-independent motion in
+focused Gaussian fields~\cite{AkintsovPPCF2026}; the network here solves the
+coupled orbital and spin equations and is trained without labeled trajectory
+data.
+
+\subsection{Architecture and hard initial conditions}
+\label{sec:architecture}
+
+The network
+$N_{\Theta}(\eta)=(\gamma,u_{x},u_{y},u_{z},S^{0},S^{1},S^{2},S^{3})$ takes a
+Fourier-feature embedding of the light-front phase,
+\begin{equation}
+\mathbf{f}(\eta)=\big[\,\eta/T,\ \sin(k\omega\eta),\ \cos(k\omega\eta)\,\big]_{k=1}^{8}
+\in\mathbb{R}^{17} ,
+\label{eq:fourierfeat}
+\end{equation}
+which is passed to a multilayer perceptron with five hidden layers of 128 units
+and $\tanh$ activations, in \texttt{float64} precision, for a total of
+$6.9\times10^{4}$ trainable weights. The phase is dimensionless and $\omega=1$
+in the variables of Eq.~(\ref{eq:units}), so the embedding consists of the
+carrier harmonics $k=1,\dots,8$ and does not depend on the choice of physical
+units. The sinusoidal embedding counters the
+spectral bias of neural networks~\cite{Rahaman2019,Tancik2020}, which in
+physics-informed networks makes the low-frequency part of the solution converge
+first and slows the resolution of several carrier
+cycles~\cite{Wang2021,Krishnapriyan2021}. Harmonics up to $k_{\max}=8$ sit
+comfortably above the two fundamental cycles and the relativistic and BMT
+harmonic content present at $a_{0}=0.42$. We use smooth $\tanh$ activations to
+obtain a continuously differentiable representation of the state and stable
+automatic differentiation of the first-order residuals. The present study does
+not compare activation functions.
+
+Initial conditions are imposed by a hard-constrained ansatz rather than by a
+soft penalty: each raw output is multiplied by a smooth switch
+$\tanh(\eta/w)$ with $w=0.35$, which vanishes at $\eta=0$, plus additive
+offsets, so that $u^{\mu}(0)=(1,0,0,0)$ and $S^{\mu}(0)=(0,0,0,1)$ hold exactly
+by construction; this was verified by evaluating the network at $\eta=0$ and
+confirming agreement with the initial condition to machine precision. The
+Lorentz factor is parameterized as
+$\gamma=1+\tanh(\eta/w)\,\mathrm{softplus}(\cdot)$, which enforces
+$\gamma\ge1$.
+
+\subsection{Loss function and collocation sampling}
+\label{sec:loss}
+
+The loss combines the mean-squared residuals of the orbital and spin blocks
+with penalties on the two invariants,
+\begin{equation}
+\begin{gathered}
+\mathcal{L}(\Theta)=w_{o}\mathcal{L}_{\mathrm{orb}}
++w_{s}\mathcal{L}_{\mathrm{spin}}
++\lambda_{i}\,\mathcal{L}_{\mathrm{inv}},\\
+\mathcal{L}_{\mathrm{inv}}=\tfrac12\big(\mathcal{L}_{u\cdot u}+\mathcal{L}_{S\cdot S}\big) ,
+\end{gathered}
+\label{eq:loss}
+\end{equation}
+where $\mathcal{L}_{\mathrm{orb}}$ and $\mathcal{L}_{\mathrm{spin}}$ are the
+mean squares of the residuals of the four orbital and the four spin equations,
+evaluated by automatic differentiation, and $\mathcal{L}_{u\cdot u}$ and
+$\mathcal{L}_{S\cdot S}$ are the mean squares of $u\cdot u-1$ and
+$S\cdot S+1$ over the collocation points. No labeled trajectory data enter
+the loss at any point: the network is trained only on the equations and their
+invariants.
+
+Collocation points are resampled at every optimization step rather than fixed
+at the start: 150 uniform points, 150 in the pulse-central region and 50 near
+the pulse edges, over $\eta\in[0,T]$. Resampling prevents the network from
+overfitting a static finite set of points. The weights $(w_{o},w_{s})$ are
+ramped from $(3,1)$ to $(8,3)$ over the first 15\,000 steps, to counteract the
+harder-to-fit orbital channel, chiefly $u_{x}$; the invariant term enters with
+the fixed weight $\lambda_{i}=20$, that is, each of the two invariants carries
+the weight 10.
+
+\subsection{Training protocol}
+\label{sec:training}
+
+Training proceeds in two stages. The first uses Adam with a cosine
+learning-rate schedule from $10^{-3}$ to $10^{-6}$ for 32\,000 steps, with
+gradient-norm clipping at $1.0$ and best-loss checkpointing, which guards
+against the late-training oscillations characteristic of this non-convex,
+high-frequency loss landscape. The second applies an L-BFGS polish on 1200
+fixed collocation points, up to 3000 iterations with a strong Wolfe line
+search. Random seeds are fixed and recorded. For the main configuration
+($a_{0}=0.42$, $N=2$, $\CEP=0.7$~rad, electron initially at rest) training took
+3853~s for the Adam stage and 1387~s for the polish on eight CPU threads, 87
+minutes in all; the three full-size networks of this section took between 74
+and 87 minutes each (Supplemental Material~\cite{SupplMat}, \SMtab{tab:times}{20}). The
+full loss trace, including the non-monotonic stretch that motivates the
+best-loss checkpointing, is tabulated there as well.
+
+\subsection{Accuracy for linear polarization}
+\label{sec:pinn_accuracy}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{fig_pinn.pdf}
+\caption{Physics-informed neural network solution of the light-front orbital
+and BMT equations for $a_{0}=0.42$, $N=2$, $\CEP=0.7$~rad.
+(a) Lorentz factor $\gamma(\eta)$ from the network (dashed) against the
+Dormand--Prince reference (solid).
+(b) Components of the spin four-vector $S^{\mu}(\eta)$, same convention.
+(c) Pointwise absolute error of the trained network against the reference,
+$|\Delta\gamma|$ and $\max_{\mu}|\Delta S^{\mu}|$, over the pulse.}
+\label{fig:pinn}
+\end{figure}
+
+The trained network is compared with the reference on a 2000-point grid over
+$\eta\in[0,T]$ (Fig.~\ref{fig:pinn}). The maximum absolute error is
+$4.73\times10^{-4}$ in $\gamma(\eta)$ and $3.90\times10^{-5}$ in the spin
+components, with per-component errors $3.57\times10^{-5}$ ($S^{0}$),
+$3.90\times10^{-5}$ ($S^{1}$), $1.44\times10^{-5}$ ($S^{2}$) and
+$1.73\times10^{-5}$ ($S^{3}$). Measured against the closed form of
+Eq.~(\ref{eq:closedS}) the spin error is the same to three digits, since the
+reference and the closed form differ by less than $10^{-12}$. The L-BFGS polish
+moves the maxima from $4.72\times10^{-4}$ to $4.73\times10^{-4}$ in $\gamma$
+and from $4.90\times10^{-5}$ to $3.90\times10^{-5}$ in the spin components. In
+terms of the physical observable, the rest-frame polarization vector obtained
+from the network output through Eq.~(\ref{eq:zeta}) deviates from the exact
+one by at most $4.2\times10^{-5}$, and the angle $\Sigma$ by
+$2.1\times10^{-3}$ degrees, three orders of magnitude below its CEP-induced
+spread; at the end of the pulse, where the exact rotation is zero, the network
+leaves $5\times10^{-4}$ degrees. The residual gap to the $10^{-11}$ tolerance
+of the reference is the expected price of a mesh-free global representation.
+
+\subsection{Controlled ablation of the input embedding}
+\label{sec:ablation}
+
+\begin{table*}[t]
+\caption{Controlled ablation of the Fourier-feature embedding. All three
+networks solve the same problem ($a_{0}=0.42$, $N=2$, $\CEP=0.7$~rad) with the
+same loss and collocation sampling; the first two share the architecture, the
+schedule and the L-BFGS polish and differ only in the embedding. Errors are
+maxima over a 2000-point grid against the reference solution; $S\cdot u$ is
+never imposed by the loss.}
+\label{tab:ablation}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Network & $\max|\Delta\gamma|$ & $\max_{\mu}|\Delta S^{\mu}|$ & $\max|S\cdot u|$ & Weights \\
+\hline
+Fourier embedding, $k_{\max}=8$ & $4.7\times10^{-4}$ & $3.9\times10^{-5}$ & $2.2\times10^{-5}$ & $69\,384$ \\
+No embedding, $k_{\max}=0$ & $8.1\times10^{-4}$ & $3.9\times10^{-4}$ & $5.4\times10^{-4}$ & $67\,336$ \\
+Small plain-input network & $5.6\times10^{-2}$ & $2.2\times10^{-3}$ & $3.4\times10^{-2}$ & $13\,128$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Which ingredient is responsible for the accuracy can be settled by a controlled
+experiment rather than asserted. In the ablation of Table~\ref{tab:ablation}
+the same network, loss, collocation sampling, Adam schedule and L-BFGS polish
+are used with the embedding removed ($k_{\max}=0$, input $\eta/T$ only). The
+ablated network reaches $8.11\times10^{-4}$ in $\gamma$ and
+$3.94\times10^{-4}$ in the spin components, larger by factors of $1.7$ and
+$10$. The embedding therefore matters mainly in the spin sector, and the
+spectral bias slows convergence rather than preventing it: at two carrier
+cycles a plain-input network of the same size still solves the problem to
+$4\times10^{-4}$. A smaller plain-input network (four hidden layers of 64
+units, 24\,000 Adam steps, no polish) reaches only $5.59\times10^{-2}$ and
+$2.24\times10^{-3}$, which is what a network of insufficient capacity looks
+like and should not be confused with the effect of the embedding. Each entry
+of Table~\ref{tab:ablation} is a single training run. In the five
+initializations of the full network reported in Table~\ref{tab:inv_ablation}
+the errors scatter by a factor $1.3$ in $\gamma$ and $2.2$ in the spin
+components, so the factor of ten in the spin sector is well resolved, whereas
+the factor $1.7$ in $\gamma$ exceeds that scatter only modestly and should be
+taken as indicative.
+
+\subsection{Invariants and the role of the penalties}
+\label{sec:inv_ablation}
+
+For the network of Sec.~\ref{sec:pinn_accuracy} the invariant term
+$\mathcal{L}_{\mathrm{inv}}$ of Eq.~(\ref{eq:loss}) falls from $1.6$ at
+initialization to $1.6\times10^{-8}$. On the 2000-point evaluation grid the
+largest deviations from the two invariants are
+$\max|u\cdot u-1|=9.5\times10^{-4}$ and $\max|S\cdot S+1|=3.4\times10^{-5}$,
+although neither is enforced algebraically. These are maxima over a finite
+grid, not bounds valid at every phase. One constraint is not mentioned in the
+loss at all: the BMT equation preserves the orthogonality $S\cdot u=0$, and
+Eq.~(\ref{eq:loss}) contains no term for it. On the same grid the network
+holds it to $2.2\times10^{-5}$, the order of its own spin error and 25 times
+smaller than for the network without embedding (Table~\ref{tab:ablation}); the
+reference integrator holds it to $4\times10^{-13}$. A network that had fitted
+the residuals while drifting off the physical manifold would show it here.
+
+How much of this is due to the penalties can be decided only by removing them.
+We retrained the network of Sec.~\ref{sec:pinn_accuracy} in four variants:
+(A) with both penalties, (B) without the penalty on $u\cdot u$, (C) without the
+penalty on $S\cdot S$, and (D) without either. A penalty that is switched off
+contributes neither to the loss nor to its gradient. The architecture, the
+collocation sampling, the optimizer schedule, the training budget and the
+evaluation are the same in all variants, and each variant was trained with
+five random initializations, the same five for every variant: 20 training
+runs in all. Table~\ref{tab:inv_ablation} gives the median and the range over
+the initializations; the individual runs are listed in the Supplemental
+Material~\cite{SupplMat}, \SMsec{sec:inv_supp}{IX B}.
+
+\begin{table*}[t]
+\caption{Ablation of the invariant penalties for $a_{0}=0.42$, $N=2$,
+$\CEP=0.7$~rad. Variants: A, both penalties; B, no penalty on $u\cdot u$; C,
+no penalty on $S\cdot S$; D, no invariant penalty. Each entry is the median
+over five random initializations, with the smallest and the largest value in
+parentheses, in the unit given in the first column. The errors are maxima over
+the 2000-point grid, against the reference solution for $\gamma$, $u_{i}$ and
+$S^{\mu}$ and against the closed form for the rest-frame polarization vector
+$\bm{\zeta}$ and the angle $\Sigma$, which are computed from the network
+output through Eq.~(\ref{eq:zeta}). $S\cdot u$ is imposed in none of the
+variants. The training time is the wall-clock time of a run restricted to one
+thread while other runs were executing; it is not comparable with the times of
+Sec.~\ref{sec:training}.}
+\label{tab:inv_ablation}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Quantity & A & B & C & D \\
+\hline
+$\max|\Delta\gamma|$ $[10^{-4}]$ & 5.2 (4.3--5.7) & 24 (23--25) & 4.2 (3.0--4.5) & 24 (24--25) \\
+$\max_{i}|\Delta u_{i}|$ $[10^{-4}]$ & 5.3 (2.1--7.0) & 8.0 (7.5--8.7) & 8.5 (1.5--10) & 8.1 (7.8--8.3) \\
+$\max_{\mu}|\Delta S^{\mu}|$ $[10^{-5}]$ & 4.0 (3.2--7.0) & 1.8 (0.97--2.0) & 4.6 (2.6--9.3) & 0.80 (0.76--2.2) \\
+$\max\|\Delta\bm{\zeta}\|$ $[10^{-5}]$ & 3.9 (2.8--7.2) & 2.7 (2.1--3.4) & 4.5 (2.8--11) & 2.1 (1.8--2.9) \\
+$\max|\Delta\Sigma|$ $[10^{-3}\,\mathrm{deg}]$ & 2.0 (1.6--4.0) & 1.5 (1.2--2.0) & 2.6 (1.5--3.2) & 1.2 (1.0--1.5) \\
+$\max|u\cdot u-1|$ $[10^{-4}]$ & 10 (8.6--11) & 46 (45--50) & 8.5 (6.0--9.0) & 49 (48--50) \\
+$\max|S\cdot S+1|$ $[10^{-5}]$ & 4.0 (3.1--4.1) & 1.5 (1.0--1.7) & 3.3 (2.4--19) & 1.5 (1.0--4.5) \\
+$\max|S\cdot u|$ $[10^{-5}]$ & 5.0 (3.2--8.1) & 6.9 (6.4--8.2) & 5.8 (5.1--7.2) & 8.0 (7.4--11) \\
+Training time (min) & 80 (55--80) & 80 (56--81) & 80 (55--81) & 80 (55--80) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The result is not the one that the form of the loss suggests. The penalty on
+$u\cdot u$ serves the orbital sector. Without it (variants B and D) the error
+of $\gamma$ and the deviation from the mass shell are larger by a factor
+between $4.5$ and $4.7$, and the error of the spatial four-velocity by a
+factor $1.5$; this holds for each of the five initializations, and the
+corresponding ranges of Table~\ref{tab:inv_ablation} do not overlap. The
+penalty on $S\cdot S$ has no effect that the study resolves: in every quantity
+the ranges of variants A and C overlap, the deviation of $S\cdot S$ included,
+although the
+largest deviation of $S\cdot S$ among the 20 runs, $1.9\times10^{-4}$, occurs
+in variant C. And the penalties have a price in the spin sector, which is the
+subject of this article: without the mass-shell penalty the spin components
+are more accurate, by a factor $2.3$ in variant B and $5.0$ in variant D,
+again for every initialization, and the deviation of $S\cdot S$ is smaller
+than in variant A in nine of these ten runs, although the loss of variant D
+does not contain it. The
+error of the rest-frame polarization vector, which combines the spin with the
+four-velocity, is smaller by a factor $1.9$ in variant D. The orthogonality
+$S\cdot u$, imposed in none of the variants, is of the same order in all four,
+with medians between $5.0\times10^{-5}$ and $8.0\times10^{-5}$ and
+overlapping ranges; it tends to be larger without the mass-shell penalty.
+
+For this problem, then, the accuracy of the spin dynamics reported in
+Sec.~\ref{sec:pinn_accuracy} does not rest on the invariant penalties: the
+network without any of them is the most accurate in the spin components and in
+the polarization vector. The mass-shell penalty is worth its price where the
+accuracy of $\gamma$ matters, and the spin-norm penalty could be omitted. That
+the invariants and the orthogonality are maintained at the level of the
+solution error in every variant is what one expects of a network that solves
+equations which conserve them. We have not investigated why the mass-shell
+penalty degrades the spin sector; a competition between the penalty and the
+spin residuals in the optimization is the natural candidate. The comparison
+has the resolution that five initializations per variant allow: their scatter
+in variant A, expressed as a geometric standard deviation, is a factor $1.1$
+in $\gamma$ and between $1.4$ and $1.6$ in the other errors. It concerns one
+set of laser parameters and one training budget, and the training time does
+not depend on the variant.
+
+\subsection{Elliptical polarization}
+\label{sec:pinn_ell}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\columnwidth]{figS1.pdf}
+\caption{Network solution for an elliptically polarized pulse
+($\delta=0.5$, $a_{0}=0.42$, $N=2$, $\CEP=0.7$~rad; electron initially at rest,
+spin along $\hat z$), for which no closed-form solution is known to us.
+(a) Spatial four-velocity components and (b) spin four-vector components from
+the network (thin dashed) against the reference (thick light).
+(c) Pointwise absolute errors.}
+\label{fig:pinn_ell}
+\end{figure}
+
+The case that matters for a solver is the one without a closed form. We train
+the same network, with the same loss, sampling and schedule, for the
+elliptically polarized pulse of Eq.~(\ref{eq:ellip}) with $\delta=0.5$, for
+which no closed-form solution is known to us for the pulse profile and
+anomalous magnetic moment considered here; the only change is the field
+entering the residuals. Against the reference on the
+2000-point grid the network reaches maximum absolute errors of
+$9.37\times10^{-5}$ in $\gamma$, $6.27\times10^{-5}$ in the spatial
+four-velocity and $1.89\times10^{-5}$ in the spin components
+(Fig.~\ref{fig:pinn_ell}); on that grid the largest values of
+$|u\cdot u-1|$, $|S\cdot S+1|$ and $|S\cdot u|$ are $1.9\times10^{-4}$,
+$1.7\times10^{-5}$ and $1.3\times10^{-5}$. Training
+took 4601~s for the Adam stage and 512~s for the polish.
+
+The accuracy is thus no worse than in the linearly polarized case that the
+closed form validates. The benchmark establishes what the method is worth on a
+problem with a known answer, and the elliptical run then applies it where the
+only check is the reference integrator.
+
+\subsection{Cost and scope}
+\label{sec:pinn_cost}
+
+The reported networks are trained separately for each parameter set, and
+training one of them takes between 74 and 87 minutes, against a fraction of a
+second for a Dormand--Prince solution of the same trajectory. The present
+results therefore do not establish generalization across laser parameters, and
+they do not establish any computational acceleration. What a trained network
+provides is a mesh-free, continuously differentiable representation of the
+orbit and of the spin whose error has been measured against an exact result. A
+network that takes the laser parameters as additional inputs, for instance
+$(\eta/T,a_{0},\CEP,N,\delta)$, could change the cost comparison if it were
+accurate at parameter values not used in training. We have not implemented or
+tested such a network: it is future work, and its training cost and its
+accuracy at unseen parameters, in interpolation and in extrapolation, would
+have to be established before any claim is made for it.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Physical implications}
+\label{sec:phys_implications}
+
+The analysis separates what a pulse leaves behind from what it does on the way,
+and it is worth keeping apart what is exact and what is numerical in each.
+
+What a linearly polarized plane-wave pulse leaves behind is nothing. The net
+rest-frame rotation vanishes identically, Eq.~(\ref{eq:invariant}), at any
+gyromagnetic ratio, any amplitude, any envelope whose potential returns to its
+initial value, any CEP and---through the transfer operator of
+Eq.~(\ref{eq:transfer})---any initial momentum and spin orientation. A nonzero
+CEP-dependent final polarization change after such a pulse therefore requires
+an ingredient beyond the prescribed Lorentz--BMT model---finite focusing,
+radiation, a medium, or a scattering event while the field is still on---or
+different initial or boundary conditions; Sec.~\ref{sec:validity} shows that
+the first two leave a small CEP-dependent net rotation. The statement does not
+extend to elliptical polarization, where the net rotation is the
+holonomy~\cite{Akintsov2026holonomy}, CEP independent at leading order; at the
+next order the azimuthal angle can depend on the CEP for one- and two-cycle
+pulses and the operator angle also for three-cycle pulses,
+Eq.~(\ref{eq:Kclosed}).
+
+What the pulse does on the way is governed by the vector potential, because the
+field supplies the rate of rotation and the potential its integral. For an
+electron initially at rest the angle is Eq.~(\ref{eq:sigma}); it reaches
+$23.7^{\circ}$ at $a_{0}=0.42$ and depends on the CEP only through the largest
+potential reached, by $3.02^{\circ}$ at $N=2$ against $0.22^{\circ}$ at $N=8$.
+The effect is kinematic: the anomalous moment contributes $0.03^{\circ}$ to the
+peak angle and $0.004^{\circ}$ to its CEP spread, so what the transient
+reflects is the $g=2$ precession with its Thomas correction, and the peak
+kinetic energy carries the same information through
+Eq.~(\ref{eq:energy_angle}). The dependence on the initial state is explicit as
+well: the single angle survives for any initial spin as long as the initial
+momentum has no component normal to the polarization plane,
+Eq.~(\ref{eq:sigma_general}), and its kinematic part then depends on the
+light-front constant, being largest for co-propagating electrons.
+
+How the CEP dependence scales is the part that generalizes beyond the
+parameters used here. Because the amplitude factors out of the peak waveform,
+the relative CEP sensitivity of the peak potential and of the peak energy
+depends on the pulse alone (Fig.~\ref{fig:param}); it is set by the curvature
+of the envelope at its maximum and falls as $N^{-2}$, Eq.~(\ref{eq:droop}). The
+absolute angular spread, in contrast, is not monotonic in the amplitude: it
+passes through a maximum of $8.0^{\circ}$ near $a_{0}\approx2.1$ for $N=2$ and
+decreases beyond it, the anomalous term taking over (for the unwrapped angle)
+only at amplitudes where the plane-wave model has lost its meaning. Raising the amplitude beyond
+$a_{0}$ of order unity is therefore not a way to enlarge the CEP dependence of
+the transient; shortening the pulse is.
+
+\subsection{Numerical implications}
+\label{sec:num_implications}
+
+For a co-propagating electron the light-front formulation is more accurate than
+a laboratory-time integration by a factor between 4 and 40 at the finest step
+budgets of Table~\ref{tab:convergence}. It does
+not change the formal order of the scheme. Its advantage is that the phase is
+the independent variable, so that neither the difference $\eta=t-z$ of two
+large numbers nor an accumulated phase variable limits the accuracy, and that
+four equations are integrated instead of ten. This is a precision-and-cost
+advantage, not the removal of a stiffness: along the orbit studied here
+$\ud\eta/\ud t$ varies by less than $20\%$. The benchmark also shows that an
+observed order of convergence depends on the error metric: the final state
+after a pulse with an integer number of cycles converges faster than the
+trajectory as a whole, and a study that monitors only the final state would
+overstate the order of the scheme.
+
+Among the second-order pushers the choice matters more than the order suggests.
+The Higuera--Cary scheme carries an error constant smaller than that of Boris
+by a factor of about $7\times10^{3}$ in this configuration, because it removes
+the spurious force that the Boris rotation produces when the electric and
+magnetic forces nearly cancel~\cite{Vay2008,HigueraCary2017}---which is
+precisely the situation for a particle co-propagating with the wave. A code
+that follows spin in a laser field with a Boris update therefore needs a
+substantially finer time step than one using Higuera--Cary to reach the same
+accuracy.
+
+For the neural solver the exact solution settles the accounting. The network
+reproduces the trajectory to $4\times10^{-5}$ in the spin components and
+reaches the same accuracy in the elliptical case, where the comparison is with
+the reference integrator. It offers no computational advantage for a single
+trajectory, it is trained separately for each parameter set, and the present
+results therefore establish neither generalization across laser parameters nor
+any acceleration. What the benchmark makes possible is to attribute the
+accuracy to the ingredients of the method: the ablations of
+Secs.~\ref{sec:ablation} and \ref{sec:inv_ablation} show which of them matter,
+and for which quantity.
+
+\subsection{Regime of validity of the classical plane-wave model}
+\label{sec:validity}
+
+The results above are statements about a model: a classical point electron
+with a magnetic moment, obeying the Lorentz and BMT equations in an ideal plane
+wave. Whether they describe a laser pulse depends on three approximations,
+which we now quantify for the parameters of Sec.~\ref{sec:pulse}. The
+calculations are documented in the Supplemental Material~\cite{SupplMat}
+(\SMsec{sec:validity_supp}{VI} and \SMsec{sec:focus_supp}{VII}).
+
+\emph{Quantum effects.} In a plane wave they are governed by the quantum
+nonlinearity parameter~\cite{Ritus1985,DiPiazza2012,Gonoskov2022,Fedotov2023}
+\begin{equation}
+\chi_{e}(\eta)=\kappa\,\epsL\,|\bm{a}_{\perp}'(\eta)| ,
+\label{eq:chi}
+\end{equation}
+the field in the rest frame of the electron in units of the critical field
+$E_{S}=m_{e}^{2}c^{3}/(|e|\hbar)=1.32\times10^{18}\,\mathrm{V\,m^{-1}}$. For
+the $\cos^{2}$ envelope $|a_{x}'|\le a_{0}$ at every phase and for every CEP,
+with equality at $\CEP=\pi/2$, so that the maximum of $\chi_{e}$ over the pulse
+and over the CEP is $\kappa\epsL a_{0}$: $1.27\times10^{-6}$ for the electron
+initially at rest, $6.4\times10^{-8}$ for the co-propagating electron of
+Sec.~\ref{sec:numerics} and $2.5\times10^{-5}$ for a counter-propagating
+electron with $\gamma=10$, at 800~nm. The recoil in the emission of a photon,
+the field-dependent loop corrections to the spin
+coupling~\cite{Ilderton2020} and the spin-gradient (Stern--Gerlach) force,
+which is smaller than the Lorentz force by a factor of order
+$\kappa\epsL$~\cite{Wen2017}, are suppressed accordingly.
+
+\emph{Radiation.} A small $\chi_{e}$ does not by itself dispose of radiation
+reaction, which accumulates over the pulse. In the Landau--Lifshitz
+description~\cite{LandauLifshitz2} the light-front constant is no longer
+conserved; in a plane wave it obeys~\cite{DiPiazza2008}
+\begin{equation}
+\kappa(\eta)=\frac{\kappa_{i}}{1+\sigma\kappa_{i}\int_{\eta_{i}}^{\eta}
+|\bm{a}_{\perp}'|^{2}\,\ud\eta'},\qquad
+\sigma=\tfrac23\alpha\,\epsL ,
+\label{eq:kappa_LL}
+\end{equation}
+with $\alpha$ the fine-structure constant and $\sigma=1.48\times10^{-8}$ at
+800~nm. For the pulse of Eq.~(\ref{eq:pulse})
+$\int|a_{x}'|^{2}\ud\eta=\pi a_{0}^{2}(3N^{2}+1)/(8N)$, independently of the
+CEP, so the accumulated relative change of $\kappa$ is $6.6\times10^{-9}$ for
+$N=2$ and $2.5\times10^{-8}$ for $N=8$ for the electron initially at rest, and
+stays below $5\times10^{-7}$ for a counter-propagating electron with
+$\gamma=10$. The same integral fixes the classically radiated energy; divided
+by $\hbar\omega_{L}$ it gives $\tfrac23\alpha\int|a_{x}'|^{2}\ud\eta=
+2.2\times10^{-3}$ and $8.1\times10^{-3}$. Dividing the estimated radiated
+energy by $\hbar\omega_{L}$ provides a characteristic photon-number scale, not a
+calculated photon-emission probability for the finite-bandwidth pulse. The
+average effect of radiation on the orbit is in any case negligible. Its effect on
+the spin can be estimated by transporting the spin with the BMT equation along
+the Landau--Lifshitz orbit. The exact zero of Eq.~(\ref{eq:invariant}) is then
+lifted: a linearly polarized two-cycle pulse leaves a CEP-dependent net
+rotation of $4.6\times10^{-10}$~rad ($2.6\times10^{-8}$ degrees) at $\CEP=0$,
+the largest of the three CEP values computed. For $N=8$ the linear coefficient
+was not resolved by the present extrapolation procedure, and we therefore do
+not assign a physical upper bound to the net rotation from this calculation.
+The estimate contains the kinematic effect of the radiative recoil only;
+spin-dependent emission~\cite{Seipt2018}, which would require a calculation of
+the emission spectrum, is not included.
+
+\emph{Vacuum pair production.} The reference field is far below the critical
+one, $E_{\mathrm{ref}}/E_{S}=a_{0}\epsL=1.27\times10^{-6}$. More to the point,
+for a single plane wave both field invariants,
+$\bm{E}_{\mathrm{ph}}^{2}-c^{2}\bm{B}_{\mathrm{ph}}^{2}$ and
+$\bm{E}_{\mathrm{ph}}\cdot\bm{B}_{\mathrm{ph}}$, vanish identically, so that
+spontaneous pair creation from the vacuum does not occur at any
+intensity~\cite{Schwinger1951,DiPiazza2012,Fedotov2023}. This statement
+concerns that process in that field configuration. It does not carry over to
+focused or colliding pulses, and it does not mean that quantum-electrodynamic
+processes are absent altogether: the emission of photons by the electron, for
+instance, takes place, on the characteristic photon-number scale estimated
+above.
+
+\emph{Finite focusing.} In a focused pulse the field depends on the transverse
+coordinates and acquires longitudinal components, and $\kappa$ is no longer
+conserved: the Lorentz equation gives, in the variables of
+Eq.~(\ref{eq:units}),
+\begin{equation}
+\frac{\ud\kappa}{\ud\tau}=\kappa E_{z}-u_{x}(E_{x}-B_{y})-u_{y}(E_{y}+B_{x}) ,
+\label{eq:kappa_drift}
+\end{equation}
+whose right-hand side vanishes for a plane wave. The conservation of $\kappa$
+and the exact cancellation in Eq.~(\ref{eq:invariant}) therefore apply to the
+plane-wave model, and their accuracy for a focused pulse has to be assessed
+over the actual electron trajectory, including the longitudinal field
+components and the spatial variation of the field. We did this for a paraxial
+Gaussian pulse with the temporal profile of Eq.~(\ref{eq:pulse}), in which the
+fields are derived from Lorenz-gauge potentials and include the longitudinal
+components and the second-order corrections to the transverse
+ones~\cite{Davis1979,Porras1998,Quesnel1998,Salamin2002}. The Lorentz and BMT
+equations were integrated in that field and compared, phase by phase, with the
+plane-wave solution that has the same waveform at the initial position of the
+electron; $\delta_{\zeta}$ denotes the largest deviation of the polarization
+vector over the pulse and $w_{0}$ the waist.
+
+For an electron initially at rest on the axis at the focus the deviation is of
+second order in the diffraction angle,
+$\delta_{\zeta}\approx0.19\,(kw_{0})^{-2}$~rad for $N=2$ and
+$0.49\,(kw_{0})^{-2}$~rad for $N=8$, with $k=2\pi/\lambda$, and the relative
+change of $\kappa$ is $0.32\,(kw_{0})^{-2}$ and $0.27\,(kw_{0})^{-2}$,
+respectively. At $w_{0}=10\lambda$ the deviation is
+$4.9\times10^{-5}$~rad, $0.09\%$ of the CEP-induced spread of the two-cycle
+pulse, and $1.2\times10^{-4}$~rad, $3.2\%$ of the much smaller spread of the
+eight-cycle pulse; the deviation stays below $1\%$ of the CEP-induced spread
+for $w_{0}\gtrsim3\lambda$ and $w_{0}\gtrsim18\lambda$, respectively
+(\SMfig{fig:focus}{1} of the Supplemental Material). The condition is far more demanding
+away from this most favorable configuration. For an electron displaced
+transversely by $w_{0}/2$ the transverse gradient of the field, or, out of the
+polarization plane, the longitudinal magnetic field, acts at first order:
+$\delta_{\zeta}\approx0.28\,(kw_{0})^{-1}$~rad for a displacement along the
+polarization direction ($0.25\,(kw_{0})^{-1}$~rad perpendicular to it), which
+is $8\%$ of the two-cycle CEP spread at $w_{0}=10\lambda$ and falls below $1\%$
+only for $w_{0}\gtrsim80\lambda$. For the co-propagating electron of
+Sec.~\ref{sec:numerics}, which stays inside the two-cycle pulse over a path
+$L\approx400\lambda$, the deviation is governed by the ratio of that path to
+the Rayleigh range $z_{R}=kw_{0}^{2}/2$,
+$\delta_{\zeta}\approx0.13\,L/z_{R}$~rad, and the $1\%$ level requires
+$w_{0}\approx180\lambda$; for a counter-propagating electron, which crosses the
+pulse within one wavelength, the deviation is below $2\times10^{-5}$~rad already
+at $w_{0}=10\lambda$. These numbers are quantitative conditions for the present
+pulse family within the paraxial model; they are not a general guarantee, and
+below a waist of a few wavelengths the paraxial model itself is not reliable.
+
+The focused field of this model is one period of a field that is periodic in
+$\eta$, switched off outside it. On the axis the potentials and the fields
+vanish at both switching surfaces; off the axis they do not, and the switched
+field violates the jump conditions of a front moving at $c$ by up to
+$6\times10^{-4}a_{0}$ at $w_{0}=5\lambda$. The robustness of the reported
+results was therefore tested against the treatment of the pulse boundaries,
+with two smooth boundaries constructed from the potentials: the vector
+potential multiplied by a $C^{3}$ switch of phase width $0.5$ to $2$ at each
+edge, and the scalar potential either switched in the same way or recomputed
+from the Lorenz condition (Supplemental Material~\cite{SupplMat}). For switch
+widths up to one radian of phase the deviations $\delta_{\zeta}$ quoted above
+change by at most $3\%$, the net rotations of the displaced and of the
+co-propagating electrons by at most $2\%$, and the drift of $\kappa$ by at most
+$9\%$ ($15\%$ for the perpendicular displacement, where the drift is small), so
+that the waist conditions are not affected. Small net rotations, in contrast,
+depend on the boundary treatment: for the electron on the axis away from the
+focus, for the eight-cycle pulse and for the counter-propagating electron they
+change by tens of percent or more, and we do not quote them as
+model-independent predictions.
+
+Two further observations bear on how such an assessment should be made. The
+drift of $\kappa$ is produced almost entirely by the longitudinal electric
+field, in accordance with Eq.~(\ref{eq:kappa_drift}), but it is a poor proxy
+for the error of the polarization, which on the axis comes mainly from the
+transverse and longitudinal variation of the transverse field. And focusing
+lifts the exact zero of Eq.~(\ref{eq:invariant}) in a CEP-dependent way: for
+the electron at rest at the focus the two-cycle pulse leaves a net rotation
+that is well described by $(0.18$--$0.20)\,(kw_{0})^{-2}\sin\CEP$~rad, the range
+covering the boundary treatments tested, that is, at most
+$(4.6$--$5.1)\times10^{-5}$~rad ($0.003^{\circ}$) at $w_{0}=10\lambda$. A CEP-dependent
+net rotation from focusing alone therefore exists, but in this regime it is
+three orders of magnitude smaller than the CEP dependence of the transient
+from which it would have to be distinguished.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+The treatment is deliberately narrow, and the following are outside it.
+
+The focused-pulse comparison of Sec.~\ref{sec:validity} is restricted to a
+paraxial Gaussian model, to single electrons with prescribed initial positions
+and to the pulse family of Eq.~(\ref{eq:pulse}). It does not replace a
+calculation for a specific focusing geometry, for tightly focused pulses beyond
+the paraxial order, or for an electron bunch that samples the whole focal
+volume. Within the model, the switching of the periodic paraxial field at the
+pulse boundaries is itself an ingredient: the waist conditions are insensitive
+to it, the smallest net rotations are not (Sec.~\ref{sec:validity}). A
+calculation beyond these limits is outside the scope of this article: it requires a
+field model that satisfies Maxwell's equations beyond the paraxial order and a
+statistical description of the electron distribution, whereas the purpose of
+the comparison made here is only to delimit the plane-wave results. The
+companion paper estimates the effect of focusing on the post-pulse
+invariant in a different field model~\cite{Akintsov2026holonomy}, and the
+spin-independent dynamics in focused Gaussian beams is treated
+elsewhere~\cite{AkintsovPPCF2026}.
+
+The dynamics is classical BMT. Radiation reaction enters only through the
+estimate of Sec.~\ref{sec:validity}; radiative polarization, the Stern--Gerlach
+force and the loop corrections to the spin coupling~\cite{Ilderton2020} are not
+included. Radiative polarization, in particular, is outside the scope of this
+article because it requires a quantum treatment of spin-dependent photon
+emission, which the classical Lorentz and BMT equations used here do not
+contain. All three effects are small at the parameters of
+Sec.~\ref{sec:pulse}, and they would have to be reconsidered at the amplitudes
+to which Fig.~\ref{fig:param}(b) is continued.
+
+No scattering cross section is computed. The statement of
+Sec.~\ref{sec:probe} is kinematic: a probe coupling at phase $\eta_{s}$ would
+find the polarization rotated by $\Sigma(\eta_{s})$. Converting this into a
+measurable signal requires the cross section and the polarization sensitivity
+of the specific probe, an average over the residual CEP jitter of the laser and
+an average over the phase window that the probe samples. None of these is
+performed here.
+
+The neural solver is trained per parameter point. A network that takes the
+laser parameters $(a_{0},N,\CEP,\delta)$ as additional inputs has not been
+implemented or tested, and nothing in this article should be read as evidence
+that it would work; the timings of Sec.~\ref{sec:pinn} refer to single
+trajectories. Such a network is outside the scope of this article because it is
+a different numerical object, whose training over a domain of parameters and
+whose validation at parameters not used in training form a study of their own,
+and because none of the physical results reported here depends on it. The
+ablation of the invariant penalties was carried out for one
+configuration and one training budget, so its conclusions are tied to them.
+
+Finally, the holonomy correction of Sec.~\ref{sec:ellipticity} is derived to
+order $a_{e}^{4}$. The following order is known to us only numerically, for
+the circular two-cycle pulse.
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have analyzed the spin of an electron in a plane-wave laser pulse in
+variables that keep the transient and the final state apart. For linear
+polarization and an electron initially at rest the rest-frame polarization
+angle follows the instantaneous vector potential,
+$\Sigma=2\arctan(a_{x}/2)+a_{e}a_{x}$; for arbitrary initial momentum and spin
+the solution is the transfer operator of Eq.~(\ref{eq:transfer}), which reduces
+to a single angle when the initial momentum lies in the plane of polarization
+and propagation.
+
+For a linearly polarized pulse whose potential returns to its initial value
+the net rotation vanishes for every CEP, whereas the transient depends on the
+CEP through the largest potential reached: the peak angle varies by
+$3.02^{\circ}$ at two cycles against $0.22^{\circ}$ at eight, for
+$a_{0}=0.42$. The relative sensitivity falls asymptotically as the inverse
+square of the pulse length, independently of the amplitude, and the absolute
+spread of the unwrapped angle passes through a maximum at an amplitude of order
+unity.
+
+For elliptical polarization the leading holonomy
+$\tfrac12a_{e}^{2}|\mathcal{A}|$ is reproduced to a relative $2\times10^{-8}$,
+and that residual is the next term of an expansion in the anomaly, which we
+have derived. Its coefficient is $35/384$ for the azimuthal rotation in a
+circularly polarized $\cos^{2}$ pulse and different for the angle of the full
+rotation operator; at this order the azimuthal coefficient can depend on the
+CEP for one- and two-cycle pulses and the operator-angle coefficient also for
+three-cycle pulses.
+
+For an 800-nm carrier the parameters studied correspond to a reference
+intensity of $3.8\times10^{17}\,\mathrm{W\,cm^{-2}}$, a quantum parameter of
+order $10^{-6}$ and a change of the light-front constant by radiation reaction
+of less than one part in $10^{6}$. Radiation reaction and finite focusing lift
+the exact zero of the net rotation by amounts small compared with the
+transient; for the eight-cycle pulse the radiative contribution was not
+resolved, and the smallest focusing-induced net rotations depend on how the
+model switches the focused pulse on and off. The plane-wave results hold for a
+focused pulse only under conditions on the waist that depend strongly on where
+the electron starts and how long it stays in the field.
+
+Used as a benchmark, the exact solution fixes the error of the solvers applied
+to the same problem. The two Runge--Kutta schemes are of fourth order on the
+trajectory, with a faster convergence of the final state that is specific to
+the end of the pulse; the laboratory-time scheme reaches a roundoff floor
+higher than that of the light-front scheme by a factor between 4 and 40; and
+the Higuera--Cary pusher carries an error constant smaller than that of Boris by
+about $7\times10^{3}$ for a co-propagating electron. A physics-informed neural
+network trained only on the light-front equations, with no labeled data,
+reproduces the trajectory to $4\times10^{-5}$ in the spin components and
+reaches a comparable accuracy for an elliptically polarized pulse. An ablation
+over 20 training runs shows that this accuracy does not rest on the invariant
+penalties of the loss: the mass-shell penalty improves the Lorentz factor by a
+factor of nearly five at the price of a factor two to five in the spin
+components, and the spin-norm penalty has no resolved effect.
+
+Two extensions follow naturally. A network that takes the laser parameters as
+inputs would change the cost comparison with a conventional integrator, but it
+remains to be built and tested. And a treatment of tightly focused pulses and
+of spin-dependent radiation would decide how large a CEP-controlled net
+polarization can be made once the plane-wave idealization is abandoned.
+
+
+\begin{acknowledgments}
+Earlier versions of this work were presented at the 26th International
+Symposium on Spin Physics (SPIN2025), Qingdao, China, 21--26 September
+2025~\cite{AkintsovSPIN2025}, and at the 1st Conference on Strong-Interaction
+Spin Physics, Qingdao, China, 26--31 July 2026~\cite{AkintsovSISP2026}. The
+authors thank their colleagues at Nantong University and Kuban State University
+for discussions.
+
+This work was partially supported by the State Assignment of the Ministry of
+Education and Science of the Russian Federation (Project No.\ FZEN 2023-0006),
+the Nantong Science and Technology Plan Project (Grant Nos.\ JC2020137 and
+JC2020138), the Key Research and Development Program of Jiangsu Province of
+China (Grant No.\ BE2021013-1), the National Natural Science Foundation of
+Jiangsu Province of China (Grant No.\ BK20201438), and in part by the Natural
+Science Research Project of Jiangsu Provincial Institutions of Higher Education
+(Grant Nos.\ 20KJA510002 and 20KJB510010).
+\end{acknowledgments}
+
+\section*{Data availability}
+The code that generates the reference solutions, the convergence study, the
+parametric scans, the neural-network training and the figures of the originally
+submitted version of this article, together with the computed data and the
+trained networks, is openly available as release~1.1.1 of the \texttt{lfspin}
+package in the Zenodo repository of Ref.~\cite{Akintsov2026code}. The
+scripts, configuration files, computed data, logs and trained networks of the
+analyses added in the revised version---general initial conditions, the
+amplitude and pulse-length dependence of the CEP spread, the higher-order
+holonomy correction and its CEP dependence, the restoration of physical units,
+the quantum and radiative estimates, the focused-pulse comparison and its
+boundary treatment, the observed convergence orders, the invariant-penalty
+ablation and the revised figures---are contained in the reproducibility
+package AWR1129A-R1 (14 December 2026), which includes release~1.1.1 unmodified
+and builds on it.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,233 @@
+{
+ "config": {
+  "N_list": [
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "a0": 0.42,
+  "cep_grids": [
+   49,
+   97,
+   193,
+   721
+  ]
+ },
+ "a_e": 0.00115965218,
+ "slope_dSigma_da_at_a0": 0.9589223185912633,
+ "order_of_error_leading_droop": 3.9921692924843803,
+ "order_of_error_next_droop": 5.997579402280022,
+ "N4_coefficient_fitted": 0.43310124003918476,
+ "N4_coefficient_predicted": 0.43525989148456645,
+ "verdict": "The expression is the leading term of an asymptotic expansion for N >> 1 (relative error 1.1% at N = 8 and 18% at N = 2); it is not an exact two-cycle result.",
+ "rows": [
+  {
+   "N": 2,
+   "b_minus": 0.8696189949785701,
+   "droop": 0.1303810050214299,
+   "droop_leading": 0.15421256876702122,
+   "droop_next": 0.12700882554923582,
+   "rel_err_leading": 0.1827840162888319,
+   "rel_err_next": -0.02586403956343053,
+   "spread_exact_deg": 3.024576143035281,
+   "spread_asymptotic_deg": 3.5585667866498447,
+   "rel_err_asymptotic": 0.17655057051355416,
+   "spread_linearized_deg": 3.008636181790315,
+   "rel_err_linearization": -0.005270147118521362,
+   "cep_grid_convergence_deg": {
+    "49": 3.024576143035284,
+    "97": 3.024576143035284,
+    "193": 3.024576143035284,
+    "721": 3.024576143035284
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 3,
+   "b_minus": 0.9365282517980602,
+   "droop": 0.06347174820193979,
+   "droop_leading": 0.06853891945200943,
+   "droop_next": 0.06316534054479256,
+   "rel_err_leading": 0.07983349117702065,
+   "rel_err_next": -0.004827465223935179,
+   "spread_exact_deg": 1.4685088430803788,
+   "spread_asymptotic_deg": 1.581585238511042,
+   "rel_err_asymptotic": 0.07700082703858402,
+   "spread_linearized_deg": 1.464656589588744,
+   "rel_err_linearization": -0.0026232416030633754,
+   "cep_grid_convergence_deg": {
+    "49": 1.4685088430803788,
+    "97": 1.4685088430803788,
+    "193": 1.4685088430803788,
+    "721": 1.4685088430803788
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 4,
+   "b_minus": 0.9630920127063236,
+   "droop": 0.03690798729367639,
+   "droop_leading": 0.038553142191755305,
+   "droop_next": 0.03685290824064372,
+   "rel_err_leading": 0.04457449508119837,
+   "rel_err_next": -0.0014923342363378778,
+   "spread_exact_deg": 0.8529909994236148,
+   "spread_asymptotic_deg": 0.8896416966624612,
+   "rel_err_asymptotic": 0.04296727311731563,
+   "spread_linearized_deg": 0.8516785550975052,
+   "rel_err_linearization": -0.0015386379539717998,
+   "cep_grid_convergence_deg": {
+    "49": 0.8529909994236148,
+    "97": 0.8529909994236148,
+    "193": 0.8529909994236148,
+    "721": 0.8529909994236148
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 6,
+   "b_minus": 0.9831962527522302,
+   "droop": 0.016803747247769785,
+   "droop_leading": 0.01713472986300236,
+   "droop_next": 0.016798881181301305,
+   "rel_err_leading": 0.019696952730379857,
+   "rel_err_next": -0.0002895822221513633,
+   "spread_exact_deg": 0.38803224050765395,
+   "spread_asymptotic_deg": 0.3953963096277605,
+   "rel_err_asymptotic": 0.018977982629670986,
+   "spread_linearized_deg": 0.38775864590850456,
+   "rel_err_linearization": -0.0007050821312978295,
+   "cep_grid_convergence_deg": {
+    "49": 0.38803224050765395,
+    "97": 0.38803224050765395,
+    "193": 0.38803224050765395,
+    "721": 0.38803224050765395
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 8,
+   "b_minus": 0.9904671112505139,
+   "droop": 0.009532888749486101,
+   "droop_leading": 0.009638285547938826,
+   "droop_next": 0.009532020925994353,
+   "rel_err_leading": 0.011056123827985154,
+   "rel_err_next": -9.103468156967942e-05,
+   "spread_exact_deg": 0.2200665485207953,
+   "spread_asymptotic_deg": 0.2224104241656153,
+   "rel_err_asymptotic": 0.010650758420917006,
+   "spread_linearized_deg": 0.21997831665718176,
+   "rel_err_linearization": -0.00040093264608631607,
+   "cep_grid_convergence_deg": {
+    "49": 0.2200665485207985,
+    "97": 0.2200665485207985,
+    "193": 0.2200665485207985,
+    "721": 0.2200665485207985
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 12,
+   "b_minus": 0.9957372317824761,
+   "droop": 0.004262768217523916,
+   "droop_leading": 0.00428368246575059,
+   "droop_next": 0.004262691923144274,
+   "rel_err_leading": 0.004906259772862409,
+   "rel_err_next": -1.7897848475167955e-05,
+   "spread_exact_deg": 0.09838413433480916,
+   "spread_asymptotic_deg": 0.09884907740694013,
+   "rel_err_asymptotic": 0.0047257931908892825,
+   "spread_linearized_deg": 0.09836646597194335,
+   "rel_err_linearization": -0.00017958548891316983,
+   "cep_grid_convergence_deg": {
+    "49": 0.09838413433480916,
+    "97": 0.09838413433480916,
+    "193": 0.09838413433480916,
+    "721": 0.09838413433480916
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 16,
+   "b_minus": 0.997597056566613,
+   "droop": 0.0024029434333869837,
+   "droop_leading": 0.0024095713869847065,
+   "droop_next": 0.0024029298481131767,
+   "rel_err_leading": 0.0027582645124444305,
+   "rel_err_next": -5.653597008659084e-06,
+   "spread_exact_deg": 0.05545527846356082,
+   "spread_asymptotic_deg": 0.055602606041403824,
+   "rel_err_asymptotic": 0.0026566916968926435,
+   "spread_linearized_deg": 0.055449661208664895,
+   "rel_err_linearization": -0.00010129342150211329,
+   "cep_grid_convergence_deg": {
+    "49": 0.055455278463564,
+    "97": 0.055455278463564,
+    "193": 0.055455278463564,
+    "721": 0.055455278463564
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 24,
+   "b_minus": 0.9989303900993994,
+   "droop": 0.0010696099006005655,
+   "droop_leading": 0.0010709206164376474,
+   "droop_next": 0.0010696087075247526,
+   "rel_err_leading": 0.0012254148324037928,
+   "rel_err_next": -1.1154307866245716e-06,
+   "spread_exact_deg": 0.02468313702673433,
+   "spread_asymptotic_deg": 0.024712269351735032,
+   "rel_err_asymptotic": 0.0011802521279669076,
+   "spread_linearized_deg": 0.024682023633880334,
+   "rel_err_linearization": -4.510742912422483e-05,
+   "cep_grid_convergence_deg": {
+    "49": 0.02468313702673433,
+    "97": 0.02468313702673433,
+    "193": 0.02468313702673433,
+    "721": 0.02468313702673433
+   },
+   "cep_grid_spread_range_deg": 0.0
+  },
+  {
+   "N": 32,
+   "b_minus": 0.9993980220370664,
+   "droop": 0.0006019779629335975,
+   "droop_leading": 0.0006023928467461766,
+   "droop_next": 0.0006019777505667061,
+   "rel_err_leading": 0.0006892009975867364,
+   "rel_err_next": -3.5278183674325447e-07,
+   "spread_exact_deg": 0.013891430473504622,
+   "spread_asymptotic_deg": 0.013900651510350956,
+   "rel_err_asymptotic": 0.0006637931827051524,
+   "spread_linearized_deg": 0.01389107776569728,
+   "rel_err_linearization": -2.539031585080398e-05,
+   "cep_grid_convergence_deg": {
+    "49": 0.013891430473504622,
+    "97": 0.013891430473504622,
+    "193": 0.013891430473504622,
+    "721": 0.013891430473504622
+   },
+   "cep_grid_spread_range_deg": 0.0
+  }
+ ],
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:05:12+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

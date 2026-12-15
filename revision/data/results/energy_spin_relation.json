@@ -1,0 +1,84 @@
+{
+ "config": {
+  "cases": [
+   [
+    0.42,
+    2,
+    0.7
+   ],
+   [
+    0.42,
+    8,
+    2.0
+   ],
+   [
+    2.0,
+    3,
+    0.3
+   ],
+   [
+    10.0,
+    2,
+    0.0
+   ]
+  ]
+ },
+ "a_e": 0.00115965218,
+ "rows": [
+  {
+   "a0": 0.42,
+   "N": 2,
+   "phi": 0.7,
+   "max_abs_gamma_minus_1_minus_a2_over_2": 3.663042091872626e-14,
+   "max_abs_Sigma_minus_energy_formula_rad": 6.997369214092453e-08,
+   "peak_kinetic_energy_keV": 42.67325440702807,
+   "peak_Sigma_deg": 23.12479043238996,
+   "peaks_coincide_in_phase": true
+  },
+  {
+   "a0": 0.42,
+   "N": 8,
+   "phi": 2.0,
+   "max_abs_gamma_minus_1_minus_a2_over_2": 4.834327382852166e-14,
+   "max_abs_Sigma_minus_energy_formula_rad": 8.439144212559105e-08,
+   "peak_kinetic_energy_keV": 44.61656229449808,
+   "peak_Sigma_deg": 23.631039359698285,
+   "peaks_coincide_in_phase": true
+  },
+  {
+   "a0": 2.0,
+   "N": 3,
+   "phi": 0.3,
+   "max_abs_gamma_minus_1_minus_a2_over_2": 7.263911694366243e-13,
+   "max_abs_Sigma_minus_energy_formula_rad": 4.154821658581893e-09,
+   "peak_kinetic_energy_keV": 1017.1643069801348,
+   "peak_Sigma_deg": 89.99675869221186,
+   "peaks_coincide_in_phase": true
+  },
+  {
+   "a0": 10.0,
+   "N": 2,
+   "phi": 0.0,
+   "max_abs_gamma_minus_1_minus_a2_over_2": 1.4146905868983595e-11,
+   "max_abs_Sigma_minus_energy_formula_rad": 1.4243790849865397e-06,
+   "peak_kinetic_energy_keV": 25549.947534588915,
+   "peak_Sigma_deg": 158.04456680813124,
+   "peaks_coincide_in_phase": true
+  }
+ ],
+ "max_abs_energy_identity": 1.4146905868983595e-11,
+ "max_abs_energy_spin_relation_rad": 1.4243790849865397e-06,
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:04:50+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

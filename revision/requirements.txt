@@ -1,0 +1,11 @@
+# Versions with which every result of this package was produced (Python 3.13.1, Windows 10,
+# Intel Core i9-11900H, 8 cores / 16 threads; CPU only).
+# The deposited release in lfspin_v1.1.1/ carries its own requirements.txt
+# (Python 3.14.3, numpy 2.4.2, scipy 1.18.1, matplotlib 3.11.1, torch 2.10.0+cpu, mpmath 1.3.0).
+numpy==2.5.5
+scipy==1.18.1
+mpmath==1.3.0
+matplotlib==3.11.2
+# torch is needed only for the neural-network steps (evaluate_deposited_network.py,
+# run_invariant_ablation.py, tests/test_pinn_ablation.py); the CPU build is sufficient.
+torch==2.15.0

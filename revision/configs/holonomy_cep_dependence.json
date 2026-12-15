@@ -1,0 +1,9 @@
+{
+ "_comment": "CEP dependence of the azimuthal angle, the full operator angle and the longitudinal-spin tilt at order a_e^4 (task item 10). Anomaly inflated so that the a_e^4 terms are resolved; working precision in decimal digits.",
+ "a0": "0.42",
+ "a_e": "0.02",
+ "dps": 30,
+ "N_list": [2, 3, 4],
+ "delta_list": ["0.5", "1"],
+ "phi_list": ["0", "0.7", "0.785398163397448309615660845819875721", "1.57079632679489661923132169163975144"]
+}

@@ -1,0 +1,219 @@
+{
+ "_comment": "Pulse boundaries of the focused-field model (task item 5): boundary values and jump-condition defects, Maxwell residuals near the switching surfaces, and the focused-pulse diagnostics recomputed with potentials switched off smoothly by a C^3 window of width delta (in units of the phase) inside each edge.",
+ "a0": 0.42,
+ "phi": 0.7,
+ "N_list": [
+  2,
+  8
+ ],
+ "modes": [
+  "isodiffracting",
+  "equal_waist"
+ ],
+ "boundary_waists": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "positions": {
+  "on axis, focus": [
+   0,
+   0,
+   0
+  ],
+  "x0=w0/2, focus": [
+   0.5,
+   0,
+   0
+  ],
+  "y0=w0/2, focus": [
+   0,
+   0.5,
+   0
+  ],
+  "on axis, z0=zR/2": [
+   0,
+   0,
+   0.5
+  ],
+  "x0=w0/2, z0=zR/2": [
+   0.5,
+   0,
+   0.5
+  ]
+ },
+ "maxwell_waist": 10,
+ "maxwell_points": 20,
+ "seed": 5,
+ "fd_step": 0.01,
+ "maxwell_regions": {
+  "start, 0.05 < eta < 0.5": [
+   0.05,
+   0.5
+  ],
+  "interior, 2 < eta < T-2": [
+   2.0,
+   10.5
+  ],
+  "end, 0.05 < T-eta < 0.5": [
+   0.05,
+   0.5
+  ]
+ },
+ "window_deltas": [
+  0.5,
+  1.0,
+  2.0
+ ],
+ "comparison_cases": [
+  {
+   "label": "rest, on axis at focus, N=2, isodiffracting, w0=10 lambda",
+   "N": 2,
+   "w0_over_lambda": 10,
+   "mode": "isodiffracting",
+   "r0_spec": [
+    0,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "rest, on axis at focus, N=8, isodiffracting, w0=10 lambda",
+   "N": 8,
+   "w0_over_lambda": 10,
+   "mode": "isodiffracting",
+   "r0_spec": [
+    0,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "rest, x0=w0/2, N=2, equal waist, w0=10 lambda",
+   "N": 2,
+   "w0_over_lambda": 10,
+   "mode": "equal_waist",
+   "r0_spec": [
+    0.5,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "rest, y0=w0/2, N=2, equal waist, w0=10 lambda",
+   "N": 2,
+   "w0_over_lambda": 10,
+   "mode": "equal_waist",
+   "r0_spec": [
+    0,
+    0.5,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "rest, x0=w0/2, N=2, equal waist, w0=80 lambda",
+   "N": 2,
+   "w0_over_lambda": 80,
+   "mode": "equal_waist",
+   "r0_spec": [
+    0.5,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "rest, on axis at z0=z_R/2, N=2, equal waist, w0=10 lambda",
+   "N": 2,
+   "w0_over_lambda": 10,
+   "mode": "equal_waist",
+   "r0_spec": [
+    0,
+    0,
+    0.5
+   ],
+   "u": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "co-propagating gamma0=10, on axis, N=2, isodiffracting, w0=100 lambda",
+   "N": 2,
+   "w0_over_lambda": 100,
+   "mode": "isodiffracting",
+   "r0_spec": [
+    0,
+    0,
+    -0.0063184112518166104
+   ],
+   "u": [
+    0,
+    0,
+    9.9498743710662
+   ]
+  },
+  {
+   "label": "co-propagating gamma0=10, on axis, N=2, isodiffracting, w0=180 lambda",
+   "N": 2,
+   "w0_over_lambda": 180,
+   "mode": "isodiffracting",
+   "r0_spec": [
+    0,
+    0,
+    -0.001950126929573028
+   ],
+   "u": [
+    0,
+    0,
+    9.9498743710662
+   ]
+  },
+  {
+   "label": "counter-propagating gamma0=10, on axis, N=2, isodiffracting, w0=10 lambda",
+   "N": 2,
+   "w0_over_lambda": 10,
+   "mode": "isodiffracting",
+   "r0_spec": [
+    0,
+    0,
+    0.0015875505377570117
+   ],
+   "u": [
+    0,
+    0,
+    -9.9498743710662
+   ]
+  }
+ ],
+ "cep_n_phi": 8,
+ "rtol": 1e-12,
+ "atol": 1e-14,
+ "n_out": 1500
+}

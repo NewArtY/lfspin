@@ -1,0 +1,38 @@
+1. extremes of the unit-amplitude peak b(phi0) over the CEP (cos^2 envelope)
+  N= 1: b+ = 1.000000000000000 at phi0 = 3.20e-08 (mod pi);  b- = 0.649519052838329 at phi0 - pi/2 = +2.22e-16
+  N= 2: b+ = 1.000000000000000 at phi0 = 2.46e-08 (mod pi);  b- = 0.869618994978570 at phi0 - pi/2 = +0.00e+00
+  N= 3: b+ = 1.000000000000000 at phi0 = 5.26e-08 (mod pi);  b- = 0.936528251798060 at phi0 - pi/2 = +0.00e+00
+  N= 4: b+ = 1.000000000000000 at phi0 = 4.88e-08 (mod pi);  b- = 0.963092012706324 at phi0 - pi/2 = +0.00e+00
+  N= 5: b+ = 1.000000000000000 at phi0 = 5.85e-08 (mod pi);  b- = 0.976007905893351 at phi0 - pi/2 = +8.88e-15
+  N= 6: b+ = 1.000000000000000 at phi0 = 7.11e-08 (mod pi);  b- = 0.983196252752230 at phi0 - pi/2 = +4.22e-15
+  N= 7: b+ = 1.000000000000000 at phi0 = 6.45e-08 (mod pi);  b- = 0.987590569487590 at phi0 - pi/2 = +0.00e+00
+  N= 8: b+ = 1.000000000000000 at phi0 = 1.78e-07 (mod pi);  b- = 0.990467111250514 at phi0 - pi/2 = +7.33e-15
+  N= 9: b+ = 1.000000000000000 at phi0 = 2.02e-07 (mod pi);  b- = 0.992450476685160 at phi0 - pi/2 = +0.00e+00
+  N=10: b+ = 1.000000000000000 at phi0 = 2.19e-07 (mod pi);  b- = 0.993874795535820 at phi0 - pi/2 = +0.00e+00
+  N=12: b+ = 1.000000000000000 at phi0 = 1.35e-07 (mod pi);  b- = 0.995737231782476 at phi0 - pi/2 = +0.00e+00
+  N=16: b+ = 1.000000000000000 at phi0 = 1.52e-07 (mod pi);  b- = 0.997597056566613 at phi0 - pi/2 = +0.00e+00
+  N=24: b+ = 1.000000000000000 at phi0 = 2.88e-07 (mod pi);  b- = 0.998930390099399 at phi0 - pi/2 = +0.00e+00
+  N=32: b+ = 1.000000000000000 at phi0 = 2.86e-07 (mod pi);  b- = 0.999398022037066 at phi0 - pi/2 = +0.00e+00
+2. decomposition against the deposited parametric map (lfspin v1.1.1, param_scan.json)
+  max |D0 + Da - deposited spread| over the map: 3.48e-07 deg;  max |b - deposited m|: 6.02e-09
+3. landmarks of the spread
+  N=2: D0 is maximal at a0* = 2.1447 (7.9977 deg); total spread maximal at 2.1497 (8.0163 deg), minimal at 62.87 (1.0905 deg); D0 = Da at a0 = 62.94
+        anomalous fraction Da/D on a0 in [0.1, 2.0]: 0.1161% - 0.2167%; D monotonic there: True
+  N=4: D0 is maximal at a0* = 2.0380 (2.1546 deg); total spread maximal at 2.0427 (2.1596 deg), minimal at 59.74 (0.2933 deg); D0 = Da at a0 = 59.81
+        anomalous fraction Da/D on a0 in [0.1, 2.0]: 0.1161% - 0.2272%; D monotonic there: True
+  N=8: D0 is maximal at a0* = 2.0096 (0.5488 deg); total spread maximal at 2.0143 (0.5501 deg), minimal at 58.91 (0.0747 deg); D0 = Da at a0 = 58.98
+        anomalous fraction Da/D on a0 in [0.1, 2.0]: 0.1161% - 0.2303%; D monotonic there: True
+4. direct BMT integration against the formula (angle unwrapped), N = 2
+  a0=   0.1000: spread direct 0.74626336 deg, formula 0.74626336 (D0 0.745397 + Da 0.000866);  |diff| 2.7e-09 deg;  pointwise |Sigma - formula| 1.0e-14 rad;  scan over 49 CEP values: spread 0.74626336 deg, |diff| 2.7e-09 deg, extremes at CEP 6.2832 and 4.7124 rad
+  a0=   0.4200: spread direct 3.02457615 deg, formula 3.02457614 (D0 3.020938 + Da 0.003638);  |diff| 1.1e-08 deg;  pointwise |Sigma - formula| 1.3e-14 rad;  scan over 49 CEP values: spread 3.02457615 deg, |diff| 1.1e-08 deg, extremes at CEP 0.0000 and 1.5708 rad
+  a0=   1.0000: spread direct 6.13904261 deg, formula 6.13904259 (D0 6.130380 + Da 0.008663);  |diff| 2.3e-08 deg;  pointwise |Sigma - formula| 9.2e-14 rad;  scan over 49 CEP values: spread 6.13904261 deg, |diff| 2.3e-08 deg, extremes at CEP 0.0000 and 4.7124 rad
+  a0=   2.0000: spread direct 7.99564309 deg, formula 7.99564306 (D0 7.978317 + Da 0.017326);  |diff| 3.1e-08 deg;  pointwise |Sigma - formula| 2.6e-13 rad;  scan over 49 CEP values: spread 7.99564309 deg, |diff| 3.1e-08 deg, extremes at CEP 6.2832 and 4.7124 rad
+  a0=   2.1447: spread direct 8.01630462 deg, formula 8.01630459 (D0 7.997725 + Da 0.018579);  |diff| 3.1e-08 deg;  pointwise |Sigma - formula| 2.5e-13 rad;  scan over 49 CEP values: spread 8.01630462 deg, |diff| 3.1e-08 deg, extremes at CEP 3.1416 and 1.5708 rad
+  a0=   5.0000: spread direct 5.84266568 deg, formula 5.84266565 (D0 5.799351 + Da 0.043315);  |diff| 2.4e-08 deg;  pointwise |Sigma - formula| 3.5e-12 rad;  scan over 49 CEP values: spread 5.84266568 deg, |diff| 2.4e-08 deg, extremes at CEP 6.2832 and 4.7124 rad
+  a0=  10.0000: spread direct 3.37074539 deg, formula 3.37074537 (D0 3.284116 + Da 0.086629);  |diff| 1.4e-08 deg;  pointwise |Sigma - formula| 5.8e-12 rad;  scan over 49 CEP values: spread 3.37074539 deg, |diff| 1.4e-08 deg, extremes at CEP 6.2832 and 1.5708 rad
+  a0=  30.0000: spread direct 1.39939859 deg, formula 1.39939858 (D0 1.139511 + Da 0.259888);  |diff| 5.7e-09 deg;  pointwise |Sigma - formula| 3.1e-11 rad;  scan over 49 CEP values: spread 1.39939859 deg, |diff| 5.7e-09 deg, extremes at CEP 6.2832 and 1.5708 rad
+  a0=  63.0000: spread direct 1.09054439 deg, formula 1.09054439 (D0 0.544780 + Da 0.545764);  |diff| 5.5e-09 deg;  pointwise |Sigma - formula| 9.1e-10 rad;  scan over 49 CEP values: spread 1.09054439 deg, |diff| 3.5e-09 deg, extremes at CEP 0.0000 and 1.5708 rad
+  a0= 100.0000: spread direct 1.20974549 deg, formula 1.20974548 (D0 0.343453 + Da 0.866293);  |diff| 3.0e-09 deg;  pointwise |Sigma - formula| 3.8e-09 rad;  scan over 49 CEP values: spread 1.20974549 deg, |diff| 4.9e-09 deg, extremes at CEP 0.0000 and 1.5708 rad
+  largest |direct - formula| over the amplitudes: two-CEP evaluation 3.09e-08 deg, 49-CEP scan 3.09e-08 deg; extremes at the expected CEP: True
+5. table on a logarithmic amplitude grid
+wrote data\results\cep_amplitude.json and data/results/cep_amplitude_table.csv

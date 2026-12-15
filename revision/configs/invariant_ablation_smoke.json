@@ -1,0 +1,23 @@
+{
+ "_comment": "SMOKE TEST ONLY: same code path as invariant_ablation.json with a budget of seconds. Its numbers are not results and are never quoted.",
+ "tag": "smoke_inv",
+ "a0": 0.42,
+ "N": 2,
+ "phi": 0.7,
+ "omega": 1.0,
+ "k_max": 8,
+ "n_hidden": 128,
+ "n_layers": 5,
+ "adam_steps": 200,
+ "n_colloc": 150,
+ "lr": 0.001,
+ "ramp_steps": 15000,
+ "grad_clip": 1.0,
+ "print_every": 100,
+ "lbfgs_iters": 10,
+ "lbfgs_colloc": 1200,
+ "variants": ["A", "B", "C", "D"],
+ "seeds": [0],
+ "threads_per_run": 1,
+ "workers": 4
+}

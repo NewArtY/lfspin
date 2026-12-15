@@ -1,0 +1,47 @@
+sigma = (2/3) alpha epsilon_L = 1.475470e-08  [= (2/3) r_e omega_L / c = 1.475470e-08]
+
+1. int |a'|^2 d eta
+  N=2: [0.450268767076, 0.450268767076] over CEP; closed form 0.450268767076; max deviation 5.6e-17
+  N=8: [1.671189847031, 1.671189847031] over CEP; closed form 1.671189847031; max deviation 4.4e-16
+
+2. closed form for kappa against direct integration of the Landau-Lifshitz equation
+  electron initially at rest         sigma=1e-02: max|kappa_num/kappa_closed - 1| = 1.3e-15, dkappa/kappa = -4.4825e-03, net rotation = 2.3347e-04 rad
+  electron initially at rest         sigma=1e-03: max|kappa_num/kappa_closed - 1| = 8.9e-16, dkappa/kappa = -4.5007e-04, net rotation = 2.3613e-05 rad
+  electron initially at rest         sigma=1e-04: max|kappa_num/kappa_closed - 1| = 1.3e-15, dkappa/kappa = -4.5025e-05, net rotation = 2.3640e-06 rad
+  co-propagating, gamma0 = 10        sigma=1e-02: max|kappa_num/kappa_closed - 1| = 1.4e-13, dkappa/kappa = -2.2565e-04, net rotation = 2.2560e-05 rad
+  co-propagating, gamma0 = 10        sigma=1e-03: max|kappa_num/kappa_closed - 1| = 2.7e-13, dkappa/kappa = -2.2569e-05, net rotation = 2.2570e-06 rad
+  co-propagating, gamma0 = 10        sigma=1e-04: max|kappa_num/kappa_closed - 1| = 1.3e-13, dkappa/kappa = -2.2570e-06, net rotation = 2.2571e-07 rad
+  counter-propagating, gamma0 = 10   sigma=1e-02: max|kappa_num/kappa_closed - 1| = 6.0e-14, dkappa/kappa = -8.2424e-02, net rotation = 3.3829e-04 rad
+  counter-propagating, gamma0 = 10   sigma=1e-03: max|kappa_num/kappa_closed - 1| = 5.6e-16, dkappa/kappa = -8.9028e-03, net rotation = 3.5424e-05 rad
+  counter-propagating, gamma0 = 10   sigma=1e-04: max|kappa_num/kappa_closed - 1| = 4.4e-16, dkappa/kappa = -8.9747e-04, net rotation = 4.4047e-06 rad
+  generic (0.3, -0.4, 1.2)           sigma=1e-02: max|kappa_num/kappa_closed - 1| = 3.3e-15, dkappa/kappa = -1.9778e-03, net rotation = 9.3438e-04 rad
+  generic (0.3, -0.4, 1.2)           sigma=1e-03: max|kappa_num/kappa_closed - 1| = 3.3e-15, dkappa/kappa = -1.9813e-04, net rotation = 9.3568e-05 rad
+  generic (0.3, -0.4, 1.2)           sigma=1e-04: max|kappa_num/kappa_closed - 1| = 3.7e-15, dkappa/kappa = -1.9817e-05, net rotation = 9.3581e-06 rad
+  worst deviation of the closed form from the numerical LL solution: 2.7e-13
+
+3. physical numbers (lambda_L = 800 nm)
+  N=2: R = sigma kappa0 int|a'|^2: electron initially at rest 6.644e-09, co-propagating 3.330e-10, counter-propagating 1.325e-07, generic (0.3 2.924e-09
+        mean number of scattered photons (2/3) alpha int|a'|^2 = 2.1905e-03; radiated energy 3.395e-03 eV (photon energy 1.550 eV)
+  N=8: R = sigma kappa0 int|a'|^2: electron initially at rest 2.466e-08, co-propagating 1.236e-09, counter-propagating 4.919e-07, generic (0.3 1.085e-08
+        mean number of scattered photons (2/3) alpha int|a'|^2 = 8.1302e-03; radiated energy 1.260e-02 eV (photon energy 1.550 eV)
+
+4. net rotation after the pulse within LL orbit + BMT transport: Sigma_net = c1 sigma + c2 sigma^2
+  N=2 phi0=0.0000: Sigma_net = ['-3.0845e-04', '-1.5439e-04', '-7.7239e-05']  c1 = -3.09118e-02  c2 = +6.6567e-03  -> physical -4.561e-10 rad = -2.613e-08 deg
+  N=2 phi0=0.7000: Sigma_net = ['-2.3347e-04', '-1.1747e-04', '-5.8922e-05']  c1 = -2.36422e-02  c2 = +2.9536e-02  -> physical -3.488e-10 rad = -1.999e-08 deg
+  N=2 phi0=1.5708: Sigma_net = ['+3.8015e-06', '+9.5251e-07', '+2.3840e-07']  c1 = +6.98489e-07  c2 = +3.7945e-02  -> physical +1.031e-14 rad = +5.910e-13 deg
+  N=8 phi0=0.0000: Sigma_net = ['-5.8577e-12', '-7.4406e-13', '-8.6615e-14']  c1 = +2.36507e-10  c2 = -8.2021e-08  -> physical +3.490e-18 rad = +1.999e-16 deg
+  N=8 phi0=0.7000: Sigma_net = ['-4.4702e-12', '-5.6453e-13', '-7.0226e-14']  c1 = +1.80494e-10  c2 = -6.2589e-08  -> physical +2.663e-18 rad = +1.526e-16 deg
+  N=8 phi0=1.5708: Sigma_net = ['-3.9718e-15', '+1.6370e-14', '+8.2894e-15']  c1 = +6.05708e-12  c2 = -6.4187e-10  -> physical +8.937e-20 rad = +5.121e-18 deg
+  resolution of c1 set by the integration error (~1e-12 rad at the smallest sigma): 4.0e-10, i.e. 5.9e-18 rad at the physical sigma
+  net/sigma for the other initial momenta (N=2, phi0=0.7, magnitude): {'electron initially at rest': '2.3640e-02', 'co-propagating, gamma0 = 10': '2.2571e-03', 'counter-propagating, gamma0 = 10': '4.4047e-02', 'generic (0.3, -0.4, 1.2)': '9.3581e-02'}
+
+5. amplitude dependence (electron initially at rest, N = 2): validity of large-a0 statements
+  a0=   0.42: chi_max=1.27e-06  R=6.64e-09  photons(Thomson, a0<=1 only)=2.19e-03  I_ref=3.77e+17 W/cm^2  drift=0.0331 lambda  gamma_peak=1.088
+  a0=   1.00: chi_max=3.03e-06  R=3.77e-08  photons(Thomson, a0<=1 only)=1.24e-02  I_ref=2.14e+18 W/cm^2  drift=0.188 lambda  gamma_peak=1.5
+  a0=   2.00: chi_max=6.07e-06  R=1.51e-07  photons(Thomson, a0<=1 only)=   n/a    I_ref=8.55e+18 W/cm^2  drift=0.75 lambda  gamma_peak=3
+  a0=   5.00: chi_max=1.52e-05  R=9.42e-07  photons(Thomson, a0<=1 only)=   n/a    I_ref=5.34e+19 W/cm^2  drift=4.69 lambda  gamma_peak=13.5
+  a0=  10.00: chi_max=3.03e-05  R=3.77e-06  photons(Thomson, a0<=1 only)=   n/a    I_ref=2.14e+20 W/cm^2  drift=18.8 lambda  gamma_peak=51
+  a0=  30.00: chi_max=9.10e-05  R=3.39e-05  photons(Thomson, a0<=1 only)=   n/a    I_ref=1.92e+21 W/cm^2  drift=169 lambda  gamma_peak=451
+  a0=  63.00: chi_max=1.91e-04  R=1.49e-04  photons(Thomson, a0<=1 only)=   n/a    I_ref=8.48e+21 W/cm^2  drift=744 lambda  gamma_peak=1986
+  a0= 100.00: chi_max=3.03e-04  R=3.77e-04  photons(Thomson, a0<=1 only)=   n/a    I_ref=2.14e+22 W/cm^2  drift=1.88e+03 lambda  gamma_peak=5001
+wrote data\results\radiation_reaction.json

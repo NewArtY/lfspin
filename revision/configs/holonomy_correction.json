@@ -1,0 +1,23 @@
+{
+ "_comment": "Higher-order holonomy correction (Report A, comment 4). Strings are exact decimals; phi values are in radians.",
+ "a_e_phys": "0.00115965218",
+ "dps": 30,
+ "reproduce_deposit": {"a0": "0.42", "delta": "1", "N": 2, "phi": "0.7", "dps_list": [20, 30, 40]},
+ "scan_circular_N": {"a0": "0.42", "delta": "1", "N_list": [1, 2, 3, 4, 8, 16], "phi_list": ["0", "0.7", "1.5707963267948966192313216916397514"]},
+ "scan_ellipticity": {"a0": "0.42", "delta_list": ["0.25", "0.5", "0.75", "1"], "N_list": [2, 4], "phi_list": ["0", "0.7", "1.5707963267948966192313216916397514"]},
+ "scan_envelope": [
+  {"envelope": "sin4", "N": 4, "delta": "1", "phi": "0.7"},
+  {"envelope": "sin4", "N": 8, "delta": "0.5", "phi": "0.7"},
+  {"envelope": ["flat", 2], "N": 8, "delta": "1", "phi": "0.7"},
+  {"envelope": ["flat", 2], "N": 8, "delta": "0.5", "phi": "0.7"},
+  {"envelope": ["flat", 1], "N": 6, "delta": "1", "phi": "0.3"}
+ ],
+ "scaling_a0": {"delta": "1", "N": 2, "phi": "0.7", "a0_list": ["0.05", "0.1", "0.2", "0.42", "0.8", "1.2"]},
+ "scaling_anomaly": {"a0": "0.42", "delta": "1", "N": 2, "phi": "0.7", "a_e_list": ["0.00115965218", "0.005", "0.01", "0.05"]},
+ "cep_dependence": {"a0": "0.42", "delta": "0.5", "N": 2, "n_phi": 8},
+ "step_sensitivity": {"a0": "0.42", "delta": "0.5", "N": 2, "phi": "0.7", "steps": ["0.5", "0.25", "0.1"]},
+ "independent_integrator": {"dps": 25, "cases": [
+  {"envelope": "sin4", "N": 4, "delta": "1", "phi": "0.7"},
+  {"envelope": "sin2", "N": 2, "delta": "0.5", "phi": "0.7"}
+ ]}
+}

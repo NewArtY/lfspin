@@ -36,7 +36,7 @@ def deposit_files():
     for dirpath, dirnames, filenames in os.walk(HERE):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for fn in filenames:
-            if fn not in SKIP_FILES and not fn.endswith(SKIP_SUFFIXES):
+            if fn == MANIFEST and dirpath != HERE or (fn not in SKIP_FILES and not fn.endswith(SKIP_SUFFIXES)):
                 out.append(os.path.relpath(os.path.join(dirpath, fn), HERE).replace(os.sep, "/"))
     return sorted(out)
 

@@ -1,0 +1,42 @@
+ablation_inv: 20 runs requested, 20 to do, 8 workers x 1 thread(s)
+[      0s] started A seed 0 (pid 25612)
+[      0s] started B seed 0 (pid 8004)
+[      0s] started C seed 0 (pid 11212)
+[      0s] started D seed 0 (pid 6728)
+[      0s] started A seed 1 (pid 24716)
+[      0s] started B seed 1 (pid 15956)
+[      0s] started C seed 1 (pid 28500)
+[      0s] started D seed 1 (pid 17864)
+[   4786s] finished D seed 0 rc=0
+[   4786s] started A seed 2 (pid 17968)
+[   4791s] finished D seed 1 rc=0
+[   4791s] started B seed 2 (pid 6708)
+[   4796s] finished B seed 1 rc=0
+[   4796s] started C seed 2 (pid 18820)
+[   4801s] finished A seed 1 rc=0
+[   4801s] started D seed 2 (pid 4644)
+[   4826s] finished A seed 0 rc=0
+[   4826s] started A seed 3 (pid 22356)
+[   4836s] finished C seed 1 rc=0
+[   4836s] started B seed 3 (pid 31528)
+[   4841s] finished C seed 0 rc=0
+[   4841s] started C seed 3 (pid 21656)
+[   4891s] finished B seed 0 rc=0
+[   4891s] started D seed 3 (pid 6296)
+[   9541s] finished A seed 2 rc=0
+[   9541s] started A seed 4 (pid 11992)
+[   9576s] finished C seed 2 rc=0
+[   9576s] started B seed 4 (pid 31664)
+[   9586s] finished D seed 2 rc=0
+[   9586s] started C seed 4 (pid 24636)
+[   9606s] finished A seed 3 rc=0
+[   9606s] started D seed 4 (pid 25996)
+[   9646s] finished B seed 2 rc=0
+[   9666s] finished D seed 3 rc=0
+[   9671s] finished B seed 3 rc=0
+[   9686s] finished C seed 3 rc=0
+[  12842s] finished A seed 4 rc=0
+[  12907s] finished C seed 4 rc=0
+[  12922s] finished D seed 4 rc=0
+[  12937s] finished B seed 4 rc=0
+all runs complete in 12937 s

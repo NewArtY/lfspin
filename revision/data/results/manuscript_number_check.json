@@ -1,0 +1,3691 @@
+{
+ "manuscript_dir": "manuscript_snapshot",
+ "crossrefs": [
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:units}",
+   "typed": "I",
+   "actual": "I",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:general_supp}",
+   "typed": "II E",
+   "actual": "II E",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:holonomy_supp}",
+   "typed": "V",
+   "actual": "V",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:rk4_supp}",
+   "typed": "VIII",
+   "actual": "VIII",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:inv_supp}",
+   "typed": "IX B",
+   "actual": "IX B",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:validity_supp}",
+   "typed": "VI",
+   "actual": "VI",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMsec{sec:focus_supp}",
+   "typed": "VII",
+   "actual": "VII",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMtab{tab:general}",
+   "typed": "S3",
+   "actual": "S3",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMtab{tab:units}",
+   "typed": "S1",
+   "actual": "S1",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMtab{tab:bminus}",
+   "typed": "S7",
+   "actual": "S7",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMtab{tab:times}",
+   "typed": "S20",
+   "actual": "S20",
+   "ok": true
+  },
+  {
+   "file": "main_final.tex",
+   "reference": "\\SMfig{fig:focus}",
+   "typed": "S1",
+   "actual": "S1",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:bmt}",
+   "typed": "12",
+   "actual": "12",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:bmt}",
+   "typed": "12",
+   "actual": "12",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:nullrot}",
+   "typed": "13",
+   "actual": "13",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:volkov}",
+   "typed": "6",
+   "actual": "6",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:closedS}",
+   "typed": "14",
+   "actual": "14",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:transfer}",
+   "typed": "20",
+   "actual": "20",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:sigma}",
+   "typed": "17",
+   "actual": "17",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:bfactor}",
+   "typed": "29",
+   "actual": "29",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:largeN}",
+   "typed": "31",
+   "actual": "31",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:largeN}",
+   "typed": "31",
+   "actual": "31",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:sigma}",
+   "typed": "17",
+   "actual": "17",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:sigma}",
+   "typed": "17",
+   "actual": "17",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:energy_angle}",
+   "typed": "28",
+   "actual": "28",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:ellip}",
+   "typed": "33",
+   "actual": "33",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:transfer}",
+   "typed": "20",
+   "actual": "20",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:errmetric}",
+   "typed": "39",
+   "actual": "39",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:loss}",
+   "typed": "41",
+   "actual": "41",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Meq{eq:loss}",
+   "typed": "41",
+   "actual": "41",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:g2}",
+   "typed": "III B",
+   "actual": "III B",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:transient}",
+   "typed": "IV C",
+   "actual": "IV C",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:exactzero}",
+   "typed": "IV B",
+   "actual": "IV B",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:universality}",
+   "typed": "IV D",
+   "actual": "IV D",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:ellipticity}",
+   "typed": "IV E",
+   "actual": "IV E",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:pinn}",
+   "typed": "VI",
+   "actual": "VI",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Msec{sec:inv_ablation}",
+   "typed": "VI F",
+   "actual": "VI F",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Mfig{fig:param}",
+   "typed": "2",
+   "actual": "2",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Mtab{tab:ablation}",
+   "typed": "III",
+   "actual": "III",
+   "ok": true
+  },
+  {
+   "file": "supplement_final.tex",
+   "reference": "\\Mtab{tab:inv_ablation}",
+   "typed": "IV",
+   "actual": "IV",
+   "ok": true
+  }
+ ],
+ "text": [
+  {
+   "file": "main.tex",
+   "literal": "$3.8\\times10^{17}\\,\\mathrm{W\\,cm^{-2}}$",
+   "quoted": 3.8e+17,
+   "reference": 3.771010986138418e+17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/conclusions.tex",
+   "literal": "$3.8\\times10^{17}\\,\\mathrm{W\\,cm^{-2}}$",
+   "quoted": 3.8e+17,
+   "reference": 3.771010986138418e+17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "=3.8\\times10^{17}\\,\\mathrm{W\\,cm^{-2}}$",
+   "quoted": 3.8e+17,
+   "reference": 3.771010986138418e+17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "45~keV",
+   "quoted": 45.0,
+   "reference": 45.07010745101262,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/conclusions.tex",
+   "literal": "45~keV",
+   "quoted": 45.0,
+   "reference": 45.07010745101262,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/orbital.tex",
+   "literal": "$3.03\\times10^{-6}$",
+   "quoted": 3.03e-06,
+   "reference": 3.032887794225396e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$\\hbar\\omega_{L}=1.55$~eV",
+   "quoted": 1.55,
+   "reference": 1.5498024804150032,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "=1.69\\times10^{12}\\,\\mathrm{V\\,m^{-1}}$",
+   "quoted": 1690000000000.0,
+   "reference": 1685618076959.5696,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.906\\,E_{\\mathrm{ref}}$",
+   "quoted": 0.906,
+   "reference": 0.9060248235438075,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "5.34~fs for $N=2$",
+   "quoted": 5.34,
+   "reference": 5.337025523170434,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "21.3~fs for $N=8$",
+   "quoted": 21.3,
+   "reference": 21.348102092681735,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "1.94~fs and 7.77~fs",
+   "quoted": 1.94,
+   "reference": 1.9429797064414573,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "7.77~fs",
+   "quoted": 7.77,
+   "reference": 7.771918825765829,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "45.1~keV, oscillates",
+   "quoted": 45.1,
+   "reference": 45.07010745101262,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "71~nm",
+   "quoted": 71.0,
+   "reference": 71.30141406534587,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "26~nm",
+   "quoted": 26.0,
+   "reference": 26.460000000000008,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$34.1$--$45.1$",
+   "quoted": 34.1,
+   "reference": 34.0836917014417,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$44.2$--$45.1$",
+   "quoted": 44.2,
+   "reference": 44.21490660013527,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "1.10~ps",
+   "quoted": 1.1,
+   "reference": 1.099857566977972,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "4.6~MeV",
+   "quoted": 4.6,
+   "reference": 4.598990556225779,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "0.33~mm",
+   "quoted": 0.33,
+   "reference": 0.328129003454226,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "$43.6^{\\circ}$ for a co-propagating",
+   "quoted": 43.6,
+   "reference": 43.59809170483145,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "$23.7^{\\circ}$ for an electron at rest",
+   "quoted": 23.7,
+   "reference": 23.719558241895957,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "$2.3^{\\circ}$ for a",
+   "quoted": 2.3,
+   "reference": 2.297007018812485,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "($\\kappa=0.050$)",
+   "quoted": 0.05,
+   "reference": 0.05012562893380057,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "($\\kappa=19.95$)",
+   "quoted": 19.95,
+   "reference": 19.9498743710662,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "71 combinations of initial momentum",
+   "quoted": 71.0,
+   "reference": 71,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "$7\\times10^{-12}$~rad",
+   "quoted": 7e-12,
+   "reference": 6.767423185897459e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/spin.tex",
+   "literal": "$6\\times10^{-2}$~rad",
+   "quoted": 0.06,
+   "reference": 0.06026504193503922,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$b_{-}=0.8696$",
+   "quoted": 0.8696,
+   "reference": 0.8696189949785701,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.9905$ for $N=8$",
+   "quoted": 0.9905,
+   "reference": 0.9904671112505139,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$1.1\\%$ at $N=8$",
+   "quoted": 1.1,
+   "reference": 1.0650758420917006,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$4.3\\%$ at $N=4$",
+   "quoted": 4.3,
+   "reference": 4.296727311731563,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$18\\%$ at $N=2$",
+   "quoted": 18.0,
+   "reference": 17.655057051355417,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$3.56^{\\circ}$ instead",
+   "quoted": 3.56,
+   "reference": 3.5585667866498447,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$4\\times10^{-7}$ degrees",
+   "quoted": 4e-07,
+   "reference": 3.4821044270216817e-07,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$3\\times10^{-8}$ degrees",
+   "quoted": 3.0000000000000004e-08,
+   "reference": 3.0915608531433584e-08,
+   "mode": "('approx', 0.1)",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$8.00^{\\circ}$ at $a_{0}^{*}=2.14$",
+   "quoted": 8.0,
+   "reference": 7.997725249823815,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$a_{0}^{*}=2.14$",
+   "quoted": 2.14,
+   "reference": 2.1446947414855884,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.75^{\\circ}$ at $a_{0}=0.1$",
+   "quoted": 0.75,
+   "reference": 0.7462633595480967,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$6.14^{\\circ}$ at $a_{0}=1$",
+   "quoted": 6.14,
+   "reference": 6.139042588453431,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$8.00^{\\circ}$ at $a_{0}=2$",
+   "quoted": 8.0,
+   "reference": 7.9956430612329115,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.12\\%$ to $0.22\\%$",
+   "quoted": 0.12,
+   "reference": 0.11608405937315,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.22\\%$ for $N=2$",
+   "quoted": 0.22,
+   "reference": 0.21669121413839001,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "($0.23\\%$ for $N=8$)",
+   "quoted": 0.23,
+   "reference": 0.23029513458844728,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$5.84^{\\circ}$ at $a_{0}=5$",
+   "quoted": 5.84,
+   "reference": 5.842665652734981,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$3.37^{\\circ}$ at $a_{0}=10$",
+   "quoted": 3.37,
+   "reference": 3.3707453730074044,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$a_{0}\\approx63$ for $N=2$",
+   "quoted": 63,
+   "reference": 62.94308288415664,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "($a_{0}\\approx59$ for",
+   "quoted": 59,
+   "reference": 58.978554271070465,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "minimum of $1.09^{\\circ}$",
+   "quoted": 1.09,
+   "reference": 1.0905420456548622,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$8.0^{\\circ}$ near $a_{0}\\approx2.1$",
+   "quoted": 8.0,
+   "reference": 8.01632628750792,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$8.5\\times10^{21}\\,\\mathrm{W\\,cm^{-2}}$",
+   "quoted": 8.5e+21,
+   "reference": 8.484774718811443e+21,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "($1.9\\times10^{-4}$) and the accumulated",
+   "quoted": 0.00019,
+   "reference": 0.00019107193103619995,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "($1.5\\times10^{-4}$) of Sec.",
+   "quoted": 0.00015000000000000001,
+   "reference": 0.00014948057327789064,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "more than 700",
+   "quoted": 700,
+   "reference": 744.1875,
+   "mode": "lower",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "\\Kaz=0.09115",
+   "quoted": 0.09115,
+   "reference": 0.09114582864091321,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$35/384=0.0911458\\ldots$",
+   "quoted": 0.0911458,
+   "reference": 0.09114583333333333,
+   "mode": "('ulp', 1)",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "97/1152\\approx0.0842",
+   "quoted": 0.0842,
+   "reference": 0.0842013888888889,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$1287/14336\\approx0.0898$",
+   "quoted": 0.0898,
+   "reference": 0.08977399553571429,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$0.116$ and $0.120$",
+   "quoted": 0.116,
+   "reference": 0.11576703878073522,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "and $0.120$ for the two flat-top",
+   "quoted": 0.12,
+   "reference": 0.11965459821510319,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "55 combinations of ellipticity",
+   "quoted": 55.0,
+   "reference": 55,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$-0.0198\\,a_{e}^{2}a_{0}^{2}$",
+   "quoted": -0.0198,
+   "reference": -0.019780751887312452,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$4\\times10^{-8}$ at the physical anomaly",
+   "quoted": 4e-08,
+   "reference": 3.8305462746190955e-08,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$8.3\\times10^{-17}$~rad",
+   "quoted": 8.300000000000002e-17,
+   "reference": 8.28703716234e-17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/cep.tex",
+   "literal": "$3.7\\times10^{-10}$ of the\\nrotation",
+   "quoted": 3.7e-10,
+   "reference": 3.7065859969563813e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "$3.97$ for the",
+   "quoted": 3.97,
+   "reference": 3.9714712900823064,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "between $3.8$ and",
+   "quoted": 3.8,
+   "reference": 3.820111528235851,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "$3.95$ beyond 128 steps",
+   "quoted": 3.95,
+   "reference": 3.954474182090103,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "($4.00$ for an electron initially at rest)",
+   "quoted": 4.0,
+   "reference": 3.999088702778451,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "order is $5.0$ for the light-front scheme",
+   "quoted": 5.0,
+   "reference": 4.995349428649662,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "falls from $4.95$",
+   "quoted": 4.95,
+   "reference": 4.95187873537455,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "to $4.5$ for the laboratory-time",
+   "quoted": 4.5,
+   "reference": 4.487144713162119,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "$4\\times10^{-11}$ for a shift of $10^{6}$",
+   "quoted": 4e-11,
+   "reference": 4.210174285597571e-11,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/numerics.tex",
+   "literal": "where the observed order is $2.0$",
+   "quoted": 2.0,
+   "reference": 2.007440448313687,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "87\\nminutes in all",
+   "quoted": 87,
+   "reference": 87.33121536970138,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "between 74\\nand 87 minutes each",
+   "quoted": 74,
+   "reference": 74.45317945082982,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "falls from $1.6$ at",
+   "quoted": 1.6,
+   "reference": 1.6251787710693688,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "initialization to $1.6\\times10^{-8}$",
+   "quoted": 1.6e-08,
+   "reference": 1.5913260395773827e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$\\max|u\\cdot u-1|=9.5\\times10^{-4}$",
+   "quoted": 0.00095,
+   "reference": 0.0009475305824315772,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$\\max|S\\cdot S+1|=3.4\\times10^{-5}$",
+   "quoted": 3.4e-05,
+   "reference": 3.416490028285146e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "holds it to $2.2\\times10^{-5}$",
+   "quoted": 2.2000000000000003e-05,
+   "reference": 2.170277277149964e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "spin error and 25 times",
+   "quoted": 25.0,
+   "reference": 24.92003774357473,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "holds it to $4\\times10^{-13}$",
+   "quoted": 4e-13,
+   "reference": 4.038575029952085e-13,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "are $1.9\\times10^{-4}$,",
+   "quoted": 0.00019,
+   "reference": 0.00018743710743018838,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$1.7\\times10^{-5}$ and $1.3\\times10^{-5}$. Training",
+   "quoted": 1.7e-05,
+   "reference": 1.727879255242204e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $1.3\\times10^{-5}$. Training",
+   "quoted": 1.3e-05,
+   "reference": 1.3185388965443977e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$4.2\\times10^{-5}$, and the angle",
+   "quoted": 4.2000000000000004e-05,
+   "reference": 4.2350445620377464e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$2.1\\times10^{-3}$ degrees",
+   "quoted": 0.0021000000000000003,
+   "reference": 0.002098776095040983,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "leaves $5\\times10^{-4}$ degrees",
+   "quoted": 0.0005,
+   "reference": 0.0005465172138538827,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "=1.32\\times10^{18}\\,\\mathrm{V\\,m^{-1}}$",
+   "quoted": 1.32e+18,
+   "reference": 1.3232854777399644e+18,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$1.27\\times10^{-6}$ for the electron",
+   "quoted": 1.27e-06,
+   "reference": 1.2738128735746663e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$6.4\\times10^{-8}$ for the co-propagating",
+   "quoted": 6.4e-08,
+   "reference": 6.385067143190195e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$2.5\\times10^{-5}$ for a counter-propagating",
+   "quoted": 2.5e-05,
+   "reference": 2.5412406800061427e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$\\sigma=1.48\\times10^{-8}$",
+   "quoted": 1.48e-08,
+   "reference": 1.4754701014949908e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$6.6\\times10^{-9}$ for",
+   "quoted": 6.6e-09,
+   "reference": 6.643581034572916e-09,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$2.5\\times10^{-8}$ for $N=8$",
+   "quoted": 2.5e-08,
+   "reference": 2.4657906532164862e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "below $5\\times10^{-7}$",
+   "quoted": 5e-07,
+   "reference": 4.919221375701817e-07,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "2.2\\times10^{-3}$ and $8.1\\times10^{-3}$",
+   "quoted": 0.0022,
+   "reference": 0.0021905132946963167,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "and $8.1\\times10^{-3}$",
+   "quoted": 0.0081,
+   "reference": 0.008130174343776712,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$4.6\\times10^{-10}$~rad",
+   "quoted": 4.5999999999999996e-10,
+   "reference": 4.5609445310880396e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "($2.6\\times10^{-8}$ degrees",
+   "quoted": 2.6e-08,
+   "reference": 2.6132287222461895e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "For $N=8$ the linear coefficient\\nwas not resolved",
+   "quoted": 1,
+   "reference": 1.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "E_{S}=a_{0}\\epsL=1.27\\times10^{-6}$",
+   "quoted": 1.27e-06,
+   "reference": 1.2738128735746665e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "\\delta_{\\zeta}\\approx0.19\\,(kw_{0})^{-2}$~rad for $N=2$",
+   "quoted": 0.19,
+   "reference": 0.19387509782614726,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$0.49\\,(kw_{0})^{-2}$~rad for $N=8$",
+   "quoted": 0.49,
+   "reference": 0.48829500613609095,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "is $0.32\\,(kw_{0})^{-2}$ and",
+   "quoted": 0.32,
+   "reference": 0.3244711661642797,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "and $0.27\\,(kw_{0})^{-2}$,",
+   "quoted": 0.27,
+   "reference": 0.26725690403702557,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$4.9\\times10^{-5}$~rad, $0.09\\%$",
+   "quoted": 4.9000000000000005e-05,
+   "reference": 4.8980707047568214e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$0.09\\%$ of the CEP-induced spread",
+   "quoted": 0.09,
+   "reference": 0.09278615113904937,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$1.2\\times10^{-4}$~rad, $3.2\\%$",
+   "quoted": 0.00012,
+   "reference": 0.00012346468681821585,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$3.2\\%$ of the much smaller",
+   "quoted": 3.2,
+   "reference": 3.214484673448584,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$w_{0}\\gtrsim3\\lambda$",
+   "quoted": 3,
+   "reference": 3.005530800248598,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$w_{0}\\gtrsim18\\lambda$",
+   "quoted": 18,
+   "reference": 17.939986977582276,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$w_{0}\\gtrsim80\\lambda$",
+   "quoted": 80,
+   "reference": 80.30949834572462,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$w_{0}\\approx180\\lambda$",
+   "quoted": 180,
+   "reference": 179.65560305218912,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "\\delta_{\\zeta}\\approx0.28\\,(kw_{0})^{-1}$~rad",
+   "quoted": 0.28,
+   "reference": 0.2808647109412877,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "($0.25\\,(kw_{0})^{-1}$~rad perpendicular",
+   "quoted": 0.25,
+   "reference": 0.25278889033982876,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "is $8\\%$ of the two-cycle CEP spread",
+   "quoted": 8,
+   "reference": 8.46789409462129,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "\\delta_{\\zeta}\\approx0.13\\,L/z_{R}$~rad",
+   "quoted": 0.13,
+   "reference": 0.1346686184787521,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "L\\approx400\\lambda$",
+   "quoted": 400.0,
+   "reference": 396.99748742132306,
+   "mode": "('approx', 0.02)",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "below $2\\times10^{-5}$~rad already",
+   "quoted": 2e-05,
+   "reference": 1.367221921679539e-05,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$(0.18$--$0.20)\\,(kw_{0})^{-2}\\sin\\CEP$~rad",
+   "quoted": 0.18,
+   "reference": 0.18118417914278415,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "--$0.20)\\,(kw_{0})^{-2}\\sin\\CEP$~rad",
+   "quoted": 0.2,
+   "reference": 0.20324453486776722,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "--$0.20)\\,(kw_{0})^{-2}\\sin\\CEP$~rad",
+   "quoted": 0.2,
+   "reference": 0.2032438913231132,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "$(4.6$--$5.1)\\times10^{-5}$~rad",
+   "quoted": 4.6e-05,
+   "reference": 4.589289527271633e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "--$5.1)\\times10^{-5}$~rad ($0.003",
+   "quoted": 5.1e-05,
+   "reference": 5.148227909234866e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "--$5.1)\\times10^{-5}$~rad ($0.003",
+   "quoted": 5.1e-05,
+   "reference": 5.1482279092331236e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "($0.003^{\\circ}$) at",
+   "quoted": 0.003,
+   "reference": 0.0029497173117051783,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "by up to\\n$6\\times10^{-4}a_{0}$ at $w_{0}=5\\lambda$",
+   "quoted": 0.0006000000000000001,
+   "reference": 0.0006375786938567173,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "change by at most $3\\%$",
+   "quoted": 3,
+   "reference": 2.950893599732175,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "co-propagating electrons by at most $2\\%$",
+   "quoted": 2,
+   "reference": 1.6606024061487634,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "the drift of $\\kappa$ by at most\\n$9\\%$",
+   "quoted": 9,
+   "reference": 8.883044538097703,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/discussion.tex",
+   "literal": "($15\\%$ for the perpendicular",
+   "quoted": 15,
+   "reference": 14.849160096534655,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "sections/conclusions.tex",
+   "literal": "less than one part in $10^{6}$",
+   "quoted": 1e-06,
+   "reference": 4.919221375701817e-07,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "$K_{\\mathrm{eff}}=0.09114583$ at $a_{0}=0.1$",
+   "quoted": 0.09114583,
+   "reference": 0.09114583306732309,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "decreasing to $0.09114580$ at",
+   "quoted": 0.0911458,
+   "reference": 0.09114579502787058,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "and $0.0911371$ at the inflated",
+   "quoted": 0.0911371,
+   "reference": 0.09113711047040765,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "pulse is below $6\\times10^{-12}$~rad. For the nine",
+   "quoted": 6e-12,
+   "reference": 5.950824843922901e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "For the nine combinations initialized",
+   "quoted": 9,
+   "reference": 9.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "rotated by $0.049$--$0.086$~rad, and",
+   "quoted": 0.049,
+   "reference": 0.04853668737364141,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "--$0.086$~rad, and",
+   "quoted": 0.086,
+   "reference": 0.08568394772588923,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "($a_{0}b_{+}>58.7$)",
+   "quoted": 58.7,
+   "reference": 58.71947886999267,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "happens at $a_{0}>58.7$",
+   "quoted": 58.7,
+   "reference": 58.71947886999267,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "it is $0.54^{\\circ}$ at $a_{0}=63$",
+   "quoted": 0.54,
+   "reference": 0.5412302508818433,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "main.tex",
+   "literal": "extremes pass a half-turn ($a_{0}>67.5$",
+   "quoted": 1,
+   "reference": 1.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "81 comparisons in total",
+   "quoted": 81.0,
+   "reference": 81,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "covering 71\\ndistinct combinations",
+   "quoted": 71.0,
+   "reference": 71,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\Delta_{S}\\le8.5\\times10^{-12}$",
+   "quoted": 8.5e-12,
+   "reference": 8.459807333147488e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\Delta_{\\zeta}\\le6.8\\times10^{-12}$~rad",
+   "quoted": 6.799999999999999e-12,
+   "reference": 6.767423185897459e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$|S\\cdot u|\\le2.1\\times10^{-12}$",
+   "quoted": 2.1e-12,
+   "reference": 2.1032064978498966e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$|S\\cdot S+1|\\le3.0\\times10^{-12}$",
+   "quoted": 3e-12,
+   "reference": 3.0411229090532288e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "after the pulse is below $6\\times10^{-12}$~rad. For",
+   "quoted": 6e-12,
+   "reference": 5.950824843922901e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "rotated by $0.049$--$0.086$~rad from",
+   "quoted": 0.049,
+   "reference": 0.04853668737364141,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "--$0.086$~rad from its initial",
+   "quoted": 0.086,
+   "reference": 0.08568394772588923,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $1.1\\times10^{-16}$",
+   "quoted": 1.1000000000000001e-16,
+   "reference": 1.1102230246251565e-16,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $8\\times10^{-16}$~rad",
+   "quoted": 8e-16,
+   "reference": 7.961838653647302e-16,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($4.156\\times10^{-4}$~rad",
+   "quoted": 0.00041559999999999996,
+   "reference": 0.00041563270806992966,
+   "mode": "('approx', 0.0001)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "relative spread $2\\times10^{-12}$",
+   "quoted": 2e-12,
+   "reference": 1.915665470593511e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $10^{-12}$ for the seven initial momenta",
+   "quoted": 1e-12,
+   "reference": 9.521272659185342e-13,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$6\\times10^{-9}$",
+   "quoted": 6.000000000000001e-09,
+   "reference": 6.017858100726414e-09,
+   "mode": "('approx', 0.05)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$N^{-3.99}$",
+   "quoted": 3.99,
+   "reference": 3.9921692924843803,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$N^{-6.00}$",
+   "quoted": 6.0,
+   "reference": 5.997579402280022,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "by $17.7\\%$ at $N=2$",
+   "quoted": 17.7,
+   "reference": 17.655057051355417,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "by $1.07\\%$\\nat $N=8$",
+   "quoted": 1.07,
+   "reference": 1.0650758420917006,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "errs by $-0.5\\%$ at\\n$N=2$",
+   "quoted": -0.5,
+   "reference": -0.5270147118521362,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$-0.04\\%$ at $N=8$",
+   "quoted": -0.04,
+   "reference": -0.04009326460863161,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$a_{e}/(1+a_{e})=0.116\\%$",
+   "quoted": 0.116,
+   "reference": 0.11583089445073888,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$3.5\\times10^{-7}$ degrees",
+   "quoted": 3.5e-07,
+   "reference": 3.4821044270216817e-07,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "agrees to $3\\times10^{-8}$ degrees",
+   "quoted": 3.0000000000000004e-08,
+   "reference": 3.0915608531433584e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "BMT equation over 49 CEP values",
+   "quoted": 49.0,
+   "reference": 49,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$a_{0}^{*}=2.1447$",
+   "quoted": 2.1447,
+   "reference": 2.1446947414855884,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($7.9977^{\\circ}$)",
+   "quoted": 7.9977,
+   "reference": 7.997725249823815,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$a_{0}=2.1497$",
+   "quoted": 2.1497,
+   "reference": 2.1497108201839654,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($8.0163^{\\circ}$)",
+   "quoted": 8.0163,
+   "reference": 8.01632628750792,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$a_{0}=62.94$",
+   "quoted": 62.94,
+   "reference": 62.94308288415664,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.0905^{\\circ}$, at $a_{0}=62.87$",
+   "quoted": 1.0905,
+   "reference": 1.0905420456548622,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "at $a_{0}=62.87$",
+   "quoted": 62.87,
+   "reference": 62.86931471520381,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.0096$ ($0.5488^{\\circ}$)",
+   "quoted": 2.0096,
+   "reference": 2.0096015917249015,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($0.5488^{\\circ}$)",
+   "quoted": 0.5488,
+   "reference": 0.5488122630803958,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.0143$ ($0.5501^{\\circ}$)",
+   "quoted": 2.0143,
+   "reference": 2.0142788804082072,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($0.5501^{\\circ}$)",
+   "quoted": 0.5501,
+   "reference": 0.5500866150478151,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$58.98$ and $58.91$",
+   "quoted": 58.98,
+   "reference": 58.978554271070465,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $58.91$\\n($0.0747^{\\circ}$)",
+   "quoted": 58.91,
+   "reference": 58.909878617885155,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($0.0747^{\\circ}$)",
+   "quoted": 0.0747,
+   "reference": 0.07471343962937826,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "between $0.116\\%$ and\\n$0.217\\%$",
+   "quoted": 0.116,
+   "reference": 0.11608405937315,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.217\\%$ for $N=2$",
+   "quoted": 0.217,
+   "reference": 0.21669121413839001,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "reaches $0.230\\%$ for $N=8$",
+   "quoted": 0.23,
+   "reference": 0.23029513458844728,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$|\\gamma-1-a_{x}^{2}/2|\\le1.4\\times10^{-11}$",
+   "quoted": 1.4e-11,
+   "reference": 1.4146905868983595e-11,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.4\\times10^{-6}$~rad, the latter",
+   "quoted": 1.4e-06,
+   "reference": 1.4243790849865397e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "conserved to\\n$2\\times10^{-25}$",
+   "quoted": 2e-25,
+   "reference": 1.809457589959748e-25,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $2\\times10^{-20}$; reducing",
+   "quoted": 2e-20,
+   "reference": 1.8095403080210033e-20,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2\\times10^{-25}$ in the two cases tried",
+   "quoted": 2e-25,
+   "reference": 1.6582783139309303e-25,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "In all 71 integrations",
+   "quoted": 71.0,
+   "reference": 71,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "which cover 55 distinct",
+   "quoted": 55.0,
+   "reference": 55,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$4\\times10^{-8}$ at the physical anomaly",
+   "quoted": 4e-08,
+   "reference": 3.8305462746190955e-08,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "\\Kaz=35/384-0.0198\\,a_{e}^{2}a_{0}^{2}$",
+   "quoted": -0.0198,
+   "reference": -0.019780751887312452,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is $-0.01978075$ at the physical anomaly",
+   "quoted": -0.01978075,
+   "reference": -0.019780748608861542,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$-0.01978075$ at the physical anomaly for all six",
+   "quoted": -0.01978075,
+   "reference": -0.019780753074801375,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "for all six amplitudes",
+   "quoted": 6,
+   "reference": 6,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$5\\times10^{-5}$ of its value when the anomaly is raised to $0.05$",
+   "quoted": 5e-05,
+   "reference": 5.1464656007582654e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$8.5\\times10^{21}\\,\\mathrm{W\\,cm^{-2}}$, the peak Lorentz",
+   "quoted": 8.5e+21,
+   "reference": 8.484774718811443e+21,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is about $2\\times10^{3}$",
+   "quoted": 2000.0,
+   "reference": 1985.5,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "carried forward by 744 wavelengths",
+   "quoted": 744.0,
+   "reference": 744.1875,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "the quantum parameter ($1.9\\times10^{-4}$)",
+   "quoted": 0.00019,
+   "reference": 0.00019107193103619995,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "radiation\\nreaction ($1.5\\times10^{-4}$",
+   "quoted": 0.00015000000000000001,
+   "reference": 0.00014948057327789064,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "are below $10^{-9}$~rad, against",
+   "quoted": 1e-09,
+   "reference": 8.164187678702073e-10,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "rotations of up to $3\\times10^{-4}$~rad",
+   "quoted": 0.00030000000000000003,
+   "reference": 0.00030845246885804816,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "contributes less than $10^{-7}$ of the\\nresult at",
+   "quoted": 1e-07,
+   "reference": 1.8433135122630575e-08,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "hold it to $2\\times10^{-12}$",
+   "quoted": 2e-12,
+   "reference": 1.3642420526593924e-12,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "it is $1.604\\times10^{-11}$~rad",
+   "quoted": 1.604e-11,
+   "reference": 1.6041535731746e-11,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to a relative $2\\times10^{-7}$ for the circular",
+   "quoted": 2e-07,
+   "reference": 1.5345266568544957e-07,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "=8.287\\times10^{-17}$~rad peak to peak",
+   "quoted": 8.287000000000002e-17,
+   "reference": 8.287037612848582e-17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "gives\\n$8.287\\times10^{-17}$~rad",
+   "quoted": 8.287000000000002e-17,
+   "reference": 8.28703716234e-17,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "a fraction $3.7\\times10^{-10}$ of the",
+   "quoted": 3.7e-10,
+   "reference": 3.7065859969563813e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$3.6\\times10^{-16}$~rad or",
+   "quoted": 3.6e-16,
+   "reference": 3.591049570347e-16,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.6\\times10^{-9}$ of the rotation",
+   "quoted": 1.6000000000000003e-09,
+   "reference": 1.606187324984306e-09,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.9060\\,a_{0}$ for $N=2$",
+   "quoted": 0.906,
+   "reference": 0.9060248235438075,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.9907\\,a_{0}$ for $N=8$",
+   "quoted": 0.9907,
+   "reference": 0.9906859598264686,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.894427\\,a_{0}$ at $\\delta=0.5$",
+   "quoted": 0.894427,
+   "reference": 0.8944271909999159,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.707107\\,a_{0}$ at\\n$\\delta=1$",
+   "quoted": 0.707107,
+   "reference": 0.7071067811865476,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\sigma=1.4755\\times10^{-8}$ at",
+   "quoted": 1.4755e-08,
+   "reference": 1.4754701014949908e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "agree to $2\\times10^{-11}$ with the CODATA",
+   "quoted": 2e-11,
+   "reference": 1.890021472661374e-11,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "agree to $3\\times10^{-13}$",
+   "quoted": 3.0000000000000003e-13,
+   "reference": 2.6978419498391304e-13,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "=0.450269\\ (N=2)",
+   "quoted": 0.450269,
+   "reference": 0.4502687670757571,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "1.671190\\ (N=8)",
+   "quoted": 1.67119,
+   "reference": 1.6711898470311752,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "reproduces to $4\\times10^{-16}$",
+   "quoted": 4e-16,
+   "reference": 4.440892098500626e-16,
+   "mode": "('approx', 0.2)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$c_{1}=-3.09\\times10^{-2}$ at $\\CEP=0$",
+   "quoted": -0.0309,
+   "reference": -0.030911805945498166,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$-2.36\\times10^{-2}$ at $\\CEP=0.7$",
+   "quoted": -0.0236,
+   "reference": -0.0236422030996348,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$-4.56\\times10^{-10}$~rad ($-2.6\\times10^{-8}$ degrees)",
+   "quoted": -4.56e-10,
+   "reference": -4.5609445310880396e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($-2.6\\times10^{-8}$ degrees)",
+   "quoted": -2.6e-08,
+   "reference": -2.6132287222461895e-08,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$-3.49\\times10^{-10}$~rad and about",
+   "quoted": -3.4900000000000004e-10,
+   "reference": -3.4883363163973586e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "better than $5\\times10^{-5}$ of $c_{1}$",
+   "quoted": 5e-05,
+   "reference": 4.3596981640484096e-05,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "between $2\\times10^{-7}$ and",
+   "quoted": 2e-07,
+   "reference": 2.1466948830800646e-07,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and\\n$9\\times10^{-7}$, so only",
+   "quoted": 9e-07,
+   "reference": 8.576397182353346e-07,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($2.4\\times10^{-10}$, $1.8",
+   "quoted": 2.4e-10,
+   "reference": 2.365070071050567e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.8\\times10^{-10}$ and $6\\times10^{-12}$ at",
+   "quoted": 1.8e-10,
+   "reference": 1.804937821225827e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $6\\times10^{-12}$ at the three",
+   "quoted": 6e-12,
+   "reference": 6.057078041952763e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "the resolution $4\\times10^{-10}$ set by",
+   "quoted": 4e-10,
+   "reference": 3.9999999999999996e-10,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "varies over the CEP by\\n$2.31\\times10^{-4}$",
+   "quoted": 0.000231,
+   "reference": 0.00023147645906003433,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.31\\times10^{-4}$, equal to the closed",
+   "quoted": 0.000231,
+   "reference": 0.00023148148148148529,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "varies by\\n$8\\times10^{-9}$, at the level",
+   "quoted": 8e-09,
+   "reference": 7.885801622808941e-09,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($1.56\\times10^{-3}$ and",
+   "quoted": 0.0015600000000000002,
+   "reference": 0.0015624747554792845,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $6.77\\times10^{-3}$, as predicted",
+   "quoted": 0.00677,
+   "reference": 0.006770798626024616,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "the tilt is at most $1.0\\times10^{-12}$~rad",
+   "quoted": 1e-12,
+   "reference": 1.0108305923941451e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "decreases from\\n$0.09114583$ at $a_{0}=0.1$",
+   "quoted": 0.09114583,
+   "reference": 0.0911458330673231,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $0.09114580$ at $a_{0}=1.2$;",
+   "quoted": 0.0911458,
+   "reference": 0.09114579502787058,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$|a_{x}|\\le58.7195$ at the physical",
+   "quoted": 58.7195,
+   "reference": 58.71947886999267,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "agree to $10^{-12}$ degrees",
+   "quoted": 1e-12,
+   "reference": 9.889866703360894e-13,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "it is $0.92^{\\circ}$ at $a_{0}=60$",
+   "quoted": 0.92,
+   "reference": 0.9234406238313316,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.54^{\\circ}$ at\\n$a_{0}=63$ and zero",
+   "quoted": 0.54,
+   "reference": 0.5412302508818433,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "below $3\\times10^{-17}$ for the fields used",
+   "quoted": 3e-17,
+   "reference": 2.7755575615628914e-17,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.27\\times10^{-6}$ of the critical one",
+   "quoted": 1.27e-06,
+   "reference": 1.2738128735746665e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.052789$~rad for $N=2$",
+   "quoted": 0.052789,
+   "reference": 0.05278881217323661,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.003841$~rad for $N=8$",
+   "quoted": 0.003841,
+   "reference": 0.003840885845187735,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "at 40 random\\npoints",
+   "quoted": 40.0,
+   "reference": 40,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "waists from $5\\lambda$ to",
+   "quoted": 5.0,
+   "reference": 5,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $20\\lambda$\\n(\\code{scripts/check_focused_maxwell.py})",
+   "quoted": 20.0,
+   "reference": 20,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "floor (below $4\\times10^{-10}$)",
+   "quoted": 4e-10,
+   "reference": 3.771832011736259e-10,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is between\\n$1.3$ and",
+   "quoted": 1.3,
+   "reference": 1.262637084989025,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.4$ times $4\\varepsilon^{4}$",
+   "quoted": 1.4,
+   "reference": 1.4077625064999122,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "scales as $\\varepsilon^{4.00}$",
+   "quoted": 4.0,
+   "reference": 4.001230130060724,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "falls as\\n$\\varepsilon^{5}$",
+   "quoted": 5,
+   "reference": 5.034634180338817,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "scales as $\\varepsilon^{4.00}$",
+   "quoted": 4.0,
+   "reference": 4.001194731648435,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "falls as\\n$\\varepsilon^{5}$",
+   "quoted": 5,
+   "reference": 5.027001641579273,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "at most $0.19\\times4\\varepsilon^{4}$",
+   "quoted": 0.19,
+   "reference": 0.18979255153396224,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\kappa}=10^{-15}$",
+   "quoted": 1e-15,
+   "reference": 1.1102230246251565e-15,
+   "mode": "('approx', 0.2)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\zeta}=3\\times10^{-12}$~rad",
+   "quoted": 3e-12,
+   "reference": 3.211908906752535e-12,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "(fitted exponents $-1.97$ to $-2.00$)",
+   "quoted": 1.97,
+   "reference": 1.9697884169446356,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "to $-2.00$)",
+   "quoted": 2.0,
+   "reference": 1.9954288331193466,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "\\delta_{\\zeta}=(0.18$--$0.19)\\varepsilon^{2}$",
+   "quoted": 0.18,
+   "reference": 0.18134720903349336,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$--$0.19)\\varepsilon^{2}$",
+   "quoted": 0.19,
+   "reference": 0.19387509782614726,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$(0.47$--$0.49)\\varepsilon^{2}$",
+   "quoted": 0.47,
+   "reference": 0.46777730339594753,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$--$0.49)\\varepsilon^{2}$ for $N=8$",
+   "quoted": 0.49,
+   "reference": 0.48829500613609095,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\kappa}\\approx0.32\\,\\varepsilon^{2}$",
+   "quoted": 0.32,
+   "reference": 0.3239628611839397,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.27\\,\\varepsilon^{2}$. The common-waist",
+   "quoted": 0.27,
+   "reference": 0.26688313024811255,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "within $15\\%$ for $N=2$",
+   "quoted": 15.0,
+   "reference": 13.576336394034904,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "within $3\\%$ for $N=8$",
+   "quoted": 3.0,
+   "reference": 2.09973608303895,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "less than $0.04\\,w_{0}$ transversely",
+   "quoted": 0.04,
+   "reference": 0.039688690254332776,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.01\\,z_{R}$\\nlongitudinally",
+   "quoted": 0.01,
+   "reference": 0.010397053095126122,
+   "mode": "('approx', 0.05)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "path of $397\\lambda$",
+   "quoted": 397.0,
+   "reference": 396.99748742132306,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\zeta}=0.138$",
+   "quoted": 0.138,
+   "reference": 0.13757979112205365,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.0405$, $0.0185$",
+   "quoted": 0.0405,
+   "reference": 0.04052180105663207,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.0185$, $6.77\\times10^{-3}$",
+   "quoted": 0.0185,
+   "reference": 0.01853782007326808,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$6.77\\times10^{-3}$,\\n$1.70\\times10^{-3}$",
+   "quoted": 0.00677,
+   "reference": 0.00676807398877523,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.70\\times10^{-3}$, $4.26\\times10^{-4}$",
+   "quoted": 0.0017,
+   "reference": 0.0017017834285254912,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$4.26\\times10^{-4}$ and $1.07\\times10^{-4}$~rad",
+   "quoted": 0.000426,
+   "reference": 0.000426047956675382,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.07\\times10^{-4}$~rad for",
+   "quoted": 0.000107,
+   "reference": 0.00010654948456998197,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\zeta}\\approx0.13\\,L/z_{R}$ once",
+   "quoted": 0.13,
+   "reference": 0.1346686184787521,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\kappa}=2.2\\times10^{-2}$ at $10\\lambda$",
+   "quoted": 0.022000000000000002,
+   "reference": 0.02175254548802985,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$3.3\\times10^{-4}$ at\\n$100\\lambda$",
+   "quoted": 0.00033,
+   "reference": 0.0003250806097292447,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\delta_{\\zeta}=1.4\\times10^{-5}$~rad already",
+   "quoted": 1.4e-05,
+   "reference": 1.367221921679539e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$3.0\\lambda$ (below $2\\lambda$",
+   "quoted": 3.0,
+   "reference": 3.005530800248598,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$17.9\\lambda$ ($5.7\\lambda$)",
+   "quoted": 17.9,
+   "reference": 17.939986977582276,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($5.7\\lambda$); at rest",
+   "quoted": 5.7,
+   "reference": 5.657710774359572,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$84\\lambda$ ($8.5\\lambda$)",
+   "quoted": 84.0,
+   "reference": 84.43714835568191,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($8.5\\lambda$); displaced",
+   "quoted": 8.5,
+   "reference": 8.470045355000883,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$76\\lambda$ ($7.6\\lambda$)",
+   "quoted": 76.0,
+   "reference": 76.18184833576733,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($7.6\\lambda$); co-propagating",
+   "quoted": 7.6,
+   "reference": 7.623858455446311,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$180\\lambda$ ($57\\lambda$)",
+   "quoted": 180.0,
+   "reference": 179.65560305218912,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($57\\lambda$); counter-propagating",
+   "quoted": 57.0,
+   "reference": 56.64434243284187,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "within\\n$0.7\\%$",
+   "quoted": 0.7,
+   "reference": 0.6170938886908044,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "adds $17\\%$ for the displacement",
+   "quoted": 17.0,
+   "reference": 17.155541696908536,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "(to $2\\times10^{-13}$~rad)",
+   "quoted": 2e-13,
+   "reference": 1.9546997936013016e-13,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is $0.202$, $0.203$ and $0.204\\,(kw_{0})^{-2}$~rad",
+   "quoted": 0.202,
+   "reference": 0.20192298659884725,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.203$ and $0.204\\,(kw_{0})^{-2}$~rad",
+   "quoted": 0.203,
+   "reference": 0.2032438913231132,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $0.204\\,(kw_{0})^{-2}$~rad at",
+   "quoted": 0.204,
+   "reference": 0.20357491739441808,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.05\\times10^{-4}$~rad ($0.0117^{\\circ}$)",
+   "quoted": 0.000205,
+   "reference": 0.0002045907600679111,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($0.0117^{\\circ}$)",
+   "quoted": 0.0117,
+   "reference": 0.011722187079264963,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$5.15\\times10^{-5}$~rad\\n($0.00295^{\\circ}$)",
+   "quoted": 5.1500000000000005e-05,
+   "reference": 5.1482279092331236e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "($0.00295^{\\circ}$) and",
+   "quoted": 0.00295,
+   "reference": 0.0029497173117051783,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.29\\times10^{-5}$~rad. The dependence",
+   "quoted": 1.2900000000000002e-05,
+   "reference": 1.2891532243933486e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$A=0.202$, $0.203$ and $0.204$ with",
+   "quoted": 0.202,
+   "reference": 0.20192553103905628,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$|B|/A=4\\times10^{-3}$",
+   "quoted": 0.004,
+   "reference": 0.004387152212999588,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1\\times10^{-3}$ and $3\\times10^{-4}$ at the three waists",
+   "quoted": 0.001,
+   "reference": 0.0010930290881573232,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $3\\times10^{-4}$ at the three waists",
+   "quoted": 0.0003,
+   "reference": 0.0002730231922214193,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "below $2\\times10^{-5}A$",
+   "quoted": 2e-05,
+   "reference": 1.2601337605954133e-05,
+   "mode": "upper",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "accurate to\\n$4\\times10^{-14}$ at the end of the pulse",
+   "quoted": 4e-14,
+   "reference": 3.8546943414985434e-14,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is $-6.38\\times10^{-6}$, the observed one",
+   "quoted": -6.38e-06,
+   "reference": -6.382766061081239e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "the observed one $-6.51\\times10^{-6}$",
+   "quoted": -6.5099999999999995e-06,
+   "reference": -6.514151113788148e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "it is $3.7\\times10^{-9}$ at 32 steps",
+   "quoted": 3.7000000000000005e-09,
+   "reference": 3.6546621675140334e-09,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "it is $1.3\\times10^{-6}$ and takes over",
+   "quoted": 1.3e-06,
+   "reference": 1.2626270748279655e-06,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "are $0.9$, $1.0$ and $1.7\\times10^{-13}$",
+   "quoted": 0.9,
+   "reference": 0.8980211231769962,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.0$ and $1.7\\times10^{-13}$. The",
+   "quoted": 1.0,
+   "reference": 0.9753162715309186,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.7\\times10^{-13}$. The",
+   "quoted": 1.7e-13,
+   "reference": 1.6812117160405176e-13,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "then $0.7$, $0.1$ and $1.6\\times10^{-13}$",
+   "quoted": 0.7,
+   "reference": 0.7408537106747405,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$0.1$ and $1.6\\times10^{-13}$, not",
+   "quoted": 0.1,
+   "reference": 0.13855583347321954,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.6\\times10^{-13}$, not consistently",
+   "quoted": 1.6e-13,
+   "reference": 1.5933920849420247e-13,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$(3.5$--$10)\\times10^{-13}$ for $C=10^{4}$",
+   "quoted": 3.5,
+   "reference": 3.537931645416768,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$--$10)\\times10^{-13}$ for $C=10^{4}$",
+   "quoted": 10,
+   "reference": 10.375765382341257,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$(0.2$--$9)\\times10^{-12}$ for $C=10^{5}$",
+   "quoted": 0.2,
+   "reference": 0.24089030344246606,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$--$9)\\times10^{-12}$ for $C=10^{5}$",
+   "quoted": 9,
+   "reference": 8.806872171472284,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$(3.7$--$4.6)\\times10^{-11}$ for\\n$C=10^{6}$",
+   "quoted": 3.7,
+   "reference": 3.691483495621088,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$--$4.6)\\times10^{-11}$ for\\n$C=10^{6}$",
+   "quoted": 4.6,
+   "reference": 4.588104463590629,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "between $0.07$ and $0.28$ of",
+   "quoted": 0.07,
+   "reference": 0.07152175322732024,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $0.28$ of",
+   "quoted": 0.28,
+   "reference": 0.28428902267366196,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "scatter by a factor $1.3$ in $\\gamma$",
+   "quoted": 1.3,
+   "reference": 1.322268960391035,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $2.2$ in the spin\\ncomponents",
+   "quoted": 2.2,
+   "reference": 2.206698816043282,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "the same five for every variant: 20 training",
+   "quoted": 20,
+   "reference": 20.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "between $4.5$ and $4.7$",
+   "quoted": 4.5,
+   "reference": 4.499530738116193,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $4.7$, and the error of the spatial",
+   "quoted": 4.7,
+   "reference": 4.722368175603117,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "factor $1.5$; this holds",
+   "quoted": 1.5,
+   "reference": 1.5227321037270642,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "factor $1.5$; this holds for",
+   "quoted": 1.5,
+   "reference": 1.526519351783972,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "$1.9\\times10^{-4}$, occurs\\nin variant C",
+   "quoted": 0.00019,
+   "reference": 0.00018670028496881041,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "among the 20 runs, $1.9\\times10^{-4}$",
+   "quoted": 0.00019,
+   "reference": 0.00018670028496881041,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "by a factor $2.3$ in variant B",
+   "quoted": 2.3,
+   "reference": 2.278268843443581,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $5.0$ in variant D",
+   "quoted": 5.0,
+   "reference": 4.956876301622442,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "than in variant A in nine of these ten runs",
+   "quoted": 9,
+   "reference": 9.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "smaller by a factor $1.9$ in variant D",
+   "quoted": 1.9,
+   "reference": 1.8993894388977388,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "medians between $5.0\\times10^{-5}$ and",
+   "quoted": 5e-05,
+   "reference": 4.998148012418297e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $8.0\\times10^{-5}$ and\\noverlapping",
+   "quoted": 8e-05,
+   "reference": 8.04941537841096e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "is a factor $1.1$\\nin $\\gamma$",
+   "quoted": 1.1,
+   "reference": 1.114771789711524,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "between $1.4$ and $1.6$ in the other errors",
+   "quoted": 1.4,
+   "reference": 1.3922402167578898,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/pinn.tex",
+   "literal": "and $1.6$ in the other errors",
+   "quoted": 1.6,
+   "reference": 1.6232415139884375,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/conclusions.tex",
+   "literal": "over 20 training runs",
+   "quoted": 20.0,
+   "reference": 20.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "sections/conclusions.tex",
+   "literal": "factor of nearly five",
+   "quoted": 5.0,
+   "reference": 4.613935414895703,
+   "mode": "('approx', 0.1)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "consists of 20\\ntraining runs",
+   "quoted": 20.0,
+   "reference": 20.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "limit on function evaluations (3750) in all 20",
+   "quoted": 3750.0,
+   "reference": 3750.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "evaluations (3750) in all 20\\nruns",
+   "quoted": 3750,
+   "reference": 3751.0,
+   "mode": "('ulp', 1)",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "the medians are 80\\nminutes",
+   "quoted": 80.0,
+   "reference": 79.5075984676679,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "medians are 80\\nminutes for every",
+   "quoted": 80.0,
+   "reference": 80.46426189343134,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "between $4.2$ and $5.6$",
+   "quoted": 4.2,
+   "reference": 4.173952589413329,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $5.6$ in\\nevery one of the ten pairs",
+   "quoted": 5.6,
+   "reference": 5.637109972468973,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "by a factor between $1.6$\\nand $7.3$ in variant B",
+   "quoted": 1.6,
+   "reference": 1.5568966737334908,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $7.3$ in variant B",
+   "quoted": 7.3,
+   "reference": 7.274433244307102,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "between $2.3$ and $9.0$ in variant D",
+   "quoted": 2.3,
+   "reference": 2.308193486299964,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $9.0$ in variant D",
+   "quoted": 9.0,
+   "reference": 8.992469375538805,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is smaller in nine pairs of ten",
+   "quoted": 9,
+   "reference": 9.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "in four of the five\\npairs, by $22\\%$",
+   "quoted": 22,
+   "reference": 21.968116533623384,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "pairs, by $22\\%$ in the geometric mean",
+   "quoted": 22.0,
+   "reference": 21.89976243311431,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "are smaller in variant C in four of the five",
+   "quoted": 4,
+   "reference": 4.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "smaller in variant C in four of the five\\npairs",
+   "quoted": 4,
+   "reference": 4.0,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.9\\times10^{-4}$ and $5.9\\times10^{-5}$, occur in variant C",
+   "quoted": 0.00019,
+   "reference": 0.00018670028496881041,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $5.9\\times10^{-5}$, occur in variant C",
+   "quoted": 5.900000000000001e-05,
+   "reference": 5.8947980139389955e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$5.9\\times10^{-5}$, occur in variant C. The seed",
+   "quoted": 5.900000000000001e-05,
+   "reference": 5.8947980139389955e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "factors of $1.4$, $1.1$ and $1.7$",
+   "quoted": 1.4,
+   "reference": 1.3934095897872019,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.1$ and $1.7$ in the geometric mean",
+   "quoted": 1.1,
+   "reference": 1.1432002574946392,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $1.7$ in the geometric mean",
+   "quoted": 1.7,
+   "reference": 1.6708069727549588,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is $6.7\\times10^{-5}$,",
+   "quoted": 6.7e-05,
+   "reference": 6.685662704367795e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.4\\times10^{-5}$, $7.2\\times10^{-5}$ and",
+   "quoted": 2.4e-05,
+   "reference": 2.3976978581002895e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$7.2\\times10^{-5}$ and $2.6\\times10^{-5}$",
+   "quoted": 7.2e-05,
+   "reference": 7.249438502915893e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $2.6\\times10^{-5}$ for the variants",
+   "quoted": 2.6000000000000002e-05,
+   "reference": 2.6109948764618807e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "is $5.1\\times10^{-4}$, $2.4\\times10^{-3}$,",
+   "quoted": 0.00051,
+   "reference": 0.0005138625989788981,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$2.4\\times10^{-3}$,\\n$4.2\\times10^{-4}$",
+   "quoted": 0.0024,
+   "reference": 0.0024342558350489707,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$4.2\\times10^{-4}$ and $2.4\\times10^{-3}$. The scatter",
+   "quoted": 0.00042,
+   "reference": 0.00042192573074917306,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "and $2.4\\times10^{-3}$. The scatter",
+   "quoted": 0.0024,
+   "reference": 0.002438920737807271,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.11$ for $\\gamma$ and for $u\\cdot u$",
+   "quoted": 1.11,
+   "reference": 1.114771789711524,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.11$ for $\\gamma$ and for $u\\cdot u$,",
+   "quoted": 1.11,
+   "reference": 1.1143551864837726,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.15$ for $S\\cdot S$",
+   "quoted": 1.15,
+   "reference": 1.152018302007581,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.39$ for the\\nspin components",
+   "quoted": 1.39,
+   "reference": 1.3922402167578898,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.39$ for the\\nspin components and for $S\\cdot u$",
+   "quoted": 1.39,
+   "reference": 1.3906679881740156,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.45$ for $\\bm{\\zeta}$",
+   "quoted": 1.45,
+   "reference": 1.4538173342325869,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$1.62$ for the\\nspatial four-velocity",
+   "quoted": 1.62,
+   "reference": 1.6232415139884375,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\max|\\Delta\\gamma|=4.31\\times10^{-4}$\\nagainst",
+   "quoted": 0.00043099999999999996,
+   "reference": 0.00043089208886226693,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "against $4.73\\times10^{-4}$ for the deposited network",
+   "quoted": 0.00047300000000000006,
+   "reference": 0.00047310680253853654,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\max_{\\mu}|\\Delta S^{\\mu}|=3.99\\times10^{-5}$ against",
+   "quoted": 3.990000000000001e-05,
+   "reference": 3.9869923070836016e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "against $3.90\\times10^{-5}$,",
+   "quoted": 3.9e-05,
+   "reference": 3.898623598959372e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\max|u\\cdot u-1|=8.6\\times10^{-4}$ against",
+   "quoted": 0.00086,
+   "reference": 0.0008628982543292807,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "against $9.5\\times10^{-4}$,\\n$\\max|S\\cdot S+1|",
+   "quoted": 0.00095,
+   "reference": 0.0009475305824315772,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\max|S\\cdot S+1|=4.1\\times10^{-5}$ against",
+   "quoted": 4.1e-05,
+   "reference": 4.076177693868033e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "against $3.4\\times10^{-5}$ and",
+   "quoted": 3.4e-05,
+   "reference": 3.416490028262942e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "$\\max|S\\cdot u|=3.2\\times10^{-5}$ against",
+   "quoted": 3.2000000000000005e-05,
+   "reference": 3.233140819669956e-05,
+   "mode": "round",
+   "ok": true
+  },
+  {
+   "file": "supplement.tex",
+   "literal": "against $2.2\\times10^{-5}$. The deposited",
+   "quoted": 2.2000000000000003e-05,
+   "reference": 2.17027727715957e-05,
+   "mode": "round",
+   "ok": true
+  }
+ ],
+ "tables": {
+  "tab:units": {
+   "file": "supplement.tex",
+   "cells_checked": 41,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:general": {
+   "file": "supplement.tex",
+   "cells_checked": 28,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:residual": {
+   "file": "supplement.tex",
+   "cells_checked": 28,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:focus_boundaries": {
+   "file": "supplement.tex",
+   "cells_checked": 64,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:bminus": {
+   "file": "supplement.tex",
+   "cells_checked": 60,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:spread": {
+   "file": "supplement.tex",
+   "cells_checked": 60,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:Ktests": {
+   "file": "supplement.tex",
+   "cells_checked": 68,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:chi": {
+   "file": "supplement.tex",
+   "cells_checked": 12,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:rr": {
+   "file": "supplement.tex",
+   "cells_checked": 10,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:largea0": {
+   "file": "supplement.tex",
+   "cells_checked": 48,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:focus": {
+   "file": "supplement.tex",
+   "cells_checked": 84,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:focus_other": {
+   "file": "supplement.tex",
+   "cells_checked": 42,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:attribution": {
+   "file": "supplement.tex",
+   "cells_checked": 45,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:rk4": {
+   "file": "supplement.tex",
+   "cells_checked": 102,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:times": {
+   "file": "supplement.tex",
+   "cells_checked": 19,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:inv_ablation": {
+   "file": "sections/pinn.tex",
+   "cells_checked": 116,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:inv_runs": {
+   "file": "supplement.tex",
+   "cells_checked": 200,
+   "cells_failed": 0,
+   "ok": true
+  },
+  "tab:inv_paired": {
+   "file": "supplement.tex",
+   "cells_checked": 120,
+   "cells_failed": 0,
+   "ok": true
+  }
+ },
+ "claims": [
+  {
+   "statement": "B, D: errors of gamma, u_i and deviation of u.u larger than in A for each of the five initializations",
+   "holds": true
+  },
+  {
+   "statement": "B, D: the ranges of gamma, u_i and u.u do not overlap with those of A",
+   "holds": true
+  },
+  {
+   "statement": "C: the ranges overlap with those of A in every one of the eight quantities",
+   "holds": true
+  },
+  {
+   "statement": "B, D: spin components more accurate than in A for every initialization",
+   "holds": true
+  },
+  {
+   "statement": "the largest deviation of S.S among the 20 runs occurs in variant C; so does the second largest",
+   "holds": true
+  },
+  {
+   "statement": "S.u: the ranges of B, C and D overlap with that of A",
+   "holds": true
+  },
+  {
+   "statement": "S.u larger than in A in four of the five pairs for each of B, C and D",
+   "holds": true
+  },
+  {
+   "statement": "the network without any penalty (D) has the smallest median error of the spin components and of zeta",
+   "holds": true
+  },
+  {
+   "statement": "seed 3 gives the largest spin error and the largest deviation of S.S in both C and D",
+   "holds": true
+  },
+  {
+   "statement": "the same ordering before the polish: after Adam, B and D have the larger gamma error and the smaller spin error",
+   "holds": true
+  },
+  {
+   "statement": "the deposited network lies within the range of variant A in gamma, S, u.u and S.S, and below it in S.u",
+   "holds": true
+  },
+  {
+   "statement": "every run used one thread and the full polish budget (3750 or 3751 function evaluations)",
+   "holds": true
+  },
+  {
+   "statement": "the training time does not depend on the variant (medians within 2 %)",
+   "holds": true
+  }
+ ],
+ "n_failures": 0,
+ "passed": true,
+ "partial": null,
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 4,
+  "timestamp": "2026-12-14T03:10:50+0000",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cu132",
+  "float_eps": 2.220446049250313e-16
+ }
+}

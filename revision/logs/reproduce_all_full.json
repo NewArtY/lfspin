@@ -1,0 +1,135 @@
+{
+ "mode": "full",
+ "started": "2026-12-14T07:56:50+0800",
+ "python": "3.13.1",
+ "steps": [
+  {
+   "step": "0 deposit integrity",
+   "files_verified": 59,
+   "problems": [],
+   "status": "OK"
+  },
+  {
+   "step": "1 units",
+   "command": "scripts/check_units.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.9
+  },
+  {
+   "step": "2 quantum parameter",
+   "command": "scripts/calculate_quantum_parameters.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 15.1
+  },
+  {
+   "step": "3 radiation reaction",
+   "command": "scripts/estimate_radiation_reaction.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 13.4
+  },
+  {
+   "step": "4 general initial conditions",
+   "command": "scripts/validate_general_initial_conditions.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 22.4
+  },
+  {
+   "step": "5 CEP spread versus a0",
+   "command": "scripts/analyze_cep_amplitude_dependence.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 73.0
+  },
+  {
+   "step": "6 large-N scaling",
+   "command": "scripts/check_large_N_scaling.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 6.3
+  },
+  {
+   "step": "7 energy-spin relation",
+   "command": "scripts/check_energy_spin_relation.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.4
+  },
+  {
+   "step": "8 holonomy correction",
+   "command": "scripts/analyze_holonomy_correction.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 130.9
+  },
+  {
+   "step": "9 RK4 convergence",
+   "command": "scripts/analyze_rk4_convergence.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 74.4
+  },
+  {
+   "step": "10 focused pulse",
+   "command": "scripts/validate_focused_pulse.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 74.8
+  },
+  {
+   "step": "11 Maxwell residuals of the focused field",
+   "command": "scripts/check_focused_maxwell.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 4.7
+  },
+  {
+   "step": "12 deposited network evaluation",
+   "command": "scripts/evaluate_deposited_network.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.2
+  },
+  {
+   "step": "13 ablation training",
+   "command": "scripts/run_invariant_ablation.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 0.1
+  },
+  {
+   "step": "14 ablation summary",
+   "command": "scripts/summarize_invariant_ablation.py --require-complete",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.3
+  },
+  {
+   "step": "15 figures",
+   "command": "scripts/make_revision_figures.py param focused rk4 ablation",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.9
+  },
+  {
+   "step": "16 manuscript numbers",
+   "command": "scripts/check_manuscript_numbers.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.8
+  },
+  {
+   "step": "17 unit tests",
+   "command": "-m unittest discover -s tests -p test_*.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 8.9
+  }
+ ],
+ "finished": "2026-12-14T08:04:14+0800",
+ "wall_s": 443.4,
+ "exit_code": 0
+}

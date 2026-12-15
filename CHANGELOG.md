@@ -4,6 +4,13 @@ All notable changes to this deposit. Versions follow the Zenodo releases: each
 release has its own version DOI, and the concept DOI shown on the Zenodo record
 always resolves to the latest one.
 
+## 1.2.0 (2026-12-15)
+
+- Add the AWR1129A-R1 reproducibility package under `revision/` with an unchanged v1.1.1 input.
+- Validate arbitrary initial momentum and spin, CEP scaling and higher-order holonomy.
+- Include radiation and focusing estimates, convergence analysis, PINN ablations, trained networks and manuscript checks.
+- Extend root integrity verification to the revision and its nested manifests.
+
 ## 1.1.1 — 2026-09-24
 
 Adds the arbitrary-precision check of the holonomy residual. No previously

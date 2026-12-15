@@ -1,0 +1,134 @@
+{
+ "mode": "skip_training",
+ "started": "2026-12-14T04:09:39+0800",
+ "python": "3.13.1",
+ "steps": [
+  {
+   "step": "0 deposit integrity",
+   "files_verified": 59,
+   "problems": [],
+   "status": "OK"
+  },
+  {
+   "step": "1 units",
+   "command": "scripts/check_units.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 4.0
+  },
+  {
+   "step": "2 quantum parameter",
+   "command": "scripts/calculate_quantum_parameters.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 13.5
+  },
+  {
+   "step": "3 radiation reaction",
+   "command": "scripts/estimate_radiation_reaction.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 13.4
+  },
+  {
+   "step": "4 general initial conditions",
+   "command": "scripts/validate_general_initial_conditions.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 24.2
+  },
+  {
+   "step": "5 CEP spread versus a0",
+   "command": "scripts/analyze_cep_amplitude_dependence.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 66.3
+  },
+  {
+   "step": "6 large-N scaling",
+   "command": "scripts/check_large_N_scaling.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 5.9
+  },
+  {
+   "step": "7 energy-spin relation",
+   "command": "scripts/check_energy_spin_relation.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.6
+  },
+  {
+   "step": "8 holonomy correction",
+   "command": "scripts/analyze_holonomy_correction.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 124.5
+  },
+  {
+   "step": "9 RK4 convergence",
+   "command": "scripts/analyze_rk4_convergence.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 72.2
+  },
+  {
+   "step": "10 focused pulse",
+   "command": "scripts/validate_focused_pulse.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 56.4
+  },
+  {
+   "step": "11 Maxwell residuals of the focused field",
+   "command": "scripts/check_focused_maxwell.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 4.4
+  },
+  {
+   "step": "12 deposited network evaluation",
+   "command": "scripts/evaluate_deposited_network.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.7
+  },
+  {
+   "step": "13 ablation training",
+   "command": null,
+   "status": "SKIPPED",
+   "reason": "--skip-training was given"
+  },
+  {
+   "step": "14 ablation summary",
+   "command": "scripts/summarize_invariant_ablation.py --require-complete",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 1.9
+  },
+  {
+   "step": "15 figures",
+   "command": "scripts/make_revision_figures.py param focused rk4 ablation",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.0
+  },
+  {
+   "step": "16 manuscript numbers",
+   "command": "scripts/check_manuscript_numbers.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 1.9
+  },
+  {
+   "step": "17 unit tests",
+   "command": "-m unittest discover -s tests -p test_*.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 9.0
+  }
+ ],
+ "finished": "2026-12-14T04:16:25+0800",
+ "wall_s": 405.9,
+ "exit_code": 0
+}

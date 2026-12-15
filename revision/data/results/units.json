@@ -1,0 +1,580 @@
+{
+ "config": {
+  "_comment": "Illustrative dimensional interpretation (NOT an experiment performed by the authors): a Ti:sapphire wavelength and the amplitude used in the article. 'targets' are approximate consistency values supplied with the revision task, rounded to two or three significant digits (hence the 4% tolerance); the scripts compute every quantity independently from CODATA constants and the deposited data and only COMPARE with these.",
+  "wavelength_nm": 800.0,
+  "a0": 0.42,
+  "N_list": [
+   2,
+   8
+  ],
+  "surfing_gamma0": 10.0,
+  "n_phi_scan": 361,
+  "targets": {
+   "photon_energy_eV": 1.55,
+   "epsilon_L": 3.03e-06,
+   "E_ref_V_per_m": 1690000000000.0,
+   "I_ref_W_per_cm2": 3.8e+17,
+   "E_ref_over_E_schwinger": 1.27e-06,
+   "pulse_support_fs_N2": 5.34,
+   "pulse_support_fs_N8": 21.35,
+   "max_kinetic_energy_keV": 45.1,
+   "kinetic_energy_min_keV_N2": 34.1,
+   "kinetic_energy_min_keV_N8": 44.2,
+   "surfing_crossing_time_ps": 1.1,
+   "chi_characteristic_kappa1": 1.3e-06,
+   "chi_characteristic_surfing": 6.4e-08
+  },
+  "target_tolerance_relative": 0.04,
+  "radiation_reaction": {
+   "inflated_sigma": [
+    0.01,
+    0.001,
+    0.0001
+   ],
+   "phi_list": [
+    0.0,
+    0.7,
+    1.5707963267948966
+   ],
+   "large_a0_list": [
+    0.42,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    30.0,
+    63.0,
+    100.0
+   ],
+   "fit_sigma": [
+    0.01,
+    0.005,
+    0.0025
+   ],
+   "noise_floor_rad": 1e-12
+  }
+ },
+ "constants": {
+  "c": 299792458.0,
+  "e": 1.602176634e-19,
+  "m_e": 9.1093837139e-31,
+  "hbar": 1.0545718176461565e-34,
+  "epsilon_0": 8.8541878188e-12,
+  "alpha": 0.0072973525643,
+  "m_e_c2_eV": 510998.9506917531,
+  "classical_electron_radius_m": 2.8179403205e-15,
+  "E_schwinger_V_per_m": 1.3232854777399644e+18,
+  "codata_source": "scipy.constants 1.18.1"
+ },
+ "laser_scales": {
+  "wavelength_m": 8.000000000000001e-07,
+  "a0": 0.42,
+  "omega_rad_per_s": 2354564459136066.0,
+  "period_s": 2.668512761585217e-15,
+  "photon_energy_eV": 1.5498024804150032,
+  "epsilon_L": 3.032887794225396e-06,
+  "E_unit_V_per_m": 4013376373713.261,
+  "B_unit_T": 13387.182587873043,
+  "E_ref_V_per_m": 1685618076959.5696,
+  "B_ref_T": 5622.616686906678,
+  "I_ref_W_per_m2": 3.771010986138418e+21,
+  "I_ref_W_per_cm2": 3.771010986138418e+17,
+  "E_schwinger_V_per_m": 1.3232854777399644e+18,
+  "E_ref_over_E_schwinger": 1.2738128735746665e-06,
+  "E_ref_over_E_schwinger_equals_a0_epsilon_L": 1.2738128735746663e-06,
+  "length_unit_m": 1.273239544735163e-07,
+  "time_unit_s": 4.247069967100917e-16,
+  "radiation_reaction_prefactor": 1.4754701014949908e-08,
+  "radiation_reaction_prefactor_from_r_e": 1.4754701015228775e-08
+ },
+ "quantities": {
+  "omega_L": 2354564459136066.0,
+  "optical_period": 2.6685127615852173,
+  "photon_energy": 1.5498024804150032,
+  "epsilon_L": 3.032887794225396e-06,
+  "E_unit(a=1)": 4013376373713.261,
+  "B_unit(a=1)": 13387.182587873043,
+  "E_ref": 1685618076959.5696,
+  "B_ref": 5622.616686906678,
+  "I_ref": 3.771010986138418e+17,
+  "E_schwinger": 1.3232854777399644e+18,
+  "E_ref_over_E_S": 1.2738128735746665e-06,
+  "length_unit_c_over_omega": 127.3239544735163,
+  "time_unit_1_over_omega": 0.4247069967100917,
+  "rr_prefactor_(2/3)alpha_epsilon_L": 1.4754701014949908e-08,
+  "pulse_support_N2": 5.337025523170434,
+  "pulse_length_N2": 1.6,
+  "fwhm_field_envelope_N2": 2.668512761585217,
+  "fwhm_intensity_envelope_N2": 1.9429797064414573,
+  "peak_field_over_E_ref_min_N2": 0.9060248235438075,
+  "peak_field_over_E_ref_max_N2": 1.0,
+  "peak_field_min_N2": 1527211820739.5461,
+  "peak_field_max_N2": 1685618076959.5696,
+  "kinetic_energy_peak_max_N2": 45.07010745101262,
+  "kinetic_energy_peak_min_N2": 34.0836917014417,
+  "kinetic_energy_peak_min_N2_deposit": 34.08369163976069,
+  "kinetic_energy_peak_max_N2_deposit": 45.0701024462409,
+  "quiver_amplitude_N2": 71.30141406534587,
+  "forward_drift_N2": 26.460000000000008,
+  "forward_drift_formula_N2": 26.459999999999997,
+  "lab_crossing_time_rest_N2": 5.425286582759864,
+  "pulse_support_N8": 21.348102092681735,
+  "pulse_length_N8": 6.4,
+  "fwhm_field_envelope_N8": 10.674051046340868,
+  "fwhm_intensity_envelope_N8": 7.771918825765829,
+  "peak_field_over_E_ref_min_N8": 0.9906859598264686,
+  "peak_field_over_E_ref_max_N8": 1.0,
+  "peak_field_min_N8": 1669918162473.5374,
+  "peak_field_max_N8": 1685618076959.5696,
+  "kinetic_energy_peak_max_N8": 45.07010745101262,
+  "kinetic_energy_peak_min_N8": 44.21490660013527,
+  "kinetic_energy_peak_min_N8_deposit": 44.21486355742171,
+  "kinetic_energy_peak_max_N8_deposit": 45.070035715986535,
+  "quiver_amplitude_N8": 54.32488020486572,
+  "forward_drift_N8": 105.83999999999999,
+  "forward_drift_formula_N8": 105.83999999999999,
+  "lab_crossing_time_rest_N8": 21.701146331039457,
+  "surfing_kappa": 0.05012562893380057,
+  "surfing_kinetic_energy": 4.598990556225779,
+  "surfing_crossing_time_phase": 2589.685537318199,
+  "surfing_crossing_time": 1.099857566977972,
+  "surfing_interaction_length": 328.129003454226,
+  "surfing_interaction_length_in_wavelengths": 410.16125431778244
+ },
+ "consistency_a0_epsilon_L_vs_E_over_ES": 2.220446049250313e-16,
+ "per_N": {
+  "2": {
+   "b_plus": 1.0,
+   "b_minus": 0.8696189949785701,
+   "phi_at_b_minus": 1.5707963267948966,
+   "excursions": {
+    "phi0=0": {
+     "max_abs_x_over_lambda": 0.06493360864553151,
+     "final_x_over_lambda": 5.66225979238726e-16,
+     "final_z_over_lambda": 0.03307500000000001,
+     "lab_crossing_time_phase": 12.774186968394137
+    },
+    "phi0=pi/2": {
+     "max_abs_x_over_lambda": 0.08912676758168232,
+     "final_x_over_lambda": -4.805726498444327e-16,
+     "final_z_over_lambda": 0.033075,
+     "lab_crossing_time_phase": 12.774186968394137
+    }
+   }
+  },
+  "8": {
+   "b_plus": 1.0,
+   "b_minus": 0.9904671112505139,
+   "phi_at_b_minus": 1.5707963267949039,
+   "excursions": {
+    "phi0=0": {
+     "max_abs_x_over_lambda": 0.06672318544144422,
+     "final_x_over_lambda": 1.8523899735870844e-17,
+     "final_z_over_lambda": 0.13229999999999997,
+     "lab_crossing_time_phase": 51.09674787357655
+    },
+    "phi0=pi/2": {
+     "max_abs_x_over_lambda": 0.06790610025608214,
+     "final_x_over_lambda": -2.967122553986641e-16,
+     "final_z_over_lambda": 0.13229999999999997,
+     "lab_crossing_time_phase": 51.09674787357655
+    }
+   }
+  }
+ },
+ "target_comparison": {
+  "photon_energy_eV": {
+   "computed": 1.5498024804150032,
+   "target": 1.55,
+   "relative_deviation": -0.00012743199032050345
+  },
+  "epsilon_L": {
+   "computed": 3.032887794225396e-06,
+   "target": 3.03e-06,
+   "relative_deviation": 0.0009530674011208884
+  },
+  "E_ref_V_per_m": {
+   "computed": 1685618076959.5696,
+   "target": 1690000000000.0,
+   "relative_deviation": -0.0025928538700771275
+  },
+  "I_ref_W_per_cm2": {
+   "computed": 3.771010986138418e+17,
+   "target": 3.8e+17,
+   "relative_deviation": -0.007628687858311056
+  },
+  "E_ref_over_E_schwinger": {
+   "computed": 1.2738128735746665e-06,
+   "target": 1.27e-06,
+   "relative_deviation": 0.0030022626572177025
+  },
+  "pulse_support_fs_N2": {
+   "computed": 5.337025523170434,
+   "target": 5.34,
+   "relative_deviation": -0.0005570181328775625
+  },
+  "pulse_support_fs_N8": {
+   "computed": 21.348102092681735,
+   "target": 21.35,
+   "relative_deviation": -8.889495635910905e-05
+  },
+  "max_kinetic_energy_keV": {
+   "computed": 45.07010745101262,
+   "target": 45.1,
+   "relative_deviation": -0.0006628059642435069
+  },
+  "kinetic_energy_min_keV_N2": {
+   "computed": 34.0836917014417,
+   "target": 34.1,
+   "relative_deviation": -0.00047824922458361563
+  },
+  "kinetic_energy_min_keV_N8": {
+   "computed": 44.21490660013527,
+   "target": 44.2,
+   "relative_deviation": 0.00033725339672563415
+  },
+  "surfing_crossing_time_ps": {
+   "computed": 1.099857566977972,
+   "target": 1.1,
+   "relative_deviation": -0.00012948456548012022
+  },
+  "chi_characteristic_kappa1": {
+   "computed": 1.2738128735746663e-06,
+   "target": 1.3e-06,
+   "relative_deviation": -0.02014394340410286
+  },
+  "chi_characteristic_surfing": {
+   "computed": 6.385067143190195e-08,
+   "target": 6.4e-08,
+   "relative_deviation": -0.0023332588765321294
+  }
+ },
+ "target_comparison_worst_relative_deviation": 0.02014394340410286,
+ "rows": [
+  {
+   "quantity": "omega_L",
+   "value": 2354564459136066.0,
+   "unit": "rad/s",
+   "note": ""
+  },
+  {
+   "quantity": "optical_period",
+   "value": 2.6685127615852173,
+   "unit": "fs",
+   "note": ""
+  },
+  {
+   "quantity": "photon_energy",
+   "value": 1.5498024804150032,
+   "unit": "eV",
+   "note": "hbar omega_L"
+  },
+  {
+   "quantity": "epsilon_L",
+   "value": 3.032887794225396e-06,
+   "unit": "",
+   "note": "hbar omega_L / m_e c^2  (NOT 1)"
+  },
+  {
+   "quantity": "E_unit(a=1)",
+   "value": 4013376373713.261,
+   "unit": "V/m",
+   "note": "m_e c omega_L / |e|"
+  },
+  {
+   "quantity": "B_unit(a=1)",
+   "value": 13387.182587873043,
+   "unit": "T",
+   "note": "m_e omega_L / |e|"
+  },
+  {
+   "quantity": "E_ref",
+   "value": 1685618076959.5696,
+   "unit": "V/m",
+   "note": "a0 m_e c omega_L / |e|"
+  },
+  {
+   "quantity": "B_ref",
+   "value": 5622.616686906678,
+   "unit": "T",
+   "note": "E_ref / c"
+  },
+  {
+   "quantity": "I_ref",
+   "value": 3.771010986138418e+17,
+   "unit": "W/cm^2",
+   "note": "eps0 c E_ref^2 / 2 (reference scale)"
+  },
+  {
+   "quantity": "E_schwinger",
+   "value": 1.3232854777399644e+18,
+   "unit": "V/m",
+   "note": "m_e^2 c^3 / (|e| hbar)"
+  },
+  {
+   "quantity": "E_ref_over_E_S",
+   "value": 1.2738128735746665e-06,
+   "unit": "",
+   "note": "= a0 epsilon_L"
+  },
+  {
+   "quantity": "length_unit_c_over_omega",
+   "value": 127.3239544735163,
+   "unit": "nm",
+   "note": ""
+  },
+  {
+   "quantity": "time_unit_1_over_omega",
+   "value": 0.4247069967100917,
+   "unit": "fs",
+   "note": ""
+  },
+  {
+   "quantity": "rr_prefactor_(2/3)alpha_epsilon_L",
+   "value": 1.4754701014949908e-08,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "quantity": "pulse_support_N2",
+   "value": 5.337025523170434,
+   "unit": "fs",
+   "note": "N lambda_L / c (full support)"
+  },
+  {
+   "quantity": "pulse_length_N2",
+   "value": 1.6,
+   "unit": "um",
+   "note": "N lambda_L"
+  },
+  {
+   "quantity": "fwhm_field_envelope_N2",
+   "value": 2.668512761585217,
+   "unit": "fs",
+   "note": "FWHM of the vector-potential envelope"
+  },
+  {
+   "quantity": "fwhm_intensity_envelope_N2",
+   "value": 1.9429797064414573,
+   "unit": "fs",
+   "note": "FWHM of the envelope squared"
+  },
+  {
+   "quantity": "peak_field_over_E_ref_min_N2",
+   "value": 0.9060248235438075,
+   "unit": "",
+   "note": "min over CEP of max|a'|/a0"
+  },
+  {
+   "quantity": "peak_field_over_E_ref_max_N2",
+   "value": 1.0,
+   "unit": "",
+   "note": "max over CEP (attained at phi0 = pi/2)"
+  },
+  {
+   "quantity": "peak_field_min_N2",
+   "value": 1527211820739.5461,
+   "unit": "V/m",
+   "note": ""
+  },
+  {
+   "quantity": "peak_field_max_N2",
+   "value": 1685618076959.5696,
+   "unit": "V/m",
+   "note": ""
+  },
+  {
+   "quantity": "kinetic_energy_peak_max_N2",
+   "value": 45.07010745101262,
+   "unit": "keV",
+   "note": "largest transient K_kin over CEP"
+  },
+  {
+   "quantity": "kinetic_energy_peak_min_N2",
+   "value": 34.0836917014417,
+   "unit": "keV",
+   "note": "smallest peak K_kin over CEP"
+  },
+  {
+   "quantity": "kinetic_energy_peak_min_N2_deposit",
+   "value": 34.08369163976069,
+   "unit": "keV",
+   "note": "from deposited cep_scan.json (49-point CEP grid)"
+  },
+  {
+   "quantity": "kinetic_energy_peak_max_N2_deposit",
+   "value": 45.0701024462409,
+   "unit": "keV",
+   "note": "from deposited cep_scan.json"
+  },
+  {
+   "quantity": "quiver_amplitude_N2",
+   "value": 71.30141406534587,
+   "unit": "nm",
+   "note": "max |x| of an electron initially at rest"
+  },
+  {
+   "quantity": "forward_drift_N2",
+   "value": 26.460000000000008,
+   "unit": "nm",
+   "note": "(3/32) N a0^2 lambda_L"
+  },
+  {
+   "quantity": "forward_drift_formula_N2",
+   "value": 26.459999999999997,
+   "unit": "nm",
+   "note": ""
+  },
+  {
+   "quantity": "lab_crossing_time_rest_N2",
+   "value": 5.425286582759864,
+   "unit": "fs",
+   "note": "electron initially at rest; exceeds the pulse support by the drift"
+  },
+  {
+   "quantity": "pulse_support_N8",
+   "value": 21.348102092681735,
+   "unit": "fs",
+   "note": "N lambda_L / c (full support)"
+  },
+  {
+   "quantity": "pulse_length_N8",
+   "value": 6.4,
+   "unit": "um",
+   "note": "N lambda_L"
+  },
+  {
+   "quantity": "fwhm_field_envelope_N8",
+   "value": 10.674051046340868,
+   "unit": "fs",
+   "note": "FWHM of the vector-potential envelope"
+  },
+  {
+   "quantity": "fwhm_intensity_envelope_N8",
+   "value": 7.771918825765829,
+   "unit": "fs",
+   "note": "FWHM of the envelope squared"
+  },
+  {
+   "quantity": "peak_field_over_E_ref_min_N8",
+   "value": 0.9906859598264686,
+   "unit": "",
+   "note": "min over CEP of max|a'|/a0"
+  },
+  {
+   "quantity": "peak_field_over_E_ref_max_N8",
+   "value": 1.0,
+   "unit": "",
+   "note": "max over CEP (attained at phi0 = pi/2)"
+  },
+  {
+   "quantity": "peak_field_min_N8",
+   "value": 1669918162473.5374,
+   "unit": "V/m",
+   "note": ""
+  },
+  {
+   "quantity": "peak_field_max_N8",
+   "value": 1685618076959.5696,
+   "unit": "V/m",
+   "note": ""
+  },
+  {
+   "quantity": "kinetic_energy_peak_max_N8",
+   "value": 45.07010745101262,
+   "unit": "keV",
+   "note": "largest transient K_kin over CEP"
+  },
+  {
+   "quantity": "kinetic_energy_peak_min_N8",
+   "value": 44.21490660013527,
+   "unit": "keV",
+   "note": "smallest peak K_kin over CEP"
+  },
+  {
+   "quantity": "kinetic_energy_peak_min_N8_deposit",
+   "value": 44.21486355742171,
+   "unit": "keV",
+   "note": "from deposited cep_scan.json (49-point CEP grid)"
+  },
+  {
+   "quantity": "kinetic_energy_peak_max_N8_deposit",
+   "value": 45.070035715986535,
+   "unit": "keV",
+   "note": "from deposited cep_scan.json"
+  },
+  {
+   "quantity": "quiver_amplitude_N8",
+   "value": 54.32488020486572,
+   "unit": "nm",
+   "note": "max |x| of an electron initially at rest"
+  },
+  {
+   "quantity": "forward_drift_N8",
+   "value": 105.83999999999999,
+   "unit": "nm",
+   "note": "(3/32) N a0^2 lambda_L"
+  },
+  {
+   "quantity": "forward_drift_formula_N8",
+   "value": 105.83999999999999,
+   "unit": "nm",
+   "note": ""
+  },
+  {
+   "quantity": "lab_crossing_time_rest_N8",
+   "value": 21.701146331039457,
+   "unit": "fs",
+   "note": "electron initially at rest; exceeds the pulse support by the drift"
+  },
+  {
+   "quantity": "surfing_kappa",
+   "value": 0.05012562893380057,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "quantity": "surfing_kinetic_energy",
+   "value": 4.598990556225779,
+   "unit": "MeV",
+   "note": ""
+  },
+  {
+   "quantity": "surfing_crossing_time_phase",
+   "value": 2589.685537318199,
+   "unit": "1/omega_L",
+   "note": "deposited convergence.json: t1"
+  },
+  {
+   "quantity": "surfing_crossing_time",
+   "value": 1.099857566977972,
+   "unit": "ps",
+   "note": ""
+  },
+  {
+   "quantity": "surfing_interaction_length",
+   "value": 328.129003454226,
+   "unit": "um",
+   "note": "distance travelled inside the two-cycle pulse"
+  },
+  {
+   "quantity": "surfing_interaction_length_in_wavelengths",
+   "value": 410.16125431778244,
+   "unit": "lambda_L",
+   "note": ""
+  }
+ ],
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:04:46+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

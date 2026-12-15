@@ -1,0 +1,120 @@
+1. initial momenta x initial spins (physical anomaly); direct = full proper-time system
+  N=2 at rest                            spin z        kappa=  1.0000 rel_S=3.6e-14 rel_u=3.3e-14 d_zeta=3.5e-14 d_Sigma=1.1e-14
+  N=2 at rest                            spin x        kappa=  1.0000 rel_S=9.3e-15 rel_u=1.3e-13 d_zeta=2.4e-14 d_Sigma=2.4e-14
+  N=2 at rest                            spin y        kappa=  1.0000 rel_S=0.0e+00 rel_u=6.7e-14 d_zeta=0.0e+00
+  N=2 at rest                            spin generic  kappa=  1.0000 rel_S=4.6e-14 rel_u=5.5e-14 d_zeta=4.7e-14 d_Sigma=2.2e-14
+  N=2 co-propagating, gamma=10           spin z        kappa=  0.0501 rel_S=8.8e-13 rel_u=7.7e-13 d_zeta=1.6e-12 d_Sigma=1.1e-12
+  N=2 co-propagating, gamma=10           spin x        kappa=  0.0501 rel_S=1.7e-12 rel_u=1.4e-12 d_zeta=1.4e-12 d_Sigma=1.4e-12
+  N=2 co-propagating, gamma=10           spin y        kappa=  0.0501 rel_S=0.0e+00 rel_u=1.2e-12 d_zeta=0.0e+00
+  N=2 co-propagating, gamma=10           spin generic  kappa=  0.0501 rel_S=1.1e-12 rel_u=8.6e-13 d_zeta=1.4e-12 d_Sigma=1.3e-12
+  N=2 counter-propagating, gamma=10      spin z        kappa= 19.9499 rel_S=1.5e-14 rel_u=1.5e-14 d_zeta=2.7e-14 d_Sigma=1.5e-14
+  N=2 counter-propagating, gamma=10      spin x        kappa= 19.9499 rel_S=1.1e-14 rel_u=2.4e-14 d_zeta=1.5e-14 d_Sigma=1.4e-14
+  N=2 counter-propagating, gamma=10      spin y        kappa= 19.9499 rel_S=0.0e+00 rel_u=2.0e-14 d_zeta=0.0e+00
+  N=2 counter-propagating, gamma=10      spin generic  kappa= 19.9499 rel_S=1.5e-14 rel_u=1.5e-14 d_zeta=2.7e-14 d_Sigma=1.7e-14
+  N=2 transverse in-plane, u_x=0.5       spin z        kappa=  1.1180 rel_S=3.9e-14 rel_u=3.2e-14 d_zeta=3.6e-14 d_Sigma=1.2e-14
+  N=2 transverse in-plane, u_x=0.5       spin x        kappa=  1.1180 rel_S=5.6e-14 rel_u=1.1e-13 d_zeta=4.7e-14 d_Sigma=4.7e-14
+  N=2 transverse in-plane, u_x=0.5       spin y        kappa=  1.1180 rel_S=0.0e+00 rel_u=1.3e-13 d_zeta=0.0e+00
+  N=2 transverse in-plane, u_x=0.5       spin generic  kappa=  1.1180 rel_S=1.2e-13 rel_u=1.5e-13 d_zeta=1.4e-13 d_Sigma=9.2e-14
+  N=2 transverse out-of-plane, u_y=0.5   spin z        kappa=  1.1180 rel_S=4.4e-14 rel_u=4.2e-14 d_zeta=4.4e-14
+  N=2 transverse out-of-plane, u_y=0.5   spin x        kappa=  1.1180 rel_S=1.0e-14 rel_u=3.6e-14 d_zeta=1.1e-14
+  N=2 transverse out-of-plane, u_y=0.5   spin y        kappa=  1.1180 rel_S=1.5e-14 rel_u=3.2e-14 d_zeta=7.9e-15
+  N=2 transverse out-of-plane, u_y=0.5   spin generic  kappa=  1.1180 rel_S=2.1e-14 rel_u=3.5e-14 d_zeta=2.7e-14
+  N=2 oblique in-plane                   spin z        kappa=  0.4339 rel_S=7.3e-13 rel_u=7.2e-13 d_zeta=1.4e-12 d_Sigma=7.4e-13
+  N=2 oblique in-plane                   spin x        kappa=  0.4339 rel_S=2.3e-12 rel_u=2.2e-12 d_zeta=1.5e-12 d_Sigma=1.1e-12
+  N=2 oblique in-plane                   spin y        kappa=  0.4339 rel_S=0.0e+00 rel_u=2.1e-12 d_zeta=0.0e+00
+  N=2 oblique in-plane                   spin generic  kappa=  0.4339 rel_S=1.0e-12 rel_u=6.7e-13 d_zeta=1.0e-12 d_Sigma=1.9e-13
+  N=2 generic                            spin z        kappa=  0.4401 rel_S=1.5e-12 rel_u=1.4e-12 d_zeta=2.1e-12
+  N=2 generic                            spin x        kappa=  0.4401 rel_S=8.1e-13 rel_u=2.0e-12 d_zeta=6.2e-13
+  N=2 generic                            spin y        kappa=  0.4401 rel_S=3.5e-13 rel_u=3.6e-13 d_zeta=1.5e-13
+  N=2 generic                            spin generic  kappa=  0.4401 rel_S=6.0e-13 rel_u=6.3e-13 d_zeta=7.1e-13
+  N=8 at rest                            spin z        kappa=  1.0000 rel_S=5.2e-14 rel_u=4.8e-14 d_zeta=5.0e-14 d_Sigma=1.6e-14
+  N=8 at rest                            spin x        kappa=  1.0000 rel_S=1.1e-14 rel_u=8.5e-14 d_zeta=1.8e-14 d_Sigma=1.8e-14
+  N=8 at rest                            spin y        kappa=  1.0000 rel_S=0.0e+00 rel_u=9.7e-14 d_zeta=0.0e+00
+  N=8 at rest                            spin generic  kappa=  1.0000 rel_S=9.3e-14 rel_u=1.1e-13 d_zeta=9.6e-14 d_Sigma=3.6e-14
+  N=8 co-propagating, gamma=10           spin z        kappa=  0.0501 rel_S=1.1e-12 rel_u=1.1e-12 d_zeta=2.4e-12 d_Sigma=2.3e-12
+  N=8 co-propagating, gamma=10           spin x        kappa=  0.0501 rel_S=5.2e-12 rel_u=1.7e-12 d_zeta=3.6e-12 d_Sigma=3.6e-12
+  N=8 co-propagating, gamma=10           spin y        kappa=  0.0501 rel_S=0.0e+00 rel_u=2.3e-12 d_zeta=0.0e+00
+  N=8 co-propagating, gamma=10           spin generic  kappa=  0.0501 rel_S=3.2e-12 rel_u=1.6e-12 d_zeta=5.1e-12 d_Sigma=5.9e-12
+  N=8 counter-propagating, gamma=10      spin z        kappa= 19.9499 rel_S=3.2e-14 rel_u=3.2e-14 d_zeta=6.2e-14 d_Sigma=1.3e-14
+  N=8 counter-propagating, gamma=10      spin x        kappa= 19.9499 rel_S=1.7e-14 rel_u=3.7e-14 d_zeta=1.8e-14 d_Sigma=1.3e-14
+  N=8 counter-propagating, gamma=10      spin y        kappa= 19.9499 rel_S=0.0e+00 rel_u=3.8e-14 d_zeta=0.0e+00
+  N=8 counter-propagating, gamma=10      spin generic  kappa= 19.9499 rel_S=3.8e-14 rel_u=3.7e-14 d_zeta=5.7e-14 d_Sigma=2.7e-14
+  N=8 transverse in-plane, u_x=0.5       spin z        kappa=  1.1180 rel_S=8.9e-14 rel_u=7.1e-14 d_zeta=9.2e-14 d_Sigma=3.3e-14
+  N=8 transverse in-plane, u_x=0.5       spin x        kappa=  1.1180 rel_S=7.1e-14 rel_u=1.4e-13 d_zeta=7.3e-14 d_Sigma=7.0e-14
+  N=8 transverse in-plane, u_x=0.5       spin y        kappa=  1.1180 rel_S=0.0e+00 rel_u=3.0e-13 d_zeta=0.0e+00
+  N=8 transverse in-plane, u_x=0.5       spin generic  kappa=  1.1180 rel_S=5.8e-13 rel_u=4.8e-13 d_zeta=7.3e-13 d_Sigma=6.8e-13
+  N=8 transverse out-of-plane, u_y=0.5   spin z        kappa=  1.1180 rel_S=5.2e-14 rel_u=4.9e-14 d_zeta=5.3e-14
+  N=8 transverse out-of-plane, u_y=0.5   spin x        kappa=  1.1180 rel_S=2.1e-14 rel_u=8.6e-14 d_zeta=2.4e-14
+  N=8 transverse out-of-plane, u_y=0.5   spin y        kappa=  1.1180 rel_S=2.7e-14 rel_u=5.7e-14 d_zeta=1.5e-14
+  N=8 transverse out-of-plane, u_y=0.5   spin generic  kappa=  1.1180 rel_S=3.9e-14 rel_u=6.5e-14 d_zeta=5.1e-14
+  N=8 oblique in-plane                   spin z        kappa=  0.4339 rel_S=1.0e-12 rel_u=1.1e-12 d_zeta=2.0e-12 d_Sigma=1.0e-12
+  N=8 oblique in-plane                   spin x        kappa=  0.4339 rel_S=1.2e-12 rel_u=1.3e-12 d_zeta=1.0e-12 d_Sigma=7.6e-13
+  N=8 oblique in-plane                   spin y        kappa=  0.4339 rel_S=0.0e+00 rel_u=1.4e-12 d_zeta=0.0e+00
+  N=8 oblique in-plane                   spin generic  kappa=  0.4339 rel_S=1.2e-12 rel_u=7.5e-13 d_zeta=1.4e-12 d_Sigma=2.6e-13
+  N=8 generic                            spin z        kappa=  0.4401 rel_S=1.1e-12 rel_u=1.0e-12 d_zeta=1.6e-12
+  N=8 generic                            spin x        kappa=  0.4401 rel_S=4.5e-13 rel_u=1.1e-12 d_zeta=4.1e-13
+  N=8 generic                            spin y        kappa=  0.4401 rel_S=6.2e-13 rel_u=6.2e-13 d_zeta=2.7e-13
+  N=8 generic                            spin generic  kappa=  0.4401 rel_S=1.3e-12 rel_u=1.2e-12 d_zeta=1.6e-12
+1b. the same grid with the independent light-front integrator (N = 2)
+  at rest                            rel_S=9.3e-14 d_zeta=1.1e-13
+  co-propagating, gamma=10           rel_S=1.4e-12 d_zeta=1.3e-12
+  counter-propagating, gamma=10      rel_S=5.4e-14 d_zeta=7.9e-13
+  transverse in-plane, u_x=0.5       rel_S=6.5e-13 d_zeta=6.6e-13
+  transverse out-of-plane, u_y=0.5   rel_S=6.3e-13 d_zeta=6.6e-13
+  oblique in-plane                   rel_S=8.0e-13 d_zeta=6.0e-13
+  generic                            rel_S=1.2e-12 d_zeta=9.7e-13
+2. inflated anomalies and an initial condition imposed inside the pulse
+  a_e=0.00115965218  at rest            eta_i=0.00 T  rel_S=4.6e-14 d_zeta=4.7e-14
+  a_e=0.00115965218  at rest            eta_i=0.33 T  rel_S=4.2e-14 d_zeta=3.8e-14
+  a_e=0.00115965218  oblique in-plane   eta_i=0.00 T  rel_S=1.0e-12 d_zeta=1.0e-12
+  a_e=0.00115965218  oblique in-plane   eta_i=0.33 T  rel_S=9.6e-13 d_zeta=8.7e-13
+  a_e=0.00115965218  generic            eta_i=0.00 T  rel_S=6.0e-13 d_zeta=7.1e-13
+  a_e=0.00115965218  generic            eta_i=0.33 T  rel_S=1.2e-12 d_zeta=1.4e-12
+  a_e=0.05           at rest            eta_i=0.00 T  rel_S=6.5e-14 d_zeta=6.6e-14
+  a_e=0.05           at rest            eta_i=0.33 T  rel_S=7.5e-14 d_zeta=7.8e-14
+  a_e=0.05           oblique in-plane   eta_i=0.00 T  rel_S=1.7e-12 d_zeta=1.7e-12
+  a_e=0.05           oblique in-plane   eta_i=0.33 T  rel_S=1.0e-12 d_zeta=9.9e-13
+  a_e=0.05           generic            eta_i=0.00 T  rel_S=1.7e-12 d_zeta=2.0e-12
+  a_e=0.05           generic            eta_i=0.33 T  rel_S=1.0e-12 d_zeta=1.1e-12
+  a_e=0.3            at rest            eta_i=0.00 T  rel_S=8.9e-14 d_zeta=9.4e-14
+  a_e=0.3            at rest            eta_i=0.33 T  rel_S=6.8e-14 d_zeta=7.2e-14
+  a_e=0.3            oblique in-plane   eta_i=0.00 T  rel_S=1.3e-12 d_zeta=1.1e-12
+  a_e=0.3            oblique in-plane   eta_i=0.33 T  rel_S=1.3e-12 d_zeta=1.1e-12
+  a_e=0.3            generic            eta_i=0.00 T  rel_S=1.7e-12 d_zeta=1.5e-12
+  a_e=0.3            generic            eta_i=0.33 T  rel_S=1.8e-12 d_zeta=1.6e-12
+3. special case: operator vs the closed form of the article (rest, spin along z)
+  a_e physical      : {'max_abs_S_operator_minus_closed_form': 1.1102230246251565e-16, 'max_abs_Sigma_single_angle_minus_article': 0.0}
+  a_e inflated 0.05 : {'max_abs_S_operator_minus_closed_form': 1.1102230246251565e-16, 'max_abs_Sigma_single_angle_minus_article': 0.0}
+  a_e inflated 0.3  : {'max_abs_S_operator_minus_closed_form': 1.1102230246251565e-16, 'max_abs_Sigma_single_angle_minus_article': 0.0}
+4. single-angle formula applied where it does NOT hold (u_y,i != 0)
+  transverse out-of-plane, u_y=0.5  : error of the single-angle form = 6.027e-02 rad (the full operator is accurate to 6.6e-13)
+  generic                           : error of the single-angle form = 6.317e-02 rad (the full operator is accurate to 2.1e-12)
+6. elliptical polarization: S = Lambda_0 V S_i and kappa independence of the net rotation V(T)
+  at rest                            kappa=  1.0000  |S(T) - V S_i| = 1.2e-15  angle of V = 4.1561738079367e-04 rad  axis.n_R = -0.999996626
+  co-propagating, gamma=10           kappa=  0.0501  |S(T) - V S_i| = 2.9e-13  angle of V = 4.1561738079288e-04 rad  axis.n_R = -0.999996626
+  counter-propagating, gamma=10      kappa= 19.9499  |S(T) - V S_i| = 1.4e-15  angle of V = 4.1561738079367e-04 rad  axis.n_R = -0.999996626
+  transverse in-plane, u_x=0.5       kappa=  1.1180  |S(T) - V S_i| = 5.7e-15  angle of V = 4.1561738079367e-04 rad  axis.n_R = -0.999996626
+  transverse out-of-plane, u_y=0.5   kappa=  1.1180  |S(T) - V S_i| = 2.6e-15  angle of V = 4.1561738079368e-04 rad  axis.n_R = -0.999996626
+  oblique in-plane                   kappa=  0.4339  |S(T) - V S_i| = 9.4e-14  angle of V = 4.1561738079367e-04 rad  axis.n_R = -0.999996626
+  generic                            kappa=  0.4401  |S(T) - V S_i| = 7.9e-14  angle of V = 4.1561738079367e-04 rad  axis.n_R = -0.999996626
+  spread of the rotation angle over the 7 initial momenta: 8.03e-16 rad (relative 1.9e-12); leading holonomy 4.156327e-04 rad
+  (b1, b2, n_R) orthonormal to 9.5e-13 for every initial momentum; (b1 x b2).n_R = +1.000000000000
+5. constraints, initial condition and SUMMARY
+  n_cases: 81
+  max_rel_S: 5.228752372395905e-12
+  max_rel_u: 2.2597403201057884e-12
+  max_d_zeta_rad: 5.134834299228515e-12
+  max_d_Sigma_rad: 5.8548721426632255e-12
+  max_d_zeta_single_angle_rad: 5.1414433316859044e-12
+  max_abs_zeta_y_change_in_plane: 0.0
+  max_formula_abs_S_dot_u: 2.1032064978498966e-12
+  max_formula_abs_SS_plus_1: 3.0411229090532288e-12
+  max_net_rotation_after_pulse_started_before_pulse_rad: 4.211794971385005e-12
+  n_cases_started_before_pulse: 72
+  n_cases_started_inside_pulse: 9
+  max_d_zeta_started_inside_pulse_rad: 1.6300734843013337e-12
+  min_net_rotation_started_inside_pulse_rad: 0.04853668737363951
+  max_net_rotation_started_inside_pulse_rad: 0.08568394772589377
+  note_started_inside_pulse: runs with eta_i > 0 start inside the pulse (Delta A != 0 at the end); their final rotation is nonzero and is compared with the transfer operator at the corresponding increment, not with zero
+  initial_condition_U_minus_identity: 0.0
+wrote data/results/general_initial_conditions.json

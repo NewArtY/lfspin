@@ -1,0 +1,33 @@
+Sigma_unwrap reaches pi (half-turn) at |a_x| = 58.719479; below that the two definitions coincide
+  check: max |arccos(zeta.zeta_i) - Sigma_unwrap| for |a| < 58.719: 9.9e-13 rad
+N = 2: b+ = 1.000000, b- = 0.869619; half-turn first reached at a0 = 58.719
+    a0      Sigma_max(b+) [deg]  D_unwrap [deg]   D_sep [deg]
+     0.10       5.7315           0.74626        0.74626
+     0.42      23.7475           3.02458        3.02458
+     1.00      53.1965           6.13904        6.13904
+     2.00      90.1329           7.99564        7.99564
+     5.00     136.7294           5.84267        5.84267
+    10.00     158.0446           3.37075        3.37075
+    30.00     174.3651           1.39940        1.39940
+    58.00     179.9038           1.09407        1.09407
+    60.00     180.1683           1.09173        0.92344   <- beyond a half-turn
+    62.87     180.5332           1.09054        0.55738   <- beyond a half-turn
+    63.00     180.5493           1.09054        0.54123   <- beyond a half-turn
+   100.00     184.3528           1.20975        0.00000   <- beyond a half-turn
+   300.00     199.1690           2.71341        0.00000   <- beyond a half-turn
+N = 8: b+ = 1.000000, b- = 0.990467; half-turn first reached at a0 = 58.719
+    a0      Sigma_max(b+) [deg]  D_unwrap [deg]   D_sep [deg]
+     0.10       5.7315           0.05455        0.05455
+     0.42      23.7475           0.22007        0.22007
+     1.00      53.1965           0.43842        0.43842
+     2.00      90.1329           0.55007        0.55007
+     5.00     136.7294           0.38297        0.38297
+    10.00     158.0446           0.21835        0.21835
+    30.00     174.3651           0.09220        0.09220
+    58.00     179.9038           0.07472        0.07472
+    60.00     180.1683           0.07473        0.00000   <- beyond a half-turn
+    62.87     180.5332           0.07487        0.00000   <- beyond a half-turn
+    63.00     180.5493           0.07488        0.00000   <- beyond a half-turn
+   100.00     184.3528           0.08539        0.00000   <- beyond a half-turn
+   300.00     199.1690           0.19737        0.00000   <- beyond a half-turn
+wrote data/results/unwrapped_vs_principal.json

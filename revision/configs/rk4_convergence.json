@@ -1,0 +1,16 @@
+{
+ "_comment": "Convergence orders of the fixed-step Runge-Kutta schemes (task item C1). The surfing-electron case is that of the article's convergence study.",
+ "a0": 0.42,
+ "N": 2,
+ "phi": 0.7,
+ "gamma0": 10.0,
+ "steps": [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192],
+ "controls": {
+  "intermediate_endpoints_fraction_of_T": [0.5, 0.7],
+  "non_integer_N": 2.5,
+  "other_cep": [0.0, 1.5707963267948966],
+  "inflated_anomalies": [0.05, 0.3],
+  "other_N": [3]
+ },
+ "fit_range_error": [1e-11, 1e-3]
+}

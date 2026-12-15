@@ -1,0 +1,106 @@
+{
+ "config": {
+  "a0": 0.42,
+  "N": 2,
+  "phi": 0.7
+ },
+ "evaluation": {
+  "n_grid": 2000,
+  "max_err_gamma": 0.00047310680253853654,
+  "rms_err_gamma": 9.821503076887273e-05,
+  "max_err_u": 0.0004676671817904557,
+  "max_err_u_per_component": [
+   0.0004676671817904557,
+   4.985651873646988e-06,
+   0.0001317955333296414
+  ],
+  "max_err_orbital": 0.00047310680253853654,
+  "max_err_S": 3.89862359902321e-05,
+  "rms_err_S": 1.4026306295174742e-05,
+  "max_err_S_per_component": [
+   3.567168214923036e-05,
+   3.89862359902321e-05,
+   1.4447047906627347e-05,
+   1.730535643129638e-05
+  ],
+  "max_err_S_vs_closed_form": 3.898623598716511e-05,
+  "ref_vs_closed_form": 4.1984471454981076e-13,
+  "max_err_zeta": 4.2350445620377464e-05,
+  "max_err_Sigma_rad": 3.6630553120614584e-05,
+  "max_err_Sigma_deg": 0.002098776095040983,
+  "max_abs_zeta_norm_minus_1": 1.7055121836029308e-05,
+  "max_abs_uu_minus_1": 0.0009475305824315772,
+  "rms_uu_minus_1": 0.00017823309317308738,
+  "max_abs_SS_plus_1": 3.416490028285146e-05,
+  "rms_SS_plus_1": 7.96796797304077e-06,
+  "max_abs_S_dot_u": 2.170277277149964e-05,
+  "rms_S_dot_u": 7.850189168184798e-06,
+  "grid1200_orb_mse": 8.452177908780029e-08,
+  "grid1200_spin_mse": 9.868317801937846e-09,
+  "grid1200_uu_mse": 3.1763053709517133e-08,
+  "grid1200_SS_mse": 6.346708203058703e-11,
+  "end_of_pulse": {
+   "gamma_minus_1": 9.968301122298406e-05,
+   "max_abs_u": 0.0004649999137527547,
+   "Sigma_rad": -9.538524800576222e-06,
+   "max_err_S": 2.7433255892440538e-05
+  }
+ },
+ "stored_figures": {
+  "max_err_gamma": 0.00047310680253853654,
+  "max_err_S": 3.898623598959372e-05,
+  "max_abs_uu_minus_1": 0.0009475305824315772,
+  "max_abs_SS_plus_1": 3.416490028262942e-05,
+  "max_abs_S_dot_u": 2.17027727715957e-05
+ },
+ "largest_relative_difference_to_stored": 1.637445734559151e-11,
+ "reproduced": true,
+ "training_time_s": {
+  "adam": 3853.2708621025085,
+  "lbfgs": 1386.6020600795746,
+  "threads": 8
+ },
+ "deposit_training_times_s": {
+  "main": {
+   "adam": 3853.2708621025085,
+   "lbfgs": 1386.6020600795746,
+   "threads": 8,
+   "total_min": 87.33121536970138,
+   "n_params": 69384
+  },
+  "ablation": {
+   "adam": 3990.6070578098297,
+   "lbfgs": 476.5837092399597,
+   "threads": 6,
+   "total_min": 74.45317945082982,
+   "n_params": 67336
+  },
+  "baseline": {
+   "adam": 1048.00634932518,
+   "lbfgs": 3.5762786865234375e-06,
+   "threads": 4,
+   "total_min": 17.466772548357646,
+   "n_params": 13128
+  },
+  "elliptical": {
+   "adam": 4601.440496921539,
+   "lbfgs": 512.0857787132263,
+   "threads": 6,
+   "total_min": 85.22543792724609,
+   "n_params": 69384
+  }
+ },
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:03:55+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

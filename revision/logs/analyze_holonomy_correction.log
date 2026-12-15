@@ -1,0 +1,98 @@
+1. reproduce the deposited arbitrary-precision value (full BMT system, mpmath odefun)
+  deposit        env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.56 s]
+     dps=20: rho_az = -2.1621751711188622e-08  deposit -2.1621751711206718e-08  |diff| = 1.8e-20;  rotation rel. diff 2.1e-20
+  deposit        env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.69 s]
+     dps=30: rho_az = -2.1621751711193486e-08  deposit -2.1621751711193486e-08  |diff| = 0.0e+00;  rotation rel. diff 1.6e-20
+  deposit        env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [1.14 s]
+     dps=40: rho_az = -2.1621751711193486e-08  deposit -2.1621751711193486e-08  |diff| = 0.0e+00;  rotation rel. diff 1.6e-20
+2. circular polarization: pulse length and CEP
+  circular_N     env=sin2         d=1     N= 1 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458296 (pred 0.0911458333)  K_op 0.0477430545 (pred 0.0477430556)  [0.37 s]
+  circular_N     env=sin2         d=1     N= 1 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458326 (pred 0.0911458333)  K_op 0.0477430545 (pred 0.0477430556)  [0.38 s]
+  circular_N     env=sin2         d=1     N= 1 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458296 (pred 0.0911458333)  K_op 0.0477430545 (pred 0.0477430556)  [0.38 s]
+  circular_N     env=sin2         d=1     N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458277 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.66 s]
+  circular_N     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.68 s]
+  circular_N     env=sin2         d=1     N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458277 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.67 s]
+  circular_N     env=sin2         d=1     N= 3 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458283 (pred 0.0911458333)  K_op 0.0909529273 (pred 0.0909529321)  [0.99 s]
+  circular_N     env=sin2         d=1     N= 3 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458284 (pred 0.0911458333)  K_op 0.0909529273 (pred 0.0909529321)  [1.01 s]
+  circular_N     env=sin2         d=1     N= 3 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458283 (pred 0.0911458333)  K_op 0.0909529273 (pred 0.0909529321)  [1.08 s]
+  circular_N     env=sin2         d=1     N= 4 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.49 s]
+  circular_N     env=sin2         d=1     N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.48 s]
+  circular_N     env=sin2         d=1     N= 4 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.96 s]
+  circular_N     env=sin2         d=1     N= 8 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458288 (pred 0.0911458333)  K_op 0.0911458288 (pred 0.0911458333)  [2.89 s]
+  circular_N     env=sin2         d=1     N= 8 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458288 (pred 0.0911458333)  K_op 0.0911458288 (pred 0.0911458333)  [3.07 s]
+  circular_N     env=sin2         d=1     N= 8 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458288 (pred 0.0911458333)  K_op 0.0911458288 (pred 0.0911458333)  [3.29 s]
+  circular_N     env=sin2         d=1     N=16 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [5.83 s]
+  circular_N     env=sin2         d=1     N=16 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [6.12 s]
+  circular_N     env=sin2         d=1     N=16 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [6.07 s]
+3. ellipticity
+  ellipticity    env=sin2         d=0.25  N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0922947285 (pred 0.0922947304)  K_op 0.0792228338 (pred 0.0792228350)  [0.89 s]
+  ellipticity    env=sin2         d=0.25  N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0913411065 (pred 0.0913411081)  K_op 0.0833551971 (pred 0.0833551983)  [1.24 s]
+  ellipticity    env=sin2         d=0.25  N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0899969345 (pred 0.0899969363)  K_op 0.0891799415 (pred 0.0891799428)  [0.8 s]
+  ellipticity    env=sin2         d=0.5   N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0919270794 (pred 0.0919270833)  K_op 0.0808159697 (pred 0.0808159722)  [0.82 s]
+  ellipticity    env=sin2         d=0.5   N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0912786169 (pred 0.0912786202)  K_op 0.0836259767 (pred 0.0836259793)  [0.87 s]
+  ellipticity    env=sin2         d=0.5   N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0903645795 (pred 0.0903645833)  K_op 0.0875868029 (pred 0.0875868056)  [0.81 s]
+  ellipticity    env=sin2         d=0.75  N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0915104114 (pred 0.0915104167)  K_op 0.0826215244 (pred 0.0826215278)  [0.98 s]
+  ellipticity    env=sin2         d=0.75  N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0912077961 (pred 0.0912078005)  K_op 0.0839328610 (pred 0.0839328644)  [0.76 s]
+  ellipticity    env=sin2         d=0.75  N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0907812448 (pred 0.0907812500)  K_op 0.0857812466 (pred 0.0857812500)  [0.7 s]
+  ellipticity    env=sin2         d=1     N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458277 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.73 s]
+  ellipticity    env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.74 s]
+  ellipticity    env=sin2         d=1     N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458277 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.71 s]
+  ellipticity    env=sin2         d=0.25  N= 4 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458317 (pred 0.0911458333)  K_op 0.0911458317 (pred 0.0911458333)  [1.32 s]
+  ellipticity    env=sin2         d=0.25  N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458317 (pred 0.0911458333)  K_op 0.0911458317 (pred 0.0911458333)  [1.34 s]
+  ellipticity    env=sin2         d=0.25  N= 4 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458317 (pred 0.0911458333)  K_op 0.0911458317 (pred 0.0911458333)  [1.34 s]
+  ellipticity    env=sin2         d=0.5   N= 4 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458301 (pred 0.0911458333)  K_op 0.0911458301 (pred 0.0911458333)  [1.29 s]
+  ellipticity    env=sin2         d=0.5   N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458301 (pred 0.0911458333)  K_op 0.0911458301 (pred 0.0911458333)  [1.44 s]
+  ellipticity    env=sin2         d=0.5   N= 4 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458301 (pred 0.0911458333)  K_op 0.0911458301 (pred 0.0911458333)  [1.35 s]
+  ellipticity    env=sin2         d=0.75  N= 4 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [1.29 s]
+  ellipticity    env=sin2         d=0.75  N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [1.32 s]
+  ellipticity    env=sin2         d=0.75  N= 4 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458289 (pred 0.0911458333)  K_op 0.0911458289 (pred 0.0911458333)  [1.32 s]
+  ellipticity    env=sin2         d=1     N= 4 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.27 s]
+  ellipticity    env=sin2         d=1     N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.3 s]
+  ellipticity    env=sin2         d=1     N= 4 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0911458286 (pred 0.0911458333)  [1.33 s]
+4. envelope shape (K is not universal)
+  envelope       env=sin4         d=1     N= 4 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0897739906 (pred 0.0897739955)  K_op 0.0893881490 (pred 0.0893881537)  [1.62 s]
+  envelope       env=sin4         d=0.5   N= 8 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0897739924 (pred 0.0897739955)  K_op 0.0897739924 (pred 0.0897739955)  [3.29 s]
+  envelope       env=['flat', 2]  d=1     N= 8 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.1157670388 (pred 0.1157670455)  K_op 0.1157670388 (pred 0.1157670455)  [2.39 s]
+  envelope       env=['flat', 2]  d=0.5   N= 8 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.1157670408 (pred 0.1157670455)  K_op 0.1157670408 (pred 0.1157670455)  [2.41 s]
+  envelope       env=['flat', 1]  d=1     N= 6 phi=0.3            a0=0.42  a_e=0.00115965218  K_az 0.1196545982 (pred 0.1196546053)  K_op 0.1194814681 (pred 0.1194814751)  [1.71 s]
+5a. scaling in a0 (physical anomaly)
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=0.05  a_e=0.00115965218  K_az 0.0911458333 (pred 0.0911458333)  K_op 0.0842013888 (pred 0.0842013889)  [0.68 s]
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=0.1   a_e=0.00115965218  K_az 0.0911458331 (pred 0.0911458333)  K_op 0.0842013887 (pred 0.0842013889)  [0.68 s]
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=0.2   a_e=0.00115965218  K_az 0.0911458323 (pred 0.0911458333)  K_op 0.0842013881 (pred 0.0842013889)  [0.68 s]
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.72 s]
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=0.8   a_e=0.00115965218  K_az 0.0911458163 (pred 0.0911458333)  K_op 0.0842013756 (pred 0.0842013889)  [0.71 s]
+  scaling_a0     env=sin2         d=1     N= 2 phi=0.7            a0=1.2   a_e=0.00115965218  K_az 0.0911457950 (pred 0.0911458333)  K_op 0.0842013590 (pred 0.0842013889)  [0.72 s]
+5b. scaling in the anomaly
+  scaling_ae     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.7 s]
+  scaling_ae     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.005          K_az 0.0911457461 (pred 0.0911458333)  K_op 0.0842013208 (pred 0.0842013889)  [0.71 s]
+  scaling_ae     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.01           K_az 0.0911454844 (pred 0.0911458333)  K_op 0.0842011166 (pred 0.0842013889)  [0.71 s]
+  scaling_ae     env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.05           K_az 0.0911371105 (pred 0.0911458333)  K_op 0.0841945822 (pred 0.0842013889)  [0.73 s]
+6. CEP dependence of the net rotation at O(a_e^4) (N = 2, elliptical)
+  cep            env=sin2         d=0.5   N= 2 phi=0.0            a0=0.42  a_e=0.00115965218  K_az 0.0919270794 (pred 0.0919270833)  K_op 0.0808159697 (pred 0.0808159722)  [0.71 s]
+  cep            env=sin2         d=0.5   N= 2 phi=0.785398163397 a0=0.42  a_e=0.00115965218  K_az 0.0911458301 (pred 0.0911458333)  K_op 0.0842013863 (pred 0.0842013889)  [0.72 s]
+  cep            env=sin2         d=0.5   N= 2 phi=1.57079632679  a0=0.42  a_e=0.00115965218  K_az 0.0903645795 (pred 0.0903645833)  K_op 0.0875868029 (pred 0.0875868056)  [0.72 s]
+  cep            env=sin2         d=0.5   N= 2 phi=2.35619449019  a0=0.42  a_e=0.00115965218  K_az 0.0911458288 (pred 0.0911458333)  K_op 0.0842013863 (pred 0.0842013889)  [0.73 s]
+  cep            env=sin2         d=0.5   N= 2 phi=3.14159265359  a0=0.42  a_e=0.00115965218  K_az 0.0919270794 (pred 0.0919270833)  K_op 0.0808159697 (pred 0.0808159722)  [0.72 s]
+  cep            env=sin2         d=0.5   N= 2 phi=3.92699081699  a0=0.42  a_e=0.00115965218  K_az 0.0911458301 (pred 0.0911458333)  K_op 0.0842013863 (pred 0.0842013889)  [0.73 s]
+  cep            env=sin2         d=0.5   N= 2 phi=4.71238898038  a0=0.42  a_e=0.00115965218  K_az 0.0903645795 (pred 0.0903645833)  K_op 0.0875868029 (pred 0.0875868056)  [0.72 s]
+  cep            env=sin2         d=0.5   N= 2 phi=5.49778714378  a0=0.42  a_e=0.00115965218  K_az 0.0911458288 (pred 0.0911458333)  K_op 0.0842013863 (pred 0.0842013889)  [0.73 s]
+     azimuth: peak-to-peak over CEP 8.2870e-17 rad (predicted 8.2870e-17); relative to the holonomy 3.707e-10
+7. sensitivity to the step of the Taylor integrator
+  step           env=sin2         d=0.5   N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0912786169 (pred 0.0912786202)  K_op 0.0836259767 (pred 0.0836259793)  [0.73 s]
+  step           env=sin2         d=0.5   N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0912786169 (pred 0.0912786202)  K_op 0.0836259767 (pred 0.0836259793)  [0.84 s]
+  step           env=sin2         d=0.5   N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0912786169 (pred 0.0912786202)  K_op 0.0836259767 (pred 0.0836259793)  [1.17 s]
+8. independent integrator: mpmath.odefun on the same equation (pointwise field only)
+     {'envelope': 'sin4', 'N': 4, 'delta': '1', 'phi': '0.7'}: relative difference of the azimuth 2.72e-26, max |dq| 1.87e-30  [25.2 s]
+     {'envelope': 'sin2', 'N': 2, 'delta': '0.5', 'phi': '0.7'}: relative difference of the azimuth 1.66e-25, max |dq| 1.48e-30  [9.5 s]
+
+SUMMARY
+  n_cases: 71
+  max_abs_K_az_minus_prediction_physical_anomaly: 3.8305462746190955e-08
+  max_abs_K_op_minus_prediction_physical_anomaly: 2.9892451042234924e-08
+  max_abs_closed_form_minus_quadrature: 0.0
+  K_az_range_over_all_cases: [0.08977399064890909, 0.11965459821510319]
+  K_op_range_over_all_cases: [0.047743054502710644, 0.11948146807052418]
+  next_order_coeff_az_circular_N2: [-0.019780753074801375, -0.019780753051953755, -0.019780752958769725, -0.019780752534965435, -0.01978075109452287, -0.019780748608861542]
+  max_quaternion_norm_defect: 1.809457589959748e-25
+  max |rho_az - deposited value| over the 11 cases that the deposit contains: 1.81e-20
+wrote data\results\holonomy_correction.json and data/results/holonomy_correction_table.csv

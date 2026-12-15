@@ -1,0 +1,44 @@
+epsilon_L = hbar omega_L / m_e c^2 = 3.032888e-06   (lambda_L = 800.0 nm)
+E_ref / E_S = a0 epsilon_L = 1.273813e-06
+
+linear, N=2: max over phase and CEP of |a'|/a0 = 1.000000000000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.906025
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = +0.00e+00
+   chi_max [electron initially at rest        ] = 1.2738e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 6.3851e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.5412e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+linear, N=8: max over phase and CEP of |a'|/a0 = 1.000000000000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.990686
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = +0.00e+00
+   chi_max [electron initially at rest        ] = 1.2738e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 6.3851e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.5412e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+elliptical delta=0.5, N=2: max over phase and CEP of |a'|/a0 = 0.894427191000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.812481
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -1.06e-01
+   chi_max [electron initially at rest        ] = 1.1393e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 5.7110e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.2730e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+elliptical delta=0.5, N=8: max over phase and CEP of |a'|/a0 = 0.894427191000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.886117
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -1.06e-01
+   chi_max [electron initially at rest        ] = 1.1393e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 5.7110e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.2730e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+circular, N=2: max over phase and CEP of |a'|/a0 = 0.707106781187  (at phi0 = 0.008727 rad, eta/T = 0.5000); min over CEP = 0.707107
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -2.93e-01
+   chi_max [electron initially at rest        ] = 9.0072e-07   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 4.5149e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 1.7969e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+circular, N=8: max over phase and CEP of |a'|/a0 = 0.707106781187  (at phi0 = 0.008727 rad, eta/T = 0.5000); min over CEP = 0.707107
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -2.93e-01
+   chi_max [electron initially at rest        ] = 9.0072e-07   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 4.5149e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 1.7969e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+max_eta [f^2 + f'^2] for the cos^2 envelope (bound on |a_x'|^2/a0^2 for any CEP): {1: 1.0, 2: 1.0, 3: 1.0, 8: 1.0}
+field invariants of the plane-wave model (normalized units): {'linear': {'max_abs_E2_minus_B2': 0.0, 'max_abs_E_dot_B': 0.0, 'max_E2': 0.16605696625580585}, 'elliptical delta=0.5': {'max_abs_E2_minus_B2': 2.7755575615628914e-17, 'max_abs_E_dot_B': 0.0, 'max_E2': 0.13305428777641354}}
+
+SUMMARY {'chi_max_rest_linear': 1.2738128735746663e-06, 'chi_max_surfing_linear': np.float64(6.385067143190195e-08), 'chi_max_counter_linear': np.float64(2.5412406800061427e-05), 'linear_max_exceeds_a0_by': 0.0}
+wrote data\results\quantum_parameters.json

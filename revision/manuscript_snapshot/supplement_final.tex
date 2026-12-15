@@ -1,0 +1,2290 @@
+\pdfoutput=1
+\documentclass[aps,pra,reprint,onecolumn,amsmath,amssymb,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{color}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{\providecommand{\orcidlink}[1]{}}
+
+\newcommand{\ud}{\mathrm{d}}
+\newcommand{\Sv}{\bm{S}}
+\newcommand{\uv}{\bm{u}}
+\newcommand{\CEP}{\varphi_{0}}
+\newcommand{\Ekin}{E_{\mathrm{kin}}}
+\newcommand{\epsL}{\varepsilon_{L}}
+\newcommand{\Kaz}{K_{\mathrm{az}}}
+\newcommand{\Kop}{K_{\mathrm{op}}}
+% References to numbered objects of the article: \Meq{label}{number}, \Msec{label}{number},
+% \Mfig{label}{number}, \Mtab{label}{number}.  The numbers are typed by hand and checked
+% against main.aux by scripts/check_manuscript_numbers.py.
+\newcommand{\Meq}[2]{Eq.~(#2)}
+\newcommand{\Meqs}[2]{Eqs.~(#2)}
+\newcommand{\Msec}[2]{Sec.~#2}
+\newcommand{\Mfig}[2]{Fig.~#2}
+\newcommand{\Mtab}[2]{Table~#2}
+% file and script names, typeset in typewriter type and allowed to break at / . and _
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_}\makeatother
+
+\graphicspath{{figs/}}
+
+% --- APS convention: prefix equations, figures, tables with "S" ---
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\title{Supplemental Material for: Rapidity-Coupled Spin Dynamics in Pulsed
+Laser Fields: Exact Light-Front Solutions, Numerical Benchmarks, and
+Physics-Informed Neural Networks}
+
+\author{N.~S. Akintsov\,\orcidlink{0000-0002-1040-1292}}
+\email[Corresponding author: ]{akintsov777@ntu.edu.cn}
+\affiliation{School of Artificial Intelligence and Computer Science,
+Nantong University, Nantong 226019, China}
+
+\author{A.~P. Nevecheria\,\orcidlink{0000-0001-6736-4691}}
+\email{artiom.nevecherya@gmail.com}
+\affiliation{Department of Mathematical and Computer Methods,
+Kuban State University, Krasnodar 350040, Russia}
+
+\author{S.~N. Andreev\,\orcidlink{0000-0003-3588-2894}}
+\email{andreev.sn@mipt.ru}
+\affiliation{Department of Radiophotonics, Research Center for
+Telecommunications, Moscow Institute of Physics and Technology, National
+Research University, Dolgoprudny 141701, Russia}
+
+\author{Qing-Hua Qin\,\orcidlink{0000-0003-0948-784X}}
+\email{qinghua.qin@smbu.edu.cn}
+\affiliation{Institute of Advanced Interdisciplinary Technology,
+Shenzhen MSU-BIT University, Shenzhen 518172, China}
+
+\date{\today}
+
+\maketitle
+
+This Supplemental Material extends the article rather than repeating it. It
+gives the dimensionless variables and the conversion of every quantity to
+physical units (Sec.~\ref{sec:units}); the explicit algebra of the null
+rotation, the derivation of the closed-form spin solution and of the transfer
+operator for general initial momentum and spin, with their validation
+(Sec.~\ref{sec:algebra}); the parameter grids, tolerances and validation data
+of the scans (Sec.~\ref{sec:grids}); the dependence of the
+carrier-envelope-phase (CEP) spread on amplitude and pulse length
+(Sec.~\ref{sec:spread_supp}); the derivation and the tests of the
+higher-order correction to the holonomy (Sec.~\ref{sec:holonomy_supp}); the
+quantum parameter, the radiation-reaction estimate and the statement on pair
+production (Sec.~\ref{sec:validity_supp}); the comparison with a focused pulse
+(Sec.~\ref{sec:focus_supp}); the observed convergence orders of the
+Runge--Kutta schemes (Sec.~\ref{sec:rk4_supp}); the training trace, the
+hyperparameters and the invariant-penalty ablation of the neural solver
+(Sec.~\ref{sec:training_details}); and the reproducibility record
+(Sec.~\ref{sec:repro}). Equations, figures and tables of the article are cited
+by their numbers there; those of this document carry the prefix S.
+
+\section{Dimensionless variables and restoration of physical units}
+\label{sec:units}
+
+\subsection{Definitions}
+
+Quantities in SI units carry the subscript ``ph''. With $\omega_{L}$ the
+carrier angular frequency, the dimensionless variables of the article are
+\begin{equation}
+t=\omega_{L}t_{\mathrm{ph}},\qquad
+\bm{r}=\frac{\omega_{L}\bm{r}_{\mathrm{ph}}}{c},\qquad
+\tau=\omega_{L}\tau_{\mathrm{ph}},\qquad
+\eta=\omega_{L}\Big(t_{\mathrm{ph}}-\frac{z_{\mathrm{ph}}}{c}\Big)=t-z ,
+\label{eq:S_units_time}
+\end{equation}
+\begin{equation}
+\bm{a}=\frac{|e|\bm{A}_{\mathrm{ph}}}{m_{e}c},\qquad
+\bm{E}=\frac{|e|\bm{E}_{\mathrm{ph}}}{m_{e}c\,\omega_{L}},\qquad
+\bm{B}=\frac{|e|\bm{B}_{\mathrm{ph}}}{m_{e}\omega_{L}},\qquad
+u^{\mu}=\frac{p^{\mu}_{\mathrm{ph}}}{m_{e}c} .
+\label{eq:S_units_field}
+\end{equation}
+The subscript is dropped for the dimensionless quantities; no bars are used.
+In these variables the carrier has unit angular frequency. The article keeps
+the symbol $\omega$ in its formulas; it equals $1$ in the variables above, and
+every number reported was computed with $\omega=1$. The unit carrier frequency
+is thus the consequence of measuring time in units of $\omega_{L}^{-1}$. It
+does not imply $\hbar\omega_{L}=m_{e}c^{2}$. The ratio
+$\epsL=\hbar\omega_{L}/(m_{e}c^{2})$ does not occur in the classical
+equations; it enters only when a result is converted to physical units or when
+quantum effects are assessed (Sec.~\ref{sec:validity_supp}).
+
+\subsection{Normalization of the equations of motion}
+
+In SI units, with $u^{\mu}$ the four-velocity divided by $c$ and the field
+tensor $F^{\mu\nu}_{\mathrm{ph}}$ normalized so that
+$F^{i0}_{\mathrm{ph}}=E^{i}_{\mathrm{ph}}/c$ and
+$F^{ij}_{\mathrm{ph}}=-\epsilon^{ijk}B_{\mathrm{ph},k}$, the Lorentz and
+Bargmann--Michel--Telegdi (BMT) equations are
+\begin{equation}
+\frac{\ud u^{\mu}}{\ud\tau_{\mathrm{ph}}}=\frac{q}{m_{e}}F^{\mu\nu}_{\mathrm{ph}}u_{\nu},\qquad
+\frac{\ud S^{\mu}}{\ud\tau_{\mathrm{ph}}}=\frac{q}{m_{e}}\Big[\frac{g}{2}F^{\mu\nu}_{\mathrm{ph}}S_{\nu}
++\Big(\frac{g}{2}-1\Big)u^{\mu}\big(S_{\lambda}F^{\lambda\nu}_{\mathrm{ph}}u_{\nu}\big)\Big] .
+\label{eq:S_SI}
+\end{equation}
+The combination $(q/m_{e})F_{\mathrm{ph}}$ has the dimension of a frequency.
+Dividing by $\omega_{L}$ and writing
+$F^{\mu\nu}=|e|F^{\mu\nu}_{\mathrm{ph}}/(m_{e}\omega_{L})$, whose components are
+the dimensionless $\bm{E}$ and $\bm{B}$ of Eq.~(\ref{eq:S_units_field}), gives
+the equations used in the article, \Meq{eq:bmt}{12} and its orbital
+counterpart, with $q/m\to q/|e|=-1$ and $\tau$ the dimensionless proper time.
+For the plane wave $\bm{E}_{\perp}=-\omega\,\ud\bm{a}_{\perp}/\ud\eta$ and
+$\bm{B}=\hat{\bm z}\times\bm{E}$. The conversion between derivatives with
+respect to proper time and to phase is
+\begin{equation}
+\frac{\ud\eta}{\ud\tau}=\omega\kappa\quad(\omega=1),\qquad
+\frac{\ud\eta}{\ud\tau_{\mathrm{ph}}}=\omega_{L}\kappa,\qquad
+\frac{\ud\eta}{\ud t}=\frac{\omega\kappa}{\gamma},\qquad
+\kappa=\gamma-u_{z} ,
+\label{eq:S_conversion}
+\end{equation}
+with $\kappa$ dimensionless in both systems. A phase interval $\Delta\eta$ is
+therefore the retarded-time interval $\Delta\eta/\omega_{L}$ at a fixed point
+in space, but it is not the laboratory time elapsed along the trajectory of a
+moving electron, which is $\int(\gamma/\kappa)\,\ud\eta/\omega_{L}$.
+
+\subsection{Dimensional parameters of the pulses studied}
+
+Table~\ref{tab:units} lists the dimensional values for an illustrative carrier
+wavelength of 800~nm and the amplitude $a_{0}=0.42$ used in the article. They
+are an interpretation of the dimensionless results, not parameters of an
+experiment performed by the authors. All entries are computed by
+\code{scripts/check_units.py} of the reproducibility package from the CODATA
+constants distributed with \texttt{scipy} and, for the energy ranges, from the
+unrounded data of the deposited scans. Five distinctions should be kept in mind
+when reading the table. (i) $I_{\mathrm{ref}}=\epsilon_{0}cE_{\mathrm{ref}}^{2}/2$
+is the cycle-averaged intensity of a linearly polarized plane wave of field
+amplitude $E_{\mathrm{ref}}$; it is a reference scale, not the CEP-dependent
+peak intensity of a few-cycle pulse. (ii) The electric field is
+$-\ud a_{x}/\ud\eta$ and includes the derivative of the envelope; its largest
+value over the pulse depends on the CEP and is listed separately. (iii) The
+pulse support $N\lambda_{L}/c$ is the full length of the $\cos^{2}$ envelope
+and is not a full width at half maximum. The two widths listed below refer to
+the vector-potential envelope $\mathcal{E}$ and to the squared vector-potential
+envelope $\mathcal{E}^{2}$, not to the CEP-dependent instantaneous intensity
+profile derived from $|a_{x}'|^{2}$; no intensity FWHM is used.
+(iv) Retarded-time intervals are not
+laboratory times along the trajectory, see Eq.~(\ref{eq:S_conversion}); the
+crossing times are listed explicitly. (v) The kinetic energies are transient:
+after the ideal plane-wave pulse the electron initially at rest is at rest
+again.
+
+\begin{table}[!ht]
+\caption{Dimensional interpretation of the parameters of the article for an
+illustrative carrier wavelength $\lambda_{L}=800$~nm and $a_{0}=0.42$. Ranges
+are over the carrier-envelope phase. The quiver amplitude is the largest
+transverse excursion of an electron initially at rest (the larger of the values
+at $\CEP=0$ and $\pi/2$).}
+\label{tab:units}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Quantity & Expression & Value \\
+\hline
+Carrier angular frequency & $\omega_{L}=2\pi c/\lambda_{L}$ & $2.3546\times10^{15}\ \mathrm{rad\,s^{-1}}$ \\
+Optical period & $2\pi/\omega_{L}$ & $2.6685$~fs \\
+Unit of time, of length & $\omega_{L}^{-1}$, $c/\omega_{L}$ & $0.42471$~fs, $127.32$~nm \\
+Photon energy & $\hbar\omega_{L}$ & $1.5498$~eV \\
+Quantum scale & $\epsL=\hbar\omega_{L}/m_{e}c^{2}$ & $3.0329\times10^{-6}$ \\
+Field for $a=1$ & $m_{e}c\,\omega_{L}/|e|$, $m_{e}\omega_{L}/|e|$ & $4.0134\times10^{12}\ \mathrm{V\,m^{-1}}$, $1.3387\times10^{4}$~T \\
+Reference field & $E_{\mathrm{ref}}=a_{0}m_{e}c\,\omega_{L}/|e|$ & $1.6856\times10^{12}\ \mathrm{V\,m^{-1}}$ \\
+Reference magnetic field & $B_{\mathrm{ref}}=E_{\mathrm{ref}}/c$ & $5.6226\times10^{3}$~T \\
+Reference intensity & $I_{\mathrm{ref}}=\epsilon_{0}cE_{\mathrm{ref}}^{2}/2$ & $3.7710\times10^{17}\ \mathrm{W\,cm^{-2}}$ \\
+Critical field & $E_{S}=m_{e}^{2}c^{3}/(|e|\hbar)$ & $1.3233\times10^{18}\ \mathrm{V\,m^{-1}}$ \\
+Field ratio & $E_{\mathrm{ref}}/E_{S}=a_{0}\epsL$ & $1.2738\times10^{-6}$ \\
+Radiation-reaction constant & $\sigma=\tfrac23\alpha\epsL$ & $1.4755\times10^{-8}$ \\
+\hline
+\multicolumn{3}{l}{Electron initially at rest, $N=2$ \ / \ $N=8$} \\
+Pulse support & $N\lambda_{L}/c$ & $5.337$~fs \ / \ $21.348$~fs \\
+Pulse length & $N\lambda_{L}$ & $1.6\ \mu$m \ / \ $6.4\ \mu$m \\
+FWHM of the envelope $\mathcal{E}$ & $N/2$ periods & $2.669$~fs \ / \ $10.674$~fs \\
+FWHM of $\mathcal{E}^{2}$ (squared envelope, not intensity) & $0.3641\,N$ periods & $1.943$~fs \ / \ $7.772$~fs \\
+Peak electric field & $\max_{\eta}|a_{x}'|\,E_{\mathrm{ref}}/a_{0}$ & $(0.9060$--$1.0000)\,E_{\mathrm{ref}}$ \ / \ $(0.9907$--$1.0000)\,E_{\mathrm{ref}}$ \\
+Peak transient kinetic energy & $\Ekin^{\max}=a_{\max}^{2}m_{e}c^{2}/2$ & $34.08$--$45.07$~keV \ / \ $44.21$--$45.07$~keV \\
+Quiver amplitude & $\max|x|$ & $71.3$~nm \ / \ $54.3$~nm \\
+Forward displacement & $\tfrac{3}{32}Na_{0}^{2}\lambda_{L}$ & $26.5$~nm \ / \ $105.8$~nm \\
+Laboratory crossing time & $\int(\gamma/\kappa)\,\ud\eta/\omega_{L}$ & $5.425$~fs \ / \ $21.701$~fs \\
+\hline
+\multicolumn{3}{l}{Co-propagating electron of Sec.~V of the article ($\gamma_{0}=10$, $N=2$)} \\
+Light-front constant & $\kappa=\gamma_{0}-u_{z,0}$ & $0.050126$ \\
+Kinetic energy & $(\gamma_{0}-1)m_{e}c^{2}$ & $4.599$~MeV \\
+Laboratory crossing time & $t_{1}=2589.69\,\omega_{L}^{-1}$ & $1.0999$~ps \\
+Path inside the pulse & & $328.1\ \mu$m $=410.2\,\lambda_{L}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Explicit algebra, closed form and transfer operator}
+\label{sec:algebra}
+
+\subsection{Generators and nilpotency}
+
+Write $n^{\mu}=k^{\mu}/\omega=(1,0,0,1)$ for the normalized null direction and
+$e_{i}^{\mu}$ for the two transverse unit vectors, $e_{1}^{\mu}=(0,1,0,0)$ and
+$e_{2}^{\mu}=(0,0,1,0)$, so that $n\cdot n=0$, $n\cdot e_{i}=0$ and
+$e_{i}\cdot e_{j}=-\delta_{ij}$ with the metric $(+,-,-,-)$. The generators of
+the null rotations of the little group of $k$ are
+\begin{equation}
+(N_{i})^{\mu}{}_{\nu}=e_{i}^{\mu}n_{\nu}-n^{\mu}e_{i\nu} .
+\label{eq:generators}
+\end{equation}
+For the plane wave of the article, with $q/m=-1$, the field tensor is
+$(q/m)F^{\mu}{}_{\nu}=\omega\,a_{j}'(N_{j})^{\mu}{}_{\nu}$, so that the Lorentz
+equation in the light-front phase reads $\ud u/\ud\eta=(a_{j}'/\kappa)N_{j}u$.
+Squaring and using the three orthogonality relations above,
+\begin{equation}
+(N_{i}^{2})^{\mu}{}_{\nu}
+=e_{i}^{\mu}(n\cdot e_{i})n_{\nu}-e_{i}^{\mu}(n\cdot n)e_{i\nu}
+-n^{\mu}(e_{i}\cdot e_{i})n_{\nu}+n^{\mu}(e_{i}\cdot n)e_{i\nu}
+=n^{\mu}n_{\nu} ,
+\label{eq:Nsq}
+\end{equation}
+and therefore $(N_{i}^{3})^{\mu}{}_{\nu}=n^{\mu}n_{\lambda}(N_{i})^{\lambda}{}_{\nu}
+=n^{\mu}[(n\cdot e_{i})n_{\nu}-(n\cdot n)e_{i\nu}]=0$. The generators are
+nilpotent of order three, and they commute, $[N_{1},N_{2}]=0$, by the same
+contractions. The exponential therefore terminates after two terms:
+\begin{equation}
+(\Lambda_{0})^{\mu}{}_{\nu}(\eta,0)
+=\Big(\exp\Big[\frac{\Delta a_{1}N_{1}+\Delta a_{2}N_{2}}{\kappa}\Big]\Big)^{\mu}{}_{\nu}
+=\delta^{\mu}{}_{\nu}+\frac{\Delta a_{i}(N_{i})^{\mu}{}_{\nu}}{\kappa}
++\frac{\Delta\bm{a}_{\perp}^{2}}{2\kappa^{2}}\,n^{\mu}n_{\nu} ,
+\label{eq:lambda0_explicit}
+\end{equation}
+where $\Delta a_{i}(\eta)=a_{i}(\eta)-a_{i}(0)$ and $\kappa$ is the light-front
+constant. The increment, rather than the potential itself, is what appears:
+the generator of the BMT equation, \Meq{eq:bmt}{12} of the article, is
+proportional to $\bm{a}_{\perp}'$, so integrating it from $0$ to $\eta$ returns
+$\int_{0}^{\eta}\bm{a}_{\perp}'\,\ud\eta'=\Delta\bm{a}_{\perp}$. For the
+compactly supported pulses used throughout the article $a_{i}(0)=0$, so
+$\Delta a_{i}=a_{i}(\eta)$ and the distinction does not affect any number
+reported. This is the exact $g=2$ propagator of \Meq{eq:nullrot}{13} of the
+article, written out.
+
+\subsection{Consistency with the Volkov orbit}
+
+Applying Eq.~(\ref{eq:lambda0_explicit}) to an electron initially at rest,
+$u^{\mu}(0)=(1,0,0,0)$ and $\kappa=1$, with linear polarization along $x$
+($\Delta a_{1}\equiv a$, $\Delta a_{2}=0$; here $a=a_{x}(\eta)$ because
+$a_{x}(0)=0$) gives
+\begin{equation}
+\Lambda_{0}u(0)=(1,0,0,0)+a\big[e_{1}^{\mu}(n\cdot u_{0})-n^{\mu}(e_{1}\cdot u_{0})\big]
++\frac{a^{2}}{2}n^{\mu}(n\cdot u_{0})
+=\Big(1+\frac{a^{2}}{2},\ a,\ 0,\ \frac{a^{2}}{2}\Big) ,
+\label{eq:lambda_u}
+\end{equation}
+which is exactly the Volkov orbit, \Meq{eq:volkov}{6} of the article, for this
+initial condition. The propagator that transports the spin at $g=2$ is thus
+literally the transformation that transports the four-velocity, which is the
+statement made without proof in \Msec{sec:g2}{III B} of the article.
+
+\subsection{Derivation of the closed form}
+
+At $g\neq2$ the full propagator factors as $\Lambda_{0}V$, where for linear
+polarization $V$ is a rotation about $\hat{\bm y}$ through
+$a_{e}\Delta a_{x}(\eta)=a_{e}a$, the same increment that enters
+Eq.~(\ref{eq:lambda0_explicit}), since the axis
+$\hat{\bm n}\times\bm{a}_{\perp}'$ is then fixed. Acting first with $V$ on
+$S^{\mu}(0)=(0,0,0,1)$ gives the rest-frame vector
+$(0,\zeta_{x},0,\zeta_{z})$ with $\zeta_{x}=-\sin(a_{e}a)$ and
+$\zeta_{z}=\cos(a_{e}a)$. Applying Eq.~(\ref{eq:lambda0_explicit}) to it, with
+$n\cdot(0,\zeta_{x},0,\zeta_{z})=-\zeta_{z}$ and
+$e_{1}\cdot(0,\zeta_{x},0,\zeta_{z})=-\zeta_{x}$,
+\begin{equation}
+S^{\mu}(\eta)=\Big(\zeta_{x}a-\zeta_{z}\frac{a^{2}}{2},\ \ \zeta_{x}-\zeta_{z}a,\ \ 0,\ \
+\zeta_{x}a+\zeta_{z}\Big(1-\frac{a^{2}}{2}\Big)\Big) ,
+\label{eq:closedS_supp}
+\end{equation}
+which is \Meq{eq:closedS}{14} of the article. Every step is algebraic; no
+expansion in $a_{e}$, in $a_{0}$ or in the pulse length is used, which is why
+the result holds at any $g$, any envelope and any CEP. The factorization itself
+is derived for general initial conditions in Sec.~\ref{sec:general_supp}.
+
+\subsection{Validation at inflated anomalies}
+
+Because the anomaly enters only through the angle $a_{e}a$, the closed form can
+be tested far outside the physical value, where any error in the relative
+weight of the two rotations would be amplified by two orders of magnitude.
+Table~\ref{tab:inflated} reports the comparison against the reference
+integrator for $a_{e}=0.00115965218$, $0.05$ and $0.3$. The agreement stays at
+the $10^{-13}$ level throughout, and degrades only mildly at $a_{e}=0.3$, where
+the anomalous angle is no longer small.
+
+\begin{table}[!ht]
+\caption{Maximum deviation of the reference solution from the closed form,
+Eq.~(\ref{eq:closedS_supp}), over the pulse, for the physical anomaly and for
+two inflated values. Each entry is the largest value over the CEP values
+tested, $\CEP\in\{0,\ 0.7,\ \pi/2,\ 2.0\}$, at $a_{0}=0.42$.}
+\label{tab:inflated}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Anomaly $a_{e}$ & $N$ & $\max|\Delta S^{\mu}|$ & $\max|\Delta\Sigma|$ (rad) \\
+\hline
+$0.00115965218$ & 2 & $4.7\times10^{-13}$ & $1.2\times10^{-13}$ \\
+$0.00115965218$ & 8 & $4.8\times10^{-13}$ & $8.9\times10^{-14}$ \\
+$0.05$          & 2 & $5.1\times10^{-13}$ & $1.2\times10^{-13}$ \\
+$0.05$          & 8 & $4.4\times10^{-13}$ & $1.1\times10^{-13}$ \\
+$0.3$           & 2 & $8.4\times10^{-13}$ & $3.4\times10^{-13}$ \\
+$0.3$           & 8 & $6.4\times10^{-13}$ & $4.3\times10^{-13}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Transfer operator for general initial momentum and spin}
+\label{sec:general_supp}
+
+\paragraph*{Statement of the problem.} The closed form above assumes an
+electron at rest with its polarization along the propagation direction at a
+phase where the potential vanishes. We now let the four-velocity at the
+initial phase $\eta_{i}$ be an arbitrary $u_{i}$ and the rest-frame
+polarization an arbitrary unit vector $\bm{\zeta}_{i}$, and distinguish two
+questions: an arbitrary initial spin at the original initial momentum, and an
+arbitrary initial momentum together with an arbitrary initial spin. Both are
+answered by the same operator. The initial spin four-vector is defined with the
+pure (rotation-free) boost,
+\begin{equation}
+S_{i}^{\mu}=L^{\mu}{}_{\nu}(u_{i})\,(0,\bm{\zeta}_{i})^{\nu},\qquad
+L(u)=\begin{pmatrix}\gamma & \bm{u}^{T}\\[2pt]
+\bm{u} & \ \bm{1}+\dfrac{\bm{u}\bm{u}^{T}}{\gamma+1}\end{pmatrix},\qquad
+L(u)\,(1,\bm{0})=u ,
+\label{eq:S_boost}
+\end{equation}
+and the rest-frame polarization at any later phase is recovered with the
+inverse boost,
+$(0,\bm{\zeta})=L^{-1}(u)S$, that is
+$\bm{\zeta}=\bm{S}-S^{0}\bm{u}/(\gamma+1)$, where $L^{-1}(u)$ is obtained from
+$L(u)$ by $\bm{u}\to-\bm{u}$. By construction $S_{i}\cdot u_{i}=0$ and
+$S_{i}\cdot S_{i}=-1$.
+
+\paragraph*{Factorization.} With $(q/m)F^{\mu}{}_{\nu}=\omega a_{j}'N_{j}$ and
+$\ud/\ud\tau=\omega\kappa\,\ud/\ud\eta$, the Lorentz equation is
+$\ud u/\ud\eta=(a_{j}'/\kappa)N_{j}u$, solved by
+\begin{equation}
+u(\eta)=\Lambda_{0}u_{i},\qquad
+\Lambda_{0}=\exp\Big[\frac{\Delta a_{j}N_{j}}{\kappa}\Big],\qquad
+\Delta a_{j}=a_{j}(\eta)-a_{j}(\eta_{i}),\qquad\kappa=n\cdot u_{i} .
+\label{eq:S_lambda0}
+\end{equation}
+In the BMT equation the second term can be written with the acceleration,
+$(q/m)S_{\lambda}F^{\lambda\nu}u_{\nu}=S\cdot\ud u/\ud\tau$, and the
+antisymmetry of $N_{j}$ gives $S\cdot N_{j}u=-u\cdot N_{j}S$, so that
+\begin{equation}
+\frac{\ud S}{\ud\eta}=\frac{a_{j}'}{\kappa}\big[N_{j}+a_{e}P_{u}N_{j}\big]S,\qquad
+P_{u}=\bm{1}-u\,u^{T}\mathsf{g} ,
+\label{eq:S_bmt_eta}
+\end{equation}
+with $\mathsf{g}=\mathrm{diag}(1,-1,-1,-1)$; $P_{u}$ projects onto the rest
+space of the instantaneous four-velocity. Writing $S=\Lambda_{0}W$ and using
+$\ud\Lambda_{0}/\ud\eta=(a_{j}'/\kappa)N_{j}\Lambda_{0}$, the $g=2$ part
+cancels and
+$\ud W/\ud\eta=a_{e}(a_{j}'/\kappa)\Lambda_{0}^{-1}P_{u}N_{j}\Lambda_{0}W$.
+Since $\Lambda_{0}$ is a Lorentz transformation with $u=\Lambda_{0}u_{i}$,
+$P_{u}=\Lambda_{0}P\Lambda_{0}^{-1}$ with $P=\bm{1}-u_{i}u_{i}^{T}\mathsf{g}$,
+and $\Lambda_{0}$ commutes with $N_{j}$. Finally $W\cdot u_{i}=S\cdot u=0$, so
+$W=PW$. Hence
+\begin{equation}
+S(\eta)=U(\eta,\eta_{i};u_{i})\,S_{i},\qquad U=\Lambda_{0}V,\qquad
+\frac{\ud V}{\ud\eta}=a_{e}\big(a_{1}'G_{1}+a_{2}'G_{2}\big)V,\qquad
+G_{j}=\frac{PN_{j}P}{\kappa},\qquad V(\eta_{i})=\bm{1} .
+\label{eq:S_factorization}
+\end{equation}
+The ordering is fixed by the derivation: $V$ acts first, in the rest space of
+the \emph{initial} four-velocity, and the null rotation $\Lambda_{0}$ is applied
+afterwards. The operator is expressed through the increments $\Delta a_{j}$
+only; no assumption is made on the value of the potential at the initial phase.
+
+\paragraph*{The anomalous factor is a rotation that does not depend on
+$\kappa$.} In the rest frame of $u_{i}$ the null vector and the polarization
+vectors become $L^{-1}(u_{i})n=\kappa(1,\hat{\bm n}_{R})$ and
+$L^{-1}(u_{i})e_{j}=(-u_{j,i},\bm{e}_{jR})$, with
+$|\bm{e}_{jR}|^{2}=1+u_{j,i}^{2}$,
+$\bm{e}_{jR}\cdot\hat{\bm n}_{R}=-u_{j,i}$ and
+$\bm{e}_{1R}\cdot\bm{e}_{2R}=u_{1,i}u_{2,i}$ from the invariance of the scalar
+products. Acting with $G_{j}$ on a vector $(0,\bm{w})$ of that rest space gives
+$(0,\bm{b}_{j}\times\bm{w})$ with
+\begin{equation}
+\bm{b}_{j}=\bm{e}_{jR}\times\hat{\bm n}_{R},\qquad
+|\bm{b}_{j}|=1,\qquad\bm{b}_{1}\cdot\bm{b}_{2}=0,\qquad
+\bm{b}_{j}\cdot\hat{\bm n}_{R}=0,\qquad
+(\bm{b}_{1}\times\bm{b}_{2})\cdot\hat{\bm n}_{R}=1 ,
+\label{eq:S_triad}
+\end{equation}
+the factor $\kappa$ of $n$ cancelling the $1/\kappa$ of $G_{j}$. The anomalous
+evolution in the rest frame of the initial four-velocity is therefore
+\begin{equation}
+\frac{\ud\bm{w}}{\ud\eta}=a_{e}\big(a_{x}'\bm{b}_{1}+a_{y}'\bm{b}_{2}\big)\times\bm{w}
+=a_{e}\big(\bm{a}_{R}'\times\hat{\bm n}_{R}\big)\times\bm{w} ,
+\label{eq:S_restframe}
+\end{equation}
+where $\bm{a}_{R}'=a_{x}'\bm{e}_{1R}+a_{y}'\bm{e}_{2R}$. For an electron
+initially at rest $\bm{b}_{1}=-\hat{\bm y}$, $\bm{b}_{2}=\hat{\bm x}$ and
+$\hat{\bm n}_{R}=\hat{\bm z}$. For any other initial momentum
+Eq.~(\ref{eq:S_restframe}) is the same equation written in a rotated
+orthonormal basis. The angle of the rotation $V$ is therefore the same for
+every initial momentum, and so is the net rotation left after the pulse, where
+$\Lambda_{0}=\bm{1}$. The orthonormality of the triad was verified numerically
+to $10^{-12}$ for the seven initial momenta of Table~\ref{tab:general}.
+
+\paragraph*{Linear polarization.} With $a_{y}=0$ the generator
+$a_{e}a_{x}'G_{1}$ commutes with itself at different phases, and
+$G_{1}^{3}=-G_{1}$ because $G_{1}$ acts as the cross product with a unit
+vector. Hence
+\begin{equation}
+V=\exp\big(a_{e}\Delta a_{x}G_{1}\big)
+=\bm{1}+\sin(a_{e}\Delta a_{x})\,G_{1}+\big[1-\cos(a_{e}\Delta a_{x})\big]G_{1}^{2},\qquad
+\Lambda_{0}=\bm{1}+\frac{\Delta a_{x}}{\kappa}N_{1}+\frac{\Delta a_{x}^{2}}{2\kappa^{2}}\,n\,n^{T}\mathsf{g} ,
+\label{eq:S_transfer_linear}
+\end{equation}
+which is \Meq{eq:transfer}{20} of the article. The properties stated there
+follow at once: $U=\bm{1}$ when $\Delta a_{x}=0$, in particular at
+$\eta=\eta_{i}$ and after any pulse whose potential returns to its initial
+value; $U$ is a Lorentz transformation that maps $u_{i}$ to $u(\eta)$, because
+$Vu_{i}=u_{i}$, so that $S\cdot u=0$ and $S\cdot S=-1$ are preserved
+identically; and for $u_{i}=(1,0,0,0)$, $S_{i}=(0,0,0,1)$,
+$a_{x}(\eta_{i})=0$ one recovers Eq.~(\ref{eq:closedS_supp}).
+
+\paragraph*{When a single angle suffices.} The rest-frame polarization is
+\begin{equation}
+(0,\bm{\zeta}(\eta))=\big[L^{-1}(u)\Lambda_{0}L(u_{i})\big]\,
+\big[L^{-1}(u_{i})\,V\,L(u_{i})\big]\,(0,\bm{\zeta}_{i}) .
+\label{eq:S_two_rotations}
+\end{equation}
+Both brackets leave $(1,\bm{0})$ invariant and are therefore rotations: the
+second is the anomalous rotation through $a_{e}\Delta a_{x}$ about
+$\bm{b}_{1}$, the first is the Wigner rotation $R_{W}$ associated with the null
+rotation. If $u_{y,i}=0$ the reflection $y\to-y$ is a symmetry of $u_{i}$, $n$
+and $e_{1}$, so both rotations are about $\hat{\bm y}$ and commute; their
+angles add, whatever the initial spin. The anomalous angle is
+$a_{e}\Delta a_{x}$ and has the sense of the $g=2$ rotation. The Wigner angle
+follows from the three-vector form of the BMT
+equation~\cite{BMT1959,Thomas1926}: at $g=2$ and for $u_{y}=0$ the precession
+vector is along $\hat{\bm y}$ and, in the variables of the article,
+$\ud\Sigma_{W}/\ud\eta=2(1+\kappa)a_{x}'/[(1+\kappa)^{2}+u_{x}^{2}]$ with
+$u_{x}=u_{x,i}+\Delta a_{x}$, which is a total derivative. Therefore
+\begin{equation}
+\bm{\zeta}(\eta)=R_{y}(-\Sigma)\bm{\zeta}_{i},\qquad
+\Sigma=2\arctan\frac{u_{x,i}+\Delta a_{x}}{1+\kappa}
+-2\arctan\frac{u_{x,i}}{1+\kappa}+a_{e}\Delta a_{x}\qquad(u_{y,i}=0) ,
+\label{eq:S_sigma_general}
+\end{equation}
+with $R_{y}(\vartheta)$ the rotation about $+\hat{\bm y}$ through $\vartheta$.
+\Meq{eq:sigma}{17} of the article is the case $u_{x,i}=0$, $\kappa=1$,
+$a_{x}(\eta_{i})=0$. If $u_{y,i}\neq0$ the axis $\bm{b}_{1}$ of the anomalous
+rotation and the axis of the Wigner rotation are different and neither is
+fixed along a coordinate axis; the polarization then has to be computed from
+Eqs.~(\ref{eq:S_transfer_linear}) and (\ref{eq:S_two_rotations}) as a
+three-component vector.
+
+\paragraph*{Validation.} Equation~(\ref{eq:S_transfer_linear}) was compared
+with a direct integration of the complete system---position, four-velocity and
+spin, twelve equations in proper time, with the field evaluated at the phase of
+the computed trajectory and no use of the algebraic orbit---by the DOP853
+integrator at tolerances $10^{-12}$ and $10^{-14}$
+(\code{scripts/validate_general_initial_conditions.py}). The error
+measures are
+$\Delta_{S}=\max_{\eta,\mu}|S^{\mu}_{\mathrm{direct}}-(US_{i})^{\mu}|/\max(1,\max|S_{\mathrm{direct}}|)$,
+$\Delta_{\zeta}=\max_{\eta}\|\bm{\zeta}_{\mathrm{direct}}-\bm{\zeta}_{\mathrm{formula}}\|$
+and, where Eq.~(\ref{eq:S_sigma_general}) applies,
+$\Delta_{\Sigma}=\max_{\eta}|\Sigma_{\mathrm{direct}}-\Sigma_{\mathrm{formula}}|$.
+The grid comprises seven initial momenta, four initial spin orientations
+[$\hat{\bm z}$, $\hat{\bm x}$, $\hat{\bm y}$ and $(0.36,0.48,0.8)$], $N=2$ and
+$8$ at $\CEP=0.7$ (56 cases); the same seven momenta with an independent
+light-front integrator (7 cases); and three anomalies ($a_{e}=0.00115965218$,
+$0.05$, $0.3$) for three momenta with the initial condition imposed either at
+$\eta_{i}=0$ or inside the pulse at $\eta_{i}=T/3$, where
+$a_{x}(\eta_{i})\neq0$ (18 cases): 81 comparisons in total, covering 71
+distinct combinations of the parameters (the seven light-front integrations and
+three of the last group repeat cases of the grid).
+Table~\ref{tab:general} gives the largest errors per initial momentum. Over all
+cases $\Delta_{S}\le8.5\times10^{-12}$ and
+$\Delta_{\zeta}\le6.8\times10^{-12}$~rad, the formula satisfies
+$|S\cdot u|\le2.1\times10^{-12}$ and $|S\cdot S+1|\le3.0\times10^{-12}$ (these
+are rounding errors of the evaluation for $\gamma\sim10$). The comparisons
+fall into two classes. For the 72 comparisons (62 distinct combinations)
+initialized before the pulse, with equal initial and final vector potentials,
+the computed net rotation after the pulse is below $6\times10^{-12}$~rad. For
+the nine cases initialized inside the pulse, at $\eta_{i}=T/3$, the final
+potential increment $\Delta a_{x}(T)=a_{x}(T)-a_{x}(\eta_{i})=-a_{x}(\eta_{i})$
+does not vanish; the final spin is compared with the transfer-operator
+prediction at that increment, no vanishing final rotation is assumed, and the
+final polarization, rotated by $0.049$--$0.086$~rad from its initial direction,
+agrees with the prediction within the $\Delta_{\zeta}$ bound above. For the
+initial conditions of the article the operator coincides with
+Eq.~(\ref{eq:closedS_supp}) to $1.1\times10^{-16}$. For elliptical polarization
+($\delta=0.5$, $N=2$, anomaly inflated to $0.05$) the final spin of the direct
+integration agrees with $VS_{i}$, with $V$ integrated numerically from
+Eq.~(\ref{eq:S_factorization}), to $10^{-13}$, and the rotation angle of
+$V(T)$ is the same for the seven initial momenta to $8\times10^{-16}$~rad
+($4.156\times10^{-4}$~rad, relative spread $2\times10^{-12}$).
+
+\begin{table}[!ht]
+\caption{Transfer operator, Eq.~(\ref{eq:S_transfer_linear}), against direct
+integration of the Lorentz and BMT equations for $a_{0}=0.42$, $\CEP=0.7$.
+Each entry is the largest value over $N=2$ and $8$ and over four initial spin
+orientations. The last column is the error of the single-angle formula,
+Eq.~(\ref{eq:S_sigma_general}); for the two momenta with $u_{y,i}\neq0$ the
+formula does not apply, and the entry (in brackets) is the error made by using
+it nevertheless.}
+\label{tab:general}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Initial momentum $(u_{x},u_{y},u_{z})_{i}$ & $\kappa$ & $\Delta_{S}$ & $\Delta_{\zeta}$ (rad) & $\Delta_{\Sigma}$ (rad) \\
+\hline
+At rest, $(0,0,0)$ & $1.0000$ & $9.2\times10^{-14}$ & $9.4\times10^{-14}$ & $4.1\times10^{-14}$ \\
+Co-propagating, $\gamma=10$, $(0,0,9.950)$ & $0.0501$ & $8.5\times10^{-12}$ & $6.8\times10^{-12}$ & $6.8\times10^{-12}$ \\
+Counter-propagating, $\gamma=10$, $(0,0,-9.950)$ & $19.950$ & $3.7\times10^{-14}$ & $8.4\times10^{-14}$ & $2.7\times10^{-14}$ \\
+Transverse, in plane, $(0.5,0,0)$ & $1.1180$ & $5.8\times10^{-13}$ & $7.4\times10^{-13}$ & $6.9\times10^{-13}$ \\
+Oblique, in plane, $(-0.7,0,1.5)$ & $0.4339$ & $2.3\times10^{-12}$ & $2.0\times10^{-12}$ & $1.2\times10^{-12}$ \\
+Transverse, out of plane, $(0,0.5,0)$ & $1.1180$ & $5.3\times10^{-14}$ & $5.3\times10^{-14}$ & $[6.0\times10^{-2}]$ \\
+Generic, $(0.3,-0.4,1.2)$ & $0.4401$ & $1.5\times10^{-12}$ & $2.1\times10^{-12}$ & $[6.3\times10^{-2}]$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Parameter grids, tolerances and validation of the scans}
+\label{sec:grids}
+
+\subsection{CEP scan}
+
+The scan of \Msec{sec:transient}{IV C} of the article uses 49 uniformly spaced
+CEP values in $[0,2\pi]$, the end points being equivalent, for each of $N=2$
+and $N=8$. For each $(\CEP,N)$ the BMT equation is integrated in $\eta$ along
+the Volkov orbit with an eighth-order Dormand--Prince (DOP853) integrator at
+relative and absolute tolerances $10^{-11}$ and $10^{-13}$. The orbital
+four-velocity is obtained algebraically from the two exact plane-wave
+invariants, so only the spin equation is integrated numerically and the
+extraction of $\Sigma(\eta)$ is limited solely by the spin-sector error. The
+peak angle is recorded on a dense grid of 2500 points per pulse.
+
+The exact-invariant check quoted in \Msec{sec:exactzero}{IV B} uses 16 CEP
+values and a coarse output grid, since only the end point matters there; the
+proper-time cross-check integrates the full ten-equation covariant system
+instead of the four light-front spin equations, at the same tolerances.
+
+\subsection{Parametric map}
+
+The map of \Msec{sec:universality}{IV D} exploits the factorization
+$a_{\max}=a_{0}b(N,\CEP)$. The peak factor $b$ is tabulated on a grid of
+$200\,001$ points in $\eta$ per pulse, for $N=1,\dots,10$ and the same 49 CEP
+values; the amplitude grid is $a_{0}=0.1,\dots,2.0$ in steps of $0.1$, with
+$a_{0}=0.42$ added. No differential equation is solved anywhere in the map.
+
+The closed form underlying it was validated against the reference integrator at
+twelve $(a_{0},N,\CEP)$ points, namely $(0.42,2)$, $(0.42,8)$, $(1.0,3)$ and
+$(2.0,5)$ at $\CEP\in\{0,0.7,2.5\}$, comparing $\Sigma(\eta)$ pointwise on the
+integrator's own grid of $20\,000$ points. The largest pointwise deviation is
+$8.4\times10^{-11}$ degrees. The peak values differ by up to
+$1.8\times10^{-5}$ degrees, which is not a property of the closed form but of
+how finely a grid resolves a maximum: the formula locates $a_{\max}$ on the
+dense $\eta$ grid, the integrator on its output grid.
+
+\subsection{Ellipticity scan}
+
+The scan of \Msec{sec:ellipticity}{IV E} covers $\delta=0,0.1,\dots,1.0$ at
+$\CEP\in\{0,\ 0.7,\ 1.6,\ 3.0\}$ and $N=2,8$, with tolerances tightened to
+$10^{-12}$ and $10^{-14}$ because the net rotation is of order $10^{-7}$~rad.
+Two initial spin orientations are used: transverse, $S^{\mu}(0)=(0,1,0,0)$, for
+which the net rotation is an angle about the propagation axis, and
+longitudinal, $S^{\mu}(0)=(0,0,0,1)$, for the intra-pulse excursion.
+Table~\ref{tab:ellip} lists the net rotations against the leading-order
+holonomy.
+
+\begin{table}[!ht]
+\caption{Net rest-frame rotation after the pulse against the leading-order
+holonomy $\tfrac12a_{e}^{2}|\mathcal{A}|$, for $a_{0}=0.42$. Values are means
+over the four CEP values; the spread over CEP is below $6\times10^{-16}$~rad
+everywhere, so it does not appear at this precision. The ratios come from the
+double-precision scan and are limited by the tolerance of the integrator;
+Secs.~\ref{sec:highprec} and \ref{sec:holonomy_supp} resolve the residual
+itself at controlled precision, and Eq.~(\ref{eq:S_Kclosed}) gives its
+leading value, which is $2.16\times10^{-8}$ for $\delta=1$ and for $N=8$ and
+lies between $2.13\times10^{-8}$ and $2.19\times10^{-8}$ for the two-cycle
+pulses, depending on $\delta$ and on the CEP.}
+\label{tab:ellip}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$N$ & $\delta$ & $|\Theta|$ (rad) & $\tfrac12a_{e}^{2}|\mathcal{A}|$ (rad) & ratio \\
+\hline
+2 & $0.0$ & $0$ & $0$ & --- \\
+2 & $0.2$ & $1.0749\times10^{-7}$ & $1.0749\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+2 & $0.4$ & $1.9274\times10^{-7}$ & $1.9274\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+2 & $0.6$ & $2.4659\times10^{-7}$ & $2.4659\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+2 & $0.8$ & $2.7265\times10^{-7}$ & $2.7265\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+2 & $1.0$ & $2.7947\times10^{-7}$ & $2.7947\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+8 & $0.2$ & $4.2995\times10^{-7}$ & $4.2995\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+8 & $0.6$ & $9.8636\times10^{-7}$ & $9.8636\times10^{-7}$ & $1-2.3\times10^{-8}$ \\
+8 & $1.0$ & $1.1179\times10^{-6}$ & $1.1179\times10^{-6}$ & $1-2.3\times10^{-8}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{High-precision verification of the holonomy residual}
+\label{sec:highprec}
+
+The residual between the computed net rotation and the leading-order holonomy
+is of order $6\times10^{-15}$~rad in absolute terms, which is the absolute
+tolerance of the double-precision reference integrator. At that level a
+double-precision result cannot separate a physical higher-order term from
+accumulated round-off, and indeed it does not: tightening the tolerances from
+$(10^{-11},10^{-13})$ to the smallest values double precision accepts moves the
+relative residual from $-3.40\times10^{-8}$ to $-2.15\times10^{-8}$, and
+\texttt{scipy} refuses relative tolerances below $2.2\times10^{-14}$. The
+ratios quoted in Table~\ref{tab:ellip}, which come from the double-precision
+scan, are therefore accurate only to about ten percent of the residual itself.
+
+To settle the question we integrated the same equations along the same exact
+orbit with the Taylor-method solver of \texttt{mpmath} at a controlled number
+of decimal digits (\code{run_holonomy_highprec.py} in the deposit). For a
+circularly polarized $\cos^{2}$ pulse the enclosed area is analytic,
+$\mathcal{A}=\tfrac38\pi Na_{0}^{2}$, so the prediction itself needs no
+quadrature and carries no numerical error.
+
+Table~\ref{tab:precision} shows the outcome. The working precision and the
+requested local tolerance were varied together, the tolerance being set to
+$10^{-(\mathrm{digits}-5)}$ by the script; these are solver settings, not
+measured errors. Numerical accuracy was assessed from the convergence of the
+final observable and from the comparison with an independent integration
+method: the residual is unchanged in every digit reported between 20 and 40
+digits (the values at 20 and 25 digits differ by $1.3\times10^{-20}$), it does
+not change when the step of the Taylor integrator is varied, and the
+independently written quaternion Taylor integrator of
+Sec.~\ref{sec:holonomy_supp} reproduces the deposited residuals to
+$2\times10^{-20}$. The residual is thus a property of the solution.
+
+\begin{table}[!ht]
+\caption{Relative residual $|\Theta|/(\tfrac12a_{e}^{2}|\mathcal{A}|)-1$ at
+$\delta=1$, $N=2$, $\CEP=0.7$, $a_{0}=0.42$, as a function of the working
+precision of the arbitrary-precision integration. The second column is the
+requested local tolerance $10^{-(\mathrm{digits}-5)}$, a solver setting, not a
+measured error.}
+\label{tab:precision}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+Decimal digits & Requested local tolerance & Relative residual \\
+\hline
+20 & $\sim10^{-15}$ & $-2.1621751711\times10^{-8}$ \\
+25 & $\sim10^{-20}$ & $-2.1621751711\times10^{-8}$ \\
+30 & $\sim10^{-25}$ & $-2.1621751711\times10^{-8}$ \\
+40 & $\sim10^{-35}$ & $-2.1621751711\times10^{-8}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:residual} fixes its structure. We define the effective
+coefficient extracted at finite $a_{e}$ and $a_{0}$,
+\begin{equation}
+K_{\mathrm{eff}}=-\frac{|\Theta_{\mathrm{az}}|/\Theta_{\mathrm{LO}}-1}{a_{e}^{2}a_{0}^{2}},\qquad
+\Theta_{\mathrm{LO}}=\tfrac12a_{e}^{2}|\mathcal{A}| ,
+\label{eq:S_Keff}
+\end{equation}
+listed in the last column. At the physical anomaly it decreases from
+$0.09114583$ at $a_{0}=0.1$ to $0.09114580$ at $a_{0}=1.2$; at the inflated
+anomalies $a_{e}=0.01$ and $0.05$ it is $0.0911455$ and $0.0911371$. The
+residual is therefore, to leading order, $-\Kaz a_{e}^{2}a_{0}^{2}$ relative
+to the leading term, an $O(a_{e}^{4})$ correction to the holonomy. The
+asymptotic coefficient is derived in Sec.~\ref{sec:holonomy_supp}:
+$\Kaz=35/384=0.0911458\ldots$. The fitted effective coefficient approaches
+$35/384$ as $a_{e}a_{0}$ tends to zero,
+$K_{\mathrm{eff}}=35/384-0.0198\,a_{e}^{2}a_{0}^{2}+\dots$, and its
+finite-parameter drift is consistent with the next order of the expansion: the
+predicted shift is $-8.7\times10^{-6}$ at $a_{e}=0.05$, $a_{0}=0.42$, against
+the observed $-8.7\times10^{-6}$.
+
+\begin{table}[!ht]
+\caption{Scaling of the relative residual at 30 decimal digits, for
+$\delta=1$, $N=2$, $\CEP=0.7$. Upper block: amplitude dependence at the
+physical anomaly. Lower block: anomaly dependence at $a_{0}=0.42$, with the
+anomaly inflated far above its physical value.}
+\label{tab:residual}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$a_{0}$ & $a_{e}$ & relative residual & $K_{\mathrm{eff}}$, Eq.~(\ref{eq:S_Keff}) \\
+\hline
+$0.10$ & $0.00115965218$ & $-1.225723\times10^{-9}$ & $0.09114583$ \\
+$0.20$ & $0.00115965218$ & $-4.902892\times10^{-9}$ & $0.09114583$ \\
+$0.42$ & $0.00115965218$ & $-2.162175\times10^{-8}$ & $0.09114583$ \\
+$0.80$ & $0.00115965218$ & $-7.844625\times10^{-8}$ & $0.09114582$ \\
+$1.20$ & $0.00115965218$ & $-1.765040\times10^{-7}$ & $0.09114580$ \\
+\hline
+$0.42$ & $0.01$ & $-1.607806\times10^{-6}$ & $0.09114548$ \\
+$0.42$ & $0.05$ & $-4.019147\times10^{-5}$ & $0.09113711$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Dependence of the CEP-induced spread on amplitude and pulse length}
+\label{sec:spread_supp}
+
+\subsection{Extremes of the peak factor}
+
+For a pulse of fixed envelope shape the largest potential is
+$a_{\max}=a_{0}b(N,\CEP)$ with
+$b=\max_{\eta}|\mathcal{E}(\eta)\cos(\eta+\CEP)|$, and
+$b_{+}=\max_{\CEP}b$, $b_{-}=\min_{\CEP}b$ [\Meq{eq:bfactor}{29} of the
+article]. We computed $b$ by locating every local maximum of the waveform on a
+grid and refining the three highest by a bounded search to $10^{-13}$, and
+$b_{\pm}$ by a scan over 721 CEP values followed by the same refinement
+(\code{scripts/analyze_cep_amplitude_dependence.py}); no symmetry is
+assumed in the search. For the $\cos^{2}$ envelope and all
+$N$ from 1 to 32, $b_{+}=1$ is attained at $\CEP=0$ (mod $\pi$), where an
+extremum of the carrier coincides with the maximum of the envelope, and
+$b_{-}$ at $\CEP=\pi/2$ (mod $\pi$) to $10^{-14}$~rad, where a zero of the
+carrier sits there. Table~\ref{tab:bminus} lists the values. The tabulated $b$
+agrees with the peak factor of the deposited parametric map to
+$6\times10^{-9}$.
+
+\begin{table}[!ht]
+\caption{Smallest peak factor $b_{-}$ of the $\cos^{2}$ envelope and its
+large-$N$ expansion, Eq.~(\ref{eq:S_droop}); $b_{+}=1$ for every $N$. The last
+three columns give the CEP-induced spread of the peak angle at $a_{0}=0.42$:
+exact, from the asymptotic formula \Meq{eq:largeN}{31} of the article, and the
+relative error of the latter.}
+\label{tab:bminus}
+\begin{ruledtabular}
+\begin{tabular}{rcccccc}
+$N$ & $b_{-}$ & $1-b_{-}$ & $\pi^{2}/16N^{2}$ & $\Delta\Sigma^{\max}$ exact & asymptotic & rel.\ error \\
+\hline
+1 & $0.649519$ & $0.350481$ & $0.616850$ & & & \\
+2 & $0.869619$ & $0.130381$ & $0.154213$ & $3.02458^{\circ}$ & $3.55857^{\circ}$ & $+17.7\%$ \\
+3 & $0.936528$ & $0.063472$ & $0.068539$ & $1.46851^{\circ}$ & $1.58159^{\circ}$ & $+7.7\%$ \\
+4 & $0.963092$ & $0.036908$ & $0.038553$ & $0.85299^{\circ}$ & $0.88964^{\circ}$ & $+4.3\%$ \\
+6 & $0.983196$ & $0.016804$ & $0.017135$ & $0.38803^{\circ}$ & $0.39540^{\circ}$ & $+1.9\%$ \\
+8 & $0.990467$ & $0.009533$ & $0.009638$ & $0.22007^{\circ}$ & $0.22241^{\circ}$ & $+1.07\%$ \\
+12 & $0.995737$ & $0.004263$ & $0.004284$ & $0.09838^{\circ}$ & $0.09885^{\circ}$ & $+0.47\%$ \\
+16 & $0.997597$ & $0.002403$ & $0.002410$ & $0.05546^{\circ}$ & $0.05560^{\circ}$ & $+0.27\%$ \\
+32 & $0.999398$ & $0.000602$ & $0.000602$ & $0.01389^{\circ}$ & $0.01390^{\circ}$ & $+0.07\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Large-\texorpdfstring{$N$}{N} expansion}
+
+At $\CEP=\pi/2$ and integer $N$ write $\eta=\pi N+x$. Then
+$\mathcal{E}=\cos^{2}(x/2N)$ and $|\cos(\eta+\CEP)|=|\sin x|$, so that
+$b_{-}=\max_{x}\cos^{2}(x/2N)\sin x$. The extremum of the carrier nearest to
+the center of the pulse is at $x=\pi/2$; the maximum of the product is
+displaced from it towards the center, to $x^{*}=\pi/2-\epsilon$. The
+stationarity condition $\cos x^{*}=N^{-1}\tan(x^{*}/2N)\sin x^{*}$ gives
+$\epsilon=\pi/(4N^{2})+O(N^{-4})$, and inserting $x^{*}$ with
+$\cos^{2}y=1-y^{2}+y^{4}/3-\dots$ yields
+\begin{equation}
+1-b_{-}=\frac{\pi^{2}}{16N^{2}}
+-\Big(\frac{\pi^{2}}{32}+\frac{\pi^{4}}{768}\Big)\frac{1}{N^{4}}+O(N^{-6}) .
+\label{eq:S_droop}
+\end{equation}
+It is the maximum of the product of carrier and envelope that is expanded
+here, not that of the carrier alone. The leading term is the drop of the
+envelope over a quarter of a carrier period; for a general smooth envelope it
+is $(\pi^{2}/8)|\mathcal{E}''|/\mathcal{E}$ at the maximum of the envelope,
+which is how the curvature of the envelope controls the CEP sensitivity.
+Numerically (\code{scripts/check_large_N_scaling.py}) the error of the
+leading term decreases as $N^{-3.99}$ and that of the two-term expression as
+$N^{-6.00}$ between $N=6$ and $N=32$.
+
+The spread of the peak angle follows by linearizing
+$\Sigma^{\max}(a_{\max})$ around $a_{0}$ in the small quantity
+$a_{0}(1-b_{-})$, with the slope
+$\ud\Sigma/\ud a=(1+a^{2}/4)^{-1}+a_{e}$, which gives \Meq{eq:largeN}{31} of
+the article. Both steps are approximations: Table~\ref{tab:bminus} shows that
+the result overestimates the exact spread by $17.7\%$ at $N=2$ and by $1.07\%$
+at $N=8$. The linearization alone, with the exact $b_{-}$, errs by $-0.5\%$ at
+$N=2$ and $-0.04\%$ at $N=8$, so the error is almost entirely that of the
+leading term of Eq.~(\ref{eq:S_droop}). The exact spread does not depend on the
+CEP grid as long as the grid contains $\CEP=0$ and $\pi/2$ (grids of 49, 97,
+193 and 721 points give identical values). The asymptotic formula was not
+adjusted to any quoted number; the value $0.220^{\circ}$ of the article at
+$N=8$ is the exact one.
+
+\subsection{Amplitude dependence}
+
+Because $\Sigma^{\max}=2\arctan(a_{\max}/2)+a_{e}a_{\max}$ increases
+monotonically with $a_{\max}$, its largest and smallest values over the CEP
+are attained at $b_{+}$ and $b_{-}$, and the spread is exactly
+\begin{equation}
+D(a_{0})=D_{0}(a_{0})+D_{a}(a_{0}),\qquad
+D_{0}=2\Big[\arctan\frac{a_{0}b_{+}}{2}-\arctan\frac{a_{0}b_{-}}{2}\Big],\qquad
+D_{a}=a_{e}a_{0}(b_{+}-b_{-}) .
+\label{eq:S_spread}
+\end{equation}
+The assumptions are those of \Meq{eq:sigma}{17} of the article (linear
+polarization, electron initially at rest, vanishing potential at the initial
+phase) together with a pulse family whose shape does not depend on $a_{0}$.
+From Eq.~(\ref{eq:S_spread}),
+\begin{equation}
+\frac{\ud D_{0}}{\ud a_{0}}=0\ \ \text{at}\ \ a_{0}^{*}=\frac{2}{\sqrt{b_{+}b_{-}}},\qquad
+D_{0}(a_{0}^{*})=4\arctan\sqrt{\frac{b_{+}}{b_{-}}}-\pi,\qquad
+D_{0}\simeq\frac{4}{a_{0}}\Big(\frac{1}{b_{-}}-\frac{1}{b_{+}}\Big)\ \ (a_{0}b_{-}\gg2) ,
+\label{eq:S_landmarks}
+\end{equation}
+while $D_{a}$ is linear; for $a_{0}\ll1$, $D\simeq(1+a_{e})a_{0}(b_{+}-b_{-})$
+and the anomalous share is $a_{e}/(1+a_{e})=0.116\%$. Table~\ref{tab:spread}
+gives the two contributions. Equation~(\ref{eq:S_spread}) reproduces the
+deposited parametric map (21 amplitudes, 10 pulse lengths) to
+$3.5\times10^{-7}$ degrees, the difference being the resolution of the grid on
+which the map locates the peak, and it agrees to $3\times10^{-8}$ degrees with
+a direct integration of the BMT equation over 49 CEP values, in which the angle
+is unwrapped along the trajectory and the extremes over the CEP are taken from
+the integration itself, for the ten amplitudes from $0.1$ to $100$
+of Table~\ref{tab:spread}.
+
+The amplitude continuation uses the continuously unwrapped rotation angle
+$\Sigma_{\mathrm{unwrap}}=\Sigma$ of \Meq{eq:sigma}{17}. Beyond a half-turn,
+this quantity must be distinguished from the principal angular separation
+between the instantaneous and initial polarization directions,
+$\theta_{\mathrm{sep}}(\eta)=\arccos[\bm{\zeta}(\eta)\cdot\bm{\zeta}_{i}]\in[0,\pi]$.
+The two coincide as long as $|\Sigma|\le\pi$, that is for
+$|a_{x}|\le58.7195$ at the physical anomaly; the peak spreads computed with the
+two definitions agree to $10^{-12}$ degrees for every amplitude up to $a_{0}=58$.
+Above that, the CEP spread of the peak separation,
+$D_{\mathrm{sep}}=\min(\Sigma^{\max}_{+},\pi)-\min(\Sigma^{\max}_{-},\pi)$,
+differs from $D$: for $N=2$ it is $0.92^{\circ}$ at $a_{0}=60$, $0.54^{\circ}$ at
+$a_{0}=63$ and zero for $a_{0}>67.5$, where both CEP extremes pass a
+half-turn, whereas $D=1.09^{\circ}$, $1.09^{\circ}$ and $1.21^{\circ}$ at
+$a_{0}=60$, $63$ and $100$. The minimum of $D$ and the crossover of $D_{0}$ and
+$D_{a}$ below therefore refer to the unwrapped angle only. The results at
+$a_{0}=0.42$, and all results of the article for $a_{0}\le2$, are unaffected.
+
+\begin{table}[!ht]
+\caption{CEP-induced spread of the peak rest-frame angle and its two
+contributions, Eq.~(\ref{eq:S_spread}), for the two-cycle $\cos^{2}$ pulse
+($b_{+}=1$, $b_{-}=0.869619$). The amplitudes above $a_{0}\approx2$ are outside
+the range of the parametric scan of the article, and those above
+$a_{0}\approx10$ are listed only to show the behavior of the formula; see the
+last column and Sec.~\ref{sec:validity_supp} for the conditions there. The
+forward displacement is $\tfrac{3}{32}Na_{0}^{2}\lambda$. All entries use the
+unwrapped angle; at $a_{0}=63$ and $100$ the spread of the principal angular
+separation is $0.54^{\circ}$ and $0$ (see text).}
+\label{tab:spread}
+\begin{ruledtabular}
+\begin{tabular}{rccccc}
+$a_{0}$ & $D_{0}$ & $D_{a}$ & $D$ & $D_{a}/D$ & forward displacement \\
+\hline
+$0.10$ & $0.74540^{\circ}$ & $0.00087^{\circ}$ & $0.74626^{\circ}$ & $0.12\%$ & $0.002\,\lambda$ \\
+$0.42$ & $3.02094^{\circ}$ & $0.00364^{\circ}$ & $3.02458^{\circ}$ & $0.12\%$ & $0.033\,\lambda$ \\
+$1.00$ & $6.13038^{\circ}$ & $0.00866^{\circ}$ & $6.13904^{\circ}$ & $0.14\%$ & $0.19\,\lambda$ \\
+$2.00$ & $7.97832^{\circ}$ & $0.01733^{\circ}$ & $7.99564^{\circ}$ & $0.22\%$ & $0.75\,\lambda$ \\
+$2.1447$ & $7.99773^{\circ}$ & $0.01858^{\circ}$ & $8.01630^{\circ}$ & $0.23\%$ & $0.86\,\lambda$ \\
+$5.00$ & $5.79935^{\circ}$ & $0.04331^{\circ}$ & $5.84267^{\circ}$ & $0.74\%$ & $4.7\,\lambda$ \\
+$10.0$ & $3.28412^{\circ}$ & $0.08663^{\circ}$ & $3.37075^{\circ}$ & $2.6\%$ & $19\,\lambda$ \\
+$30.0$ & $1.13951^{\circ}$ & $0.25989^{\circ}$ & $1.39940^{\circ}$ & $19\%$ & $169\,\lambda$ \\
+$63.0$ & $0.54478^{\circ}$ & $0.54576^{\circ}$ & $1.09054^{\circ}$ & $50\%$ & $744\,\lambda$ \\
+$100$ & $0.34345^{\circ}$ & $0.86629^{\circ}$ & $1.20975^{\circ}$ & $72\%$ & $1875\,\lambda$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The landmarks, for the unwrapped angle, are: for $N=2$, $D_{0}$ is largest at $a_{0}^{*}=2.1447$
+($7.9977^{\circ}$), the total spread at $a_{0}=2.1497$ ($8.0163^{\circ}$), the
+two contributions are equal at $a_{0}=62.94$ and the total has its minimum,
+$1.0905^{\circ}$, at $a_{0}=62.87$; for $N=8$ the corresponding values are
+$2.0096$ ($0.5488^{\circ}$), $2.0143$ ($0.5501^{\circ}$), $58.98$ and $58.91$
+($0.0747^{\circ}$). Over the scanned interval $0.1\le a_{0}\le2$ the spread is
+monotonic and the anomalous share $D_{a}/D$ lies between $0.116\%$ and
+$0.217\%$ for $N=2$ and reaches $0.230\%$ for $N=8$. The flattening seen in
+that interval is thus the approach to the maximum of $D_{0}$, produced by the
+arctangent alone; it is local, and it is not an asymptotic saturation. Whether
+the continuation to large $a_{0}$ has a physical meaning is a separate matter:
+at $a_{0}=63$ and 800~nm the reference intensity is
+$8.5\times10^{21}\,\mathrm{W\,cm^{-2}}$, the peak Lorentz factor of the
+electron initially at rest is about $2\times10^{3}$, and the electron is
+carried forward by 744 wavelengths during the two-cycle pulse, so that the
+plane-wave idealization would require a focal region of that length, although
+the quantum parameter ($1.9\times10^{-4}$) and the accumulated radiation
+reaction ($1.5\times10^{-4}$, Sec.~\ref{sec:validity_supp}) remain small.
+
+\subsection{Relation between the transient energy and the angle}
+
+For the electron initially at rest $\gamma-1=a_{x}^{2}/2$ at every phase, so
+$\Ekin=a_{x}^{2}m_{e}c^{2}/2$ and
+$|\Sigma|=2\arctan\sqrt{\Ekin/2m_{e}c^{2}}+a_{e}\sqrt{2\Ekin/m_{e}c^{2}}$
+[\Meq{eq:energy_angle}{28} of the article]. We checked both relations on four
+trajectories of the reference integrator ($a_{0}=0.42$, $2$ and $10$; $N=2$,
+$3$, $8$; \code{scripts/check_energy_spin_relation.py}):
+$|\gamma-1-a_{x}^{2}/2|\le1.4\times10^{-11}$ and the angle relation holds to
+$1.4\times10^{-6}$~rad, the latter being limited by the square root, which
+amplifies the integration error of $\gamma$ where $\Ekin\to0$. The peaks of
+the energy and of the angle occur at the same phase. The CEP dependences of
+the two quantities are therefore consequences of the same dependence of
+$a_{\max}$ on the CEP.
+
+\section{Higher-order correction to the holonomy}
+\label{sec:holonomy_supp}
+
+\subsection{Definitions}
+
+After a pulse with $\bm{a}_{\perp}=0$ before and after, the null rotation is
+the identity and the net rest-frame rotation is the anomalous factor $V(T)$ of
+Eq.~(\ref{eq:S_factorization}). By Eq.~(\ref{eq:S_restframe}) it is governed,
+in the rest frame of the initial four-velocity and for any initial momentum, by
+\begin{equation}
+\frac{\ud\bm{w}}{\ud\eta}=\bm{c}'(\eta)\times\bm{w},\qquad
+\bm{c}(\eta)=a_{e}\,\bm{a}_{\perp}(\eta)\times\hat{\bm z}=a_{e}(a_{y},-a_{x},0) ,
+\label{eq:S_w}
+\end{equation}
+written here in the basis in which the propagation direction is $\hat{\bm z}$.
+Three quantities can be called ``the rotation angle'' and they differ beyond
+leading order: (a) the azimuthal angle $\Theta_{\mathrm{az}}$ through which an
+initially transverse polarization, $\bm{w}(0)=\hat{\bm x}$, has turned about
+$\hat{\bm z}$; this is the quantity computed in the article and in the
+deposited \code{run_holonomy_highprec.py}, where the residual is defined as
+$|\Theta_{\mathrm{az}}|/(\tfrac12a_{e}^{2}|\mathcal{A}|)-1$ with
+$\mathcal{A}=\tfrac38\pi Na_{0}^{2}$ for the circular $\cos^{2}$ pulse, the
+angle being taken as $\mathrm{atan2}$ of the transverse components, which is
+unambiguous for an angle of order $10^{-7}$~rad; (b) the angle
+$\Theta_{\mathrm{op}}$ of the rotation operator $V(T)$ itself; and (c) the polar
+angle acquired by an initially longitudinal polarization. We define the
+coefficients $\Kaz$ and $\Kop$ by
+$|\Theta_{\mathrm{az,op}}|=\tfrac12a_{e}^{2}|\mathcal{A}|\,[1-K_{\mathrm{az,op}}a_{e}^{2}a_{0}^{2}+O(a_{e}^{4})]$,
+with $a_{0}$ normalized as in \Meq{eq:ellip}{33} of the article, for which the
+peak of $|\bm{a}_{\perp}|$ is $a_{0}/\sqrt{1+\delta^{2}}$ at the maximum of the
+envelope when $\delta\le1$.
+
+\subsection{Derivation}
+
+The generator of Eq.~(\ref{eq:S_w}) is a total derivative, but rotations about
+different axes do not commute, so $\bm{c}(T)=0$ does not imply a vanishing net
+rotation. We remove the part that does integrate. Let
+$R_{c}=\exp([\bm{c}]_{\times})$ be the rotation through the vector
+$\bm{c}(\eta)$, with $[\bm{c}]_{\times}\bm{w}=\bm{c}\times\bm{w}$, and set
+$\bm{w}=R_{c}\tilde{\bm w}$. Since $\bm{c}=0$ before and after the pulse,
+$\tilde{\bm w}=\bm{w}$ there. With the angular velocity of $R_{c}$,
+$\bm{\omega}_{c}=\bm{c}'+\frac{1-\cos\theta}{\theta^{2}}\,\bm{c}\times\bm{c}'
++\frac{\theta-\sin\theta}{\theta^{3}}\,\bm{c}\times(\bm{c}\times\bm{c}')$,
+$\theta=|\bm{c}|=a_{e}|\bm{a}_{\perp}|$, one finds
+$\ud\tilde{\bm w}/\ud\eta=\bm{g}\times\tilde{\bm w}$ with
+$\bm{g}=R_{c}^{-1}(\bm{c}'-\bm{\omega}_{c})$. For $\bm{c}$ of
+Eq.~(\ref{eq:S_w}),
+\begin{equation}
+\bm{c}\times\bm{c}'=a_{e}^{2}\,\ell\,\hat{\bm z},\qquad
+\bm{c}\times(\bm{c}\times\bm{c}')=-a_{e}^{3}\,\ell\,\bm{a}_{\perp},\qquad
+\ell=a_{x}a_{y}'-a_{y}a_{x}' ,
+\label{eq:S_cc}
+\end{equation}
+and, expanding $R_{c}^{-1}\hat{\bm z}=\hat{\bm z}+a_{e}\bm{a}_{\perp}
+-\tfrac12a_{e}^{2}|\bm{a}_{\perp}|^{2}\hat{\bm z}+\dots$ and
+$R_{c}^{-1}\bm{a}_{\perp}=\bm{a}_{\perp}-a_{e}|\bm{a}_{\perp}|^{2}\hat{\bm z}+\dots$,
+\begin{equation}
+\bm{g}=-\tfrac12a_{e}^{2}\,\ell\,\hat{\bm z}-\tfrac13a_{e}^{3}\,\ell\,\bm{a}_{\perp}
++\tfrac18a_{e}^{4}\,\ell\,|\bm{a}_{\perp}|^{2}\hat{\bm z}+O(a_{e}^{5}) ,
+\label{eq:S_generator}
+\end{equation}
+where the coefficient $\tfrac18=\tfrac14+\tfrac1{24}-\tfrac16$ collects the
+three contributions of order $a_{e}^{4}$ along $\hat{\bm z}$. The generator
+starts at second order and its leading part is along the fixed direction
+$\hat{\bm z}$. The net rotation vector follows from the Magnus
+expansion~\cite{Magnus1954,Blanes2009},
+$\bm{\Omega}=\int\bm{g}\,\ud\eta+\tfrac12\int\!\!\int_{\eta_{2}<\eta_{1}}
+\bm{g}(\eta_{1})\times\bm{g}(\eta_{2})\,\ud\eta_{2}\ud\eta_{1}+\dots$. The
+second term involves $\hat{\bm z}\times\hat{\bm z}=0$ at order $a_{e}^{4}$, is
+of order $a_{e}^{5}$ and transverse through the product of the second- and
+third-order parts of $\bm{g}$, and contributes to the $z$ component only at
+order $a_{e}^{6}$. All terms needed to order $a_{e}^{4}$ in $\Omega_{z}$ and to
+order $a_{e}^{3}$ in $\bm{\Omega}_{\perp}$ are therefore contained in the first
+term:
+\begin{equation}
+\Omega_{z}=-\tfrac12a_{e}^{2}\mathcal{A}+\tfrac18a_{e}^{4}I_{4}+O(a_{e}^{6}),\qquad
+\bm{\Omega}_{\perp}=-\tfrac13a_{e}^{3}\bm{J}+O(a_{e}^{5}),\qquad
+I_{4}=\int\ell\,|\bm{a}_{\perp}|^{2}\ud\eta,\quad\bm{J}=\int\ell\,\bm{a}_{\perp}\ud\eta .
+\label{eq:S_omega}
+\end{equation}
+The leading term is the holonomy of Ref.~\cite{Akintsov2026holonomy}, and the
+absence of a third-order term in $\Omega_{z}$ agrees with the statement proved
+there that the remainder is of order $a_{e}^{4}$. The three angles follow.
+Rotating $\hat{\bm x}$ by $\bm{\Omega}$ changes its azimuth by $\Omega_{z}$ up
+to terms of relative order $a_{e}^{4}$ (they involve
+$\Omega_{x}\Omega_{y}$ and $\Omega_{z}\Omega_{\perp}^{2}$), the operator angle
+is $|\bm{\Omega}|=|\Omega_{z}|(1+\Omega_{\perp}^{2}/2\Omega_{z}^{2}+\dots)$,
+and the tilt of an initially longitudinal polarization is
+$|\bm{\Omega}_{\perp}|$. Hence
+\begin{equation}
+\Kaz=\frac{I_{4}}{4\mathcal{A}\,a_{0}^{2}},\qquad
+\Kop=\Kaz-\frac{2|\bm{J}|^{2}}{9\mathcal{A}^{2}a_{0}^{2}},\qquad
+\text{tilt}=\tfrac13a_{e}^{3}|\bm{J}|+O(a_{e}^{5}) .
+\label{eq:S_K}
+\end{equation}
+
+\subsection{Closed forms}
+
+For the pulse family of the article,
+$a_{x}=\alpha\mathcal{E}\cos\psi$, $a_{y}=\beta\mathcal{E}\sin\psi$ with
+$\psi=\eta+\CEP$, $\alpha=a_{0}/\sqrt{1+\delta^{2}}$ and $\beta=\delta\alpha$,
+the terms with $\mathcal{E}'$ cancel in $\ell$ and
+$\ell=\alpha\beta\,\mathcal{E}^{2}$, so that
+$\mathcal{A}=\alpha\beta\int\mathcal{E}^{2}\ud\eta$ does not depend on the CEP.
+Then
+\begin{equation}
+\Kaz=\frac{1}{8}\frac{\int\mathcal{E}^{4}\ud\eta}{\int\mathcal{E}^{2}\ud\eta}
++\frac{1}{8}\,\frac{1-\delta^{2}}{1+\delta^{2}}\,
+\frac{\int\mathcal{E}^{4}\cos2\psi\,\ud\eta}{\int\mathcal{E}^{2}\ud\eta},\qquad
+\bm{J}=\alpha\beta\int\mathcal{E}^{3}\,(\alpha\cos\psi,\ \beta\sin\psi)\,\ud\eta .
+\label{eq:S_Kgeneral}
+\end{equation}
+For circular polarization the second term vanishes and $\Kaz$ is the envelope
+moment $\tfrac18\langle\mathcal{E}^{4}\rangle/\langle\mathcal{E}^{2}\rangle$.
+For $\mathcal{E}=\sin^{2}(\eta/2N)$ on $[0,2\pi N]$ with integer $N$,
+$\langle\mathcal{E}^{2}\rangle=3/8$ and $\langle\mathcal{E}^{4}\rangle=35/128$,
+and the oscillating integrals select the Fourier components of
+$\mathcal{E}^{4}=\sin^{8}$ and $\mathcal{E}^{3}=\sin^{6}$ at the frequencies $2$
+and $1$ of the carrier, which exist only for $N\le2$ and $N\le3$,
+respectively:
+\begin{equation}
+\Kaz=\frac{35}{384}+c_{4}(N)\,\frac{1-\delta^{2}}{1+\delta^{2}}\cos2\CEP,\qquad
+\Kop=\Kaz-\frac{32}{81}\,c_{3}(N)^{2}\,
+\frac{\cos^{2}\CEP+\delta^{2}\sin^{2}\CEP}{1+\delta^{2}} ,
+\label{eq:S_Kclosed}
+\end{equation}
+\begin{equation}
+c_{4}(1)=\tfrac{7}{192},\quad c_{4}(2)=\tfrac{1}{768},\quad c_{4}(N\ge3)=0;\qquad
+c_{3}(1)=-\tfrac{15}{32},\quad c_{3}(2)=\tfrac{3}{16},\quad
+c_{3}(3)=-\tfrac{1}{32},\quad c_{3}(N\ge4)=0 .
+\label{eq:S_c}
+\end{equation}
+Thus $\Kaz=35/384$ exactly at this order for circular polarization and any
+integer $N$, and for any ellipticity and CEP when $N\ge3$; for circular
+polarization $\Kop=55/1152$ at $N=1$, $97/1152$ at $N=2$,
+$35/384-1/5184$ at $N=3$ and $35/384$ for $N\ge4$. For other envelopes the
+coefficient is different: $\tfrac18\langle\sin^{16}\rangle/\langle\sin^{8}\rangle
+=1287/14336=0.0897740$ for a $\sin^{4}$ envelope, and $1/8$ for a plateau of
+constant amplitude. The latter agrees with the expansion of the resummed
+plateau result of Ref.~\cite{Akintsov2026holonomy},
+$\Theta\simeq(\sqrt{1+a_{e}^{2}a_{c}^{2}}-1)\mathcal{A}/a_{c}^{2}
+=\tfrac12a_{e}^{2}\mathcal{A}(1-\tfrac14a_{e}^{2}a_{c}^{2}+\dots)$, in which
+$a_{c}$ is the radius of the circle, equal to $a_{0}/\sqrt2$ in the present
+normalization.
+
+\subsection{Tests against direct arbitrary-precision integration}
+
+Equation~(\ref{eq:S_w}) was integrated directly, without any expansion in the
+anomaly, by a quaternion Taylor method in arbitrary-precision arithmetic
+(\code{src/awr1129a/holonomy.py},
+\code{scripts/analyze_holonomy_correction.py}). The pulses are piecewise
+trigonometric polynomials, for which the Taylor coefficients of the generator
+are available in closed form at every expansion point, so the only numerical
+error is the truncation of an entire series, controlled to $10^{-27}$ at the
+30-digit setting; the norm of the quaternion is conserved to
+$2\times10^{-25}$. Three checks establish the integrator: it reproduces the 11
+values of the relative residual stored in the deposited
+\code{holonomy_highprec.json}, which were obtained by integrating the full
+BMT system with a different method, to $2\times10^{-20}$; reducing its step
+from $0.5$ to $0.25$ and $0.1$ does not change the results; and an independent
+general-purpose Taylor integrator (\texttt{mpmath.odefun}), which uses only
+pointwise values of the field, gives the same rotation to a relative
+$2\times10^{-25}$ in the two cases tried.
+
+Table~\ref{tab:Ktests} compares the computed coefficients with
+Eqs.~(\ref{eq:S_K})--(\ref{eq:S_Kclosed}); the predictions were evaluated both
+by quadrature of Eq.~(\ref{eq:S_K}) and from the closed forms, which agree to
+the working precision. In all 71 integrations, which cover 55 distinct
+combinations of the parameters (three CEP values at each of
+$N=1,2,3,4,8,16$ for circular polarization; $\delta=0.25,0.5,0.75,1$ at $N=2$
+and $4$; $\sin^{4}$ and flat-top envelopes; amplitude, anomaly and CEP scans)
+and repeat some of them at other step sizes and working precisions, the
+computed and predicted coefficients differ by
+less than
+$4\times10^{-8}$ at the physical anomaly, and the difference has the size and
+the scaling of the next order: for the circular two-cycle pulse
+$\Kaz=35/384-0.0198\,a_{e}^{2}a_{0}^{2}$. The coefficient of the last term,
+obtained from the difference between the computed and the predicted
+coefficient, is $-0.01978075$ at the physical anomaly for all six amplitudes
+between $0.05$ and $1.2$, to the seven digits given, and it changes by
+$5\times10^{-5}$ of its value when the anomaly is raised to $0.05$. The polar tilt of an initially longitudinal polarization agrees with
+$\tfrac13a_{e}^{3}|\bm{J}|$ to a relative $2\times10^{-7}$ for the circular
+two-cycle pulse, where it is $1.604\times10^{-11}$~rad. The expansion parameter
+is $a_{e}a_{0}$; at the physical anomaly the two-term result is accurate to
+better than $10^{-6}$ of the correction itself for $a_{0}\lesssim1$, and the
+expansion would lose its meaning only for $a_{e}a_{0}\sim1$, that is
+$a_{0}\sim10^{3}$, far outside the range in which the classical model applies.
+
+\begin{table}[!ht]
+\caption{Coefficients of the $O(a_{e}^{4})$ correction to the holonomy: direct
+arbitrary-precision integration (30 digits) against
+Eqs.~(\ref{eq:S_K})--(\ref{eq:S_Kclosed}), for $a_{0}=0.42$ and the physical
+anomaly. ``Flat $n_{r}$'' denotes a flat-top envelope with $\sin^{2}$ ramps of
+$n_{r}$ cycles. The differences between computed and predicted values
+($\approx-5\times10^{-9}$) are the next order of the expansion.}
+\label{tab:Ktests}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+Envelope & $\delta$ & $N$ & $\CEP$ & $\Kaz$ computed & $\Kaz$ predicted & $\Kop$ computed & $\Kop$ predicted \\
+\hline
+$\cos^{2}$ & $1$ & 1 & $0.7$ & $0.0911458326$ & $0.0911458333$ & $0.0477430545$ & $0.0477430556$ \\
+$\cos^{2}$ & $1$ & 2 & $0.7$ & $0.0911458286$ & $0.0911458333$ & $0.0842013852$ & $0.0842013889$ \\
+$\cos^{2}$ & $1$ & 3 & $0.7$ & $0.0911458284$ & $0.0911458333$ & $0.0909529273$ & $0.0909529321$ \\
+$\cos^{2}$ & $1$ & 4 & $0.7$ & $0.0911458286$ & $0.0911458333$ & $0.0911458286$ & $0.0911458333$ \\
+$\cos^{2}$ & $1$ & 8 & $0.7$ & $0.0911458288$ & $0.0911458333$ & $0.0911458288$ & $0.0911458333$ \\
+$\cos^{2}$ & $1$ & 16 & $0.7$ & $0.0911458289$ & $0.0911458333$ & $0.0911458289$ & $0.0911458333$ \\
+$\cos^{2}$ & $0.25$ & 2 & $0$ & $0.0922947285$ & $0.0922947304$ & $0.0792228338$ & $0.0792228350$ \\
+$\cos^{2}$ & $0.25$ & 2 & $\pi/2$ & $0.0899969345$ & $0.0899969363$ & $0.0891799415$ & $0.0891799428$ \\
+$\cos^{2}$ & $0.5$ & 2 & $0$ & $0.0919270794$ & $0.0919270833$ & $0.0808159697$ & $0.0808159722$ \\
+$\cos^{2}$ & $0.5$ & 2 & $0.7$ & $0.0912786169$ & $0.0912786202$ & $0.0836259767$ & $0.0836259793$ \\
+$\cos^{2}$ & $0.5$ & 2 & $\pi/2$ & $0.0903645795$ & $0.0903645833$ & $0.0875868029$ & $0.0875868056$ \\
+$\cos^{2}$ & $0.75$ & 2 & $0$ & $0.0915104114$ & $0.0915104167$ & $0.0826215244$ & $0.0826215278$ \\
+$\cos^{2}$ & $0.5$ & 4 & $0.7$ & $0.0911458301$ & $0.0911458333$ & $0.0911458301$ & $0.0911458333$ \\
+$\sin^{4}$ & $1$ & 4 & $0.7$ & $0.0897739906$ & $0.0897739955$ & $0.0893881490$ & $0.0893881537$ \\
+$\sin^{4}$ & $0.5$ & 8 & $0.7$ & $0.0897739924$ & $0.0897739955$ & $0.0897739924$ & $0.0897739955$ \\
+Flat 2 & $1$ & 8 & $0.7$ & $0.1157670388$ & $0.1157670455$ & $0.1157670388$ & $0.1157670455$ \\
+Flat 1 & $1$ & 6 & $0.3$ & $0.1196545982$ & $0.1196546053$ & $0.1194814681$ & $0.1194814751$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{CEP dependence and range of validity}
+
+At leading order the net rotation depends on the pulse only through the area
+$\mathcal{A}$ and is independent of the CEP. Equation~(\ref{eq:S_Kclosed})
+shows that this ceases to hold at order $a_{e}^{4}$: for the azimuthal angle
+when $N\le2$, through $c_{4}$, and for the operator angle also when $N=3$,
+through $c_{3}$ (both only for $\delta<1$). For $\delta=0.5$, $N=2$ and $a_{0}=0.42$ the predicted variation of
+$\Theta_{\mathrm{az}}$ over the CEP is
+$\tfrac12a_{e}^{4}a_{0}^{2}|\mathcal{A}|\cdot2c_{4}(1-\delta^{2})/(1+\delta^{2})
+=8.287\times10^{-17}$~rad peak to peak, a fraction $3.7\times10^{-10}$ of the
+rotation; the direct integration over eight CEP values gives
+$8.287\times10^{-17}$~rad. For the operator angle the variation is larger,
+$3.6\times10^{-16}$~rad or $1.6\times10^{-9}$ of the rotation, through the term
+with $c_{3}$. Both are below the $6\times10^{-16}$~rad to which the
+double-precision scan of the article found the net rotation CEP independent.
+
+The conditions differ for the three angles. At the order considered, the
+azimuthal-angle correction can depend on the CEP for one- and two-cycle pulses
+($c_{4}\neq0$); the correction to the full operator angle can retain a CEP
+dependence also for three-cycle pulses, through the transverse rotation-vector
+contribution $\bm{\Omega}_{\perp}$ ($c_{3}(3)=-1/32$); and the magnitude of the
+tilt $|\bm{\Omega}_{\perp}|=\tfrac13a_{e}^{3}|\bm{J}|$ follows the operator
+angle. All three CEP dependences carry the factor $1-\delta^{2}$ and vanish for
+circular polarization, where the CEP only turns the direction of
+$\bm{\Omega}_{\perp}$---the direction of the tilt of an initially longitudinal
+polarization in fixed laboratory axes---about the propagation axis; for
+$N\ge4$ they vanish at this order. We checked these statements by direct
+arbitrary-precision integration (30 digits, $a_{0}=0.42$, anomaly inflated to
+$a_{e}=0.02$ so that the effects are well above the integration error; four
+CEP values; \code{scripts/check_holonomy_cep_dependence.py}). For $N=3$,
+$\delta=0.5$ the operator coefficient varies over the CEP by
+$2.31\times10^{-4}$, equal to the closed form
+$\tfrac{32}{81}c_{3}^{2}(1-\delta^{2})/(1+\delta^{2})$, while $\Kaz$ varies by
+$8\times10^{-9}$, at the level of the next order. For $N=2$, $\delta=0.5$ both
+vary ($1.56\times10^{-3}$ and $6.77\times10^{-3}$, as predicted). For
+$\delta=1$ the magnitudes of $\Kaz$, $\Kop$ and of the tilt are CEP independent
+at $N=2$, $3$ and $4$, and the azimuth of $\bm{\Omega}_{\perp}$ advances with
+the CEP. For $N=4$ the tilt is at most $1.0\times10^{-12}$~rad, the next order.
+
+In summary, the coefficient $0.09115$ of the article is $35/384$. It is exact
+at order $a_{e}^{4}$ for the azimuthal rotation in a circularly polarized
+$\cos^{2}$ pulse of any integer length, and for $N\ge3$ at any ellipticity and
+CEP. It is not a universal constant: it changes with the envelope shape, with
+the ellipticity and the CEP for one- and two-cycle pulses (the operator angle
+also for three-cycle pulses), and with the definition of the rotation angle. The expressions hold for
+$\bm{a}_{\perp}(0)=\bm{a}_{\perp}(T)=0$, an integer number of cycles in the
+closed forms of Eq.~(\ref{eq:S_Kclosed}) [Eq.~(\ref{eq:S_K}) is general], any
+initial momentum, and $a_{e}a_{0}\ll1$.
+
+\section{Quantum parameter, radiation reaction and pair production}
+\label{sec:validity_supp}
+
+\begin{sloppypar}
+All numbers of this section are computed by
+\code{scripts/calculate_quantum_parameters.py} and
+\code{scripts/estimate_radiation_reaction.py} for
+$\lambda_{L}=800$~nm.
+\end{sloppypar}
+
+\subsection{Quantum parameter and its maximum}
+
+For a plane wave $F^{\mu\nu}u_{\nu}$ has the invariant length
+$\omega\kappa|\bm{a}_{\perp}'|$ in the variables of Sec.~\ref{sec:units}, so
+the quantum nonlinearity parameter, the field in the rest frame of the
+electron in units of $E_{S}=m_{e}^{2}c^{3}/(|e|\hbar)$, is
+$\chi_{e}(\eta)=\kappa\,\epsL\,|\bm{a}_{\perp}'(\eta)|$~\cite{Ritus1985,DiPiazza2012}.
+The \emph{characteristic} value $\kappa\epsL a_{0}$ is often quoted in its
+place; whether it is also a bound has to be shown. For the linearly polarized
+pulse of the article
+$a_{x}'=a_{0}(\mathcal{E}'\cos\psi-\mathcal{E}\sin\psi)$ with
+$\psi=\eta+\CEP$, so that
+$|a_{x}'|\le a_{0}(\mathcal{E}^{2}+\mathcal{E}'^{2})^{1/2}$, and for
+$\mathcal{E}=\sin^{2}y$, $y=\eta/2N$,
+\begin{equation}
+\mathcal{E}^{2}+\mathcal{E}'^{2}
+=\sin^{2}y\,\Big[\sin^{2}y+\frac{\cos^{2}y}{N^{2}}\Big]\le1\qquad(N\ge1) ,
+\label{eq:S_bound}
+\end{equation}
+with equality only at the center of the pulse, where $\mathcal{E}=1$,
+$\mathcal{E}'=0$ and $|a_{x}'|=a_{0}|\sin\CEP|$. Hence
+$\max_{\eta,\CEP}|a_{x}'|=a_{0}$ exactly, attained at $\CEP=\pi/2$, and
+\begin{equation}
+\max_{\eta,\CEP}\chi_{e}=\kappa\,\epsL\,a_{0} .
+\label{eq:S_chimax}
+\end{equation}
+The numerical maximization (361 CEP values, a phase grid refined by a bounded
+search, and a grid twice as fine as a convergence check) returns
+$\max|a_{x}'|/a_{0}=1$ to all sixteen digits for $N=2$ and $N=8$, at
+$\CEP=\pi/2$ and $\eta=T/2$; the smallest peak field over the CEP is
+$0.9060\,a_{0}$ for $N=2$ and $0.9907\,a_{0}$ for $N=8$. For the elliptical
+pulse of the article the same argument gives
+$\max|\bm{a}_{\perp}'|=a_{0}/\sqrt{1+\delta^{2}}$ for $\delta\le1$
+(numerically $0.894427\,a_{0}$ at $\delta=0.5$ and $0.707107\,a_{0}$ at
+$\delta=1$). Table~\ref{tab:chi} lists the resulting maxima.
+
+\begin{table}[!ht]
+\caption{Maximum over phase and CEP of the quantum parameter
+$\chi_{e}=\kappa\epsL|\bm{a}_{\perp}'|$ for $a_{0}=0.42$ and
+$\lambda_{L}=800$~nm ($\epsL=3.0329\times10^{-6}$). The values are the same
+for $N=2$ and $N=8$.}
+\label{tab:chi}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Initial state & $\kappa$ & linear & $\delta=0.5$ & circular \\
+\hline
+At rest & $1$ & $1.2738\times10^{-6}$ & $1.1393\times10^{-6}$ & $9.0072\times10^{-7}$ \\
+Co-propagating, $\gamma_{0}=10$ & $0.050126$ & $6.3851\times10^{-8}$ & $5.7110\times10^{-8}$ & $4.5149\times10^{-8}$ \\
+Counter-propagating, $\gamma_{0}=10$ & $19.950$ & $2.5412\times10^{-5}$ & $2.2730\times10^{-5}$ & $1.7969\times10^{-5}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Quantum effects that are controlled by $\chi_{e}$---the recoil in the emission
+of a photon and the loop corrections to the spin
+coupling~\cite{Ilderton2020}---are thus suppressed by five to seven orders of
+magnitude. The spin-gradient (Stern--Gerlach) force is of order
+$\mu_{B}k|\bm{B}|$ against $|e|c|\bm{B}|$ for the Lorentz force, a ratio
+$\hbar k/(2m_{e}c)=\epsL/2$ for an electron at rest and $\kappa\epsL/2$ in
+general; it is not part of the BMT description~\cite{Wen2017}.
+
+\subsection{Radiation reaction}
+
+A small $\chi_{e}$ does not by itself show that radiation reaction is
+negligible, because its effect accumulates over the pulse. In the variables of
+Sec.~\ref{sec:units} the Landau--Lifshitz equation~\cite{LandauLifshitz2} is
+\begin{equation}
+\frac{\ud u^{\mu}}{\ud\tau}=s f^{\mu}+\sigma\Big[s\frac{\ud F^{\mu\nu}}{\ud\tau}u_{\nu}
++F^{\mu\lambda}f_{\lambda}+(f\cdot f)\,u^{\mu}\Big],\qquad
+f^{\mu}=F^{\mu\nu}u_{\nu},\qquad s=\frac{q}{|e|}=-1,\qquad
+\sigma=\frac{2}{3}\alpha\,\epsL=\frac{2}{3}\frac{r_{e}\omega_{L}}{c} ,
+\label{eq:S_LL}
+\end{equation}
+with $r_{e}$ the classical electron radius; $\sigma=1.4755\times10^{-8}$ at
+800~nm (the two expressions agree to $2\times10^{-11}$ with the CODATA
+values). For a plane wave $n_{\mu}F^{\mu\nu}=0$, so only the last term changes
+$\kappa=n\cdot u$, and with $f\cdot f=-\omega^{2}\kappa^{2}|\bm{a}_{\perp}'|^{2}$
+\begin{equation}
+\frac{\ud\kappa}{\ud\eta}=-\sigma\kappa^{2}|\bm{a}_{\perp}'|^{2}
+\quad\Longrightarrow\quad
+\kappa(\eta)=\frac{\kappa_{i}}{1+\sigma\kappa_{i}\int_{\eta_{i}}^{\eta}|\bm{a}_{\perp}'|^{2}\ud\eta'} ,
+\label{eq:S_kappaLL}
+\end{equation}
+the plane-wave solution of Ref.~\cite{DiPiazza2008}. We verified
+Eq.~(\ref{eq:S_kappaLL}) against a direct numerical integration of
+Eq.~(\ref{eq:S_LL}), which makes no use of it, for four initial momenta and
+$\sigma$ inflated to $10^{-4}$--$10^{-2}$: the two agree to $3\times10^{-13}$.
+For the pulse of the article the integral is elementary and independent of the
+CEP,
+\begin{equation}
+\int_{0}^{T}|a_{x}'|^{2}\ud\eta=\frac{\pi a_{0}^{2}(3N^{2}+1)}{8N}
+=0.450269\ (N=2),\qquad1.671190\ (N=8) ,
+\label{eq:S_rrint}
+\end{equation}
+which the quadrature reproduces to $4\times10^{-16}$ for every CEP. The
+accumulated radiation-reaction parameter
+$\mathcal{R}=\sigma\kappa_{i}\int|a_{x}'|^{2}\ud\eta$, the relative decrease of
+$\kappa$ over the pulse, and the characteristic photon-number scale
+$N_{\gamma}=\tfrac23\alpha\int|a_{x}'|^{2}\ud\eta$, the energy radiated
+according to the Larmor formula~\cite{LandauLifshitz2} divided by
+$\hbar\omega_{L}$, are given in Table~\ref{tab:rr}. Dividing the estimated
+radiated energy by $\hbar\omega_{L}$ provides a characteristic photon-number
+scale, not a calculated photon-emission probability for the finite-bandwidth
+pulse; no emission spectrum was computed, and the probability of at least one
+emission was not evaluated.
+
+\begin{table}[!ht]
+\caption{Accumulated radiation reaction for $a_{0}=0.42$ and 800~nm:
+$\mathcal{R}=\sigma\kappa_{i}\int|a_{x}'|^{2}\ud\eta$ is the relative decrease
+of the light-front constant over the pulse; $N_{\gamma}$ is the classically
+radiated energy divided by $\hbar\omega_{L}$, a characteristic photon-number
+scale, and
+$W_{\mathrm{rad}}=N_{\gamma}\hbar\omega_{L}$ the energy radiated in the frame
+in which the electron is initially at rest.}
+\label{tab:rr}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & $N=2$ & $N=8$ \\
+\hline
+$\mathcal{R}$, electron initially at rest & $6.64\times10^{-9}$ & $2.47\times10^{-8}$ \\
+$\mathcal{R}$, co-propagating, $\gamma_{0}=10$ & $3.33\times10^{-10}$ & $1.24\times10^{-9}$ \\
+$\mathcal{R}$, counter-propagating, $\gamma_{0}=10$ & $1.33\times10^{-7}$ & $4.92\times10^{-7}$ \\
+$N_{\gamma}$ & $2.19\times10^{-3}$ & $8.13\times10^{-3}$ \\
+$W_{\mathrm{rad}}$ & $3.4\times10^{-3}$~eV & $1.26\times10^{-2}$~eV \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Effect on the net rotation.} With radiation reaction the transverse
+momentum no longer returns to its initial value and $\kappa$ changes, so the
+cancellation that makes the net rotation vanish is no longer exact. We
+estimated the residual by integrating Eq.~(\ref{eq:S_LL}) together with the
+BMT equation written for the actual acceleration, that is, with the additional
+term $-u^{\mu}(S\cdot a_{\mathrm{rr}})$ for the radiation-reaction acceleration
+$a_{\mathrm{rr}}$, which preserves $S\cdot u=0$ (the runs that verify
+Eq.~(\ref{eq:S_LL}) hold it to $2\times10^{-12}$).
+Since a rotation of order $10^{-10}$~rad cannot be resolved at the physical
+$\sigma$ against an integration error of $10^{-12}$~rad with certainty of its
+scaling, the net rotation was computed at $\sigma=10^{-2}$, $5\times10^{-3}$
+and $2.5\times10^{-3}$, fitted by $c_{1}\sigma+c_{2}\sigma^{2}$ in the least-squares
+sense (for $N=2$ the residuals of the fit are below $10^{-9}$~rad, against
+rotations of up to $3\times10^{-4}$~rad), and extrapolated to the physical
+value, at which the quadratic term contributes less than $10^{-7}$ of the
+result at $\CEP=0$ and $0.7$. For the electron initially at
+rest and $N=2$ we find
+$c_{1}=-3.09\times10^{-2}$ at $\CEP=0$, $-2.36\times10^{-2}$ at $\CEP=0.7$ and
+of order $10^{-6}$ at $\CEP=\pi/2$, that is, net rotations of
+$-4.56\times10^{-10}$~rad ($-2.6\times10^{-8}$ degrees),
+$-3.49\times10^{-10}$~rad and about $10^{-14}$~rad; the first two are in the
+ratio $\cos0.7$, so the effect is CEP dependent and largest where the
+transient is largest. To test the extrapolation we refitted the three stored
+net rotations of every case with the same model on each pair of $\sigma$
+values (\code{scripts/check_radiation_fit_sensitivity.py}). For $N=2$ at
+$\CEP=0$ and $0.7$ the pair fits agree with the three-point fit to
+better than $5\times10^{-5}$ of $c_{1}$; these two coefficients are resolved. At
+$\CEP=\pi/2$ the pair fits give $c_{1}$ between $2\times10^{-7}$ and
+$9\times10^{-7}$, so only the order of magnitude, a net rotation of order
+$10^{-14}$~rad, is supported. For $N=8$ the fitted coefficients
+($2.4\times10^{-10}$, $1.8\times10^{-10}$ and $6\times10^{-12}$ at the three
+CEP values) lie below the resolution $4\times10^{-10}$ set by the integration
+error and change by factors of up to three between the pair fits: the linear
+coefficient was not resolved by the present extrapolation procedure, and we
+therefore do not assign a physical upper bound to the net rotation from this
+calculation. The estimate contains the kinematic effect of the classical
+radiative recoil only. It does not contain spin-dependent radiation (radiative
+polarization)~\cite{Seipt2018}, which requires a quantum treatment of the
+emission; the photon-number scale $N_{\gamma}$ of Table~\ref{tab:rr} is not a
+bound on its weight.
+
+\subsection{Vacuum pair production}
+
+In the variables of Sec.~\ref{sec:units} the plane wave has
+$\bm{B}=\hat{\bm z}\times\bm{E}$, so that both field invariants vanish
+identically, $\bm{E}^{2}-\bm{B}^{2}=0$ and $\bm{E}\cdot\bm{B}=0$, or
+$\bm{E}_{\mathrm{ph}}^{2}-c^{2}\bm{B}_{\mathrm{ph}}^{2}=0$ and
+$\bm{E}_{\mathrm{ph}}\cdot\bm{B}_{\mathrm{ph}}=0$ in SI units (numerically
+below $3\times10^{-17}$ for the fields used). The rate of spontaneous pair
+creation from the vacuum is a function of these invariants and vanishes with
+them~\cite{Schwinger1951,DiPiazza2012,Fedotov2023}, whatever the intensity and
+the frequency; in addition the field strength of the present pulses is
+$1.27\times10^{-6}$ of the critical one. The statement is limited to this
+process and this field configuration. It does not hold for a focused pulse or
+for colliding pulses, in which the invariants do not vanish, and it says
+nothing about other quantum-electrodynamic processes, such as the emission of
+photons by the electron, whose characteristic scale is estimated above.
+
+\subsection{Larger amplitudes}
+
+Table~\ref{tab:largea0} gives the same quantities for the amplitudes to which
+\Mfig{fig:param}{2}(b) of the article is continued, for the electron initially
+at rest in the two-cycle pulse. The quantum parameter and the accumulated
+radiation reaction remain small up to $a_{0}\sim10^{2}$; what fails first is
+the plane-wave idealization, because the forward displacement
+$\tfrac{3}{32}Na_{0}^{2}\lambda$ grows quadratically.
+
+\begin{table}[!ht]
+\caption{Conditions at larger amplitudes for an electron initially at rest in
+the two-cycle pulse at 800~nm: reference intensity, maximum quantum parameter
+$\epsL a_{0}$, accumulated radiation-reaction parameter $\mathcal{R}$, peak
+Lorentz factor $1+a_{0}^{2}/2$ and forward displacement during the pulse.}
+\label{tab:largea0}
+\begin{ruledtabular}
+\begin{tabular}{rccccc}
+$a_{0}$ & $I_{\mathrm{ref}}$ ($\mathrm{W\,cm^{-2}}$) & $\chi_{e}^{\max}$ & $\mathcal{R}$ & $\gamma_{\max}$ & displacement \\
+\hline
+$0.42$ & $3.77\times10^{17}$ & $1.27\times10^{-6}$ & $6.64\times10^{-9}$ & $1.088$ & $0.033\,\lambda$ \\
+$1$ & $2.14\times10^{18}$ & $3.03\times10^{-6}$ & $3.77\times10^{-8}$ & $1.5$ & $0.19\,\lambda$ \\
+$2$ & $8.55\times10^{18}$ & $6.07\times10^{-6}$ & $1.51\times10^{-7}$ & $3$ & $0.75\,\lambda$ \\
+$5$ & $5.34\times10^{19}$ & $1.52\times10^{-5}$ & $9.42\times10^{-7}$ & $13.5$ & $4.7\,\lambda$ \\
+$10$ & $2.14\times10^{20}$ & $3.03\times10^{-5}$ & $3.77\times10^{-6}$ & $51$ & $19\,\lambda$ \\
+$30$ & $1.92\times10^{21}$ & $9.10\times10^{-5}$ & $3.39\times10^{-5}$ & $451$ & $169\,\lambda$ \\
+$63$ & $8.48\times10^{21}$ & $1.91\times10^{-4}$ & $1.49\times10^{-4}$ & $1986$ & $744\,\lambda$ \\
+$100$ & $2.14\times10^{22}$ & $3.03\times10^{-4}$ & $3.77\times10^{-4}$ & $5001$ & $1875\,\lambda$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Validity of the plane-wave approximation for a focused pulse}
+\label{sec:focus_supp}
+
+\subsection{Field model}
+
+Lengths are in units of $c/\omega_{L}$ ($k=1$) and the waist is $w_{0}$;
+$\varepsilon=1/(kw_{0})$ is the diffraction angle and $z_{R}=kw_{0}^{2}/2$ the
+Rayleigh range. Inside its support the pulse of the article is exactly a sum of
+three monochromatic waves,
+\begin{equation}
+a_{0}\sin^{2}\!\Big(\frac{\eta}{2N}\Big)\cos(\eta+\CEP)
+=a_{0}\sum_{j=0}^{2}c_{j}\cos(\nu_{j}\eta+\CEP),\qquad
+(c_{j},\nu_{j})=\big(\tfrac12,1\big),\ \big(-\tfrac14,1+\tfrac1N\big),\
+\big(-\tfrac14,1-\tfrac1N\big) .
+\label{eq:S_threecolour}
+\end{equation}
+Each of them is focused as a fundamental Gaussian beam of the vector
+potential, polarized along $x$ and propagating along $z$ with the focus at
+$z=0$,
+\begin{equation}
+A_{x}^{(j)}=a_{\mathrm{pot}}c_{j}\,\mathrm{Re}\Big\{\psi_{j}(\bm{r})\,
+e^{i[\nu_{j}(t-z)+\CEP]}\Big\},\qquad
+\psi_{j}=\frac{1}{f_{j}}\exp\Big[-\frac{x^{2}+y^{2}}{w_{j}^{2}f_{j}}\Big],\qquad
+f_{j}=1-\frac{iz}{z_{Rj}},\qquad z_{Rj}=\frac{\nu_{j}w_{j}^{2}}{2} ,
+\label{eq:S_gauss}
+\end{equation}
+which solves the paraxial wave equation for that frequency exactly, so that no
+slowly-varying-envelope approximation in time is made. Two choices of the
+waists were used: a common Rayleigh range, $w_{j}^{2}=w_{0}^{2}/\nu_{j}$ (an
+``isodiffracting'' pulse~\cite{Porras1998}, for which the on-axis waveform is
+the plane-wave pulse at every $z$ up to the factor $1/f$), and a common waist,
+$w_{j}=w_{0}$. The scalar potential follows from the Lorenz gauge,
+$\Phi^{(j)}=(i/\nu_{j})\partial_{x}A_{x}^{(j)}$ for the complex amplitudes,
+and all field components are derived from the potentials without further
+truncation,
+\begin{equation}
+\bm{E}=-\partial_{t}\bm{A}-\nabla\Phi,\qquad\bm{B}=\nabla\times\bm{A} .
+\label{eq:S_fields}
+\end{equation}
+The model thus contains the longitudinal components $E_{z}$ and $B_{z}$ (of
+first order in $\varepsilon$), the component $E_{y}$ and the second-order
+corrections to $E_{x}$ and
+$B_{y}$~\cite{Davis1979,Quesnel1998,Salamin2002}. The amplitude $a_{0}$ is
+defined as the amplitude of the electric field of the central frequency on the
+axis at the focus, which fixes
+$a_{\mathrm{pot}}=a_{0}/(1-2\varepsilon^{2})$. The sum of the three waves is
+periodic in $\eta$ with period $2\pi N$; the comparison is made over one
+period, between the nodes $\eta=0$ and $\eta=2\pi N$, and the field is set to
+zero outside it. On the axis these nodes are the double zeros of the
+plane-wave pulse; off the axis the three waves cancel there only approximately,
+and the switching surfaces are examined in Sec.~\ref{sec:focus_boundaries}.
+
+\paragraph*{Consistency with Maxwell's equations.} By construction
+$\nabla\cdot\bm{B}=0$ and Faraday's law hold identically. Gauss's law and
+Amp\`ere's law hold up to the term $\partial_{z}^{2}\psi_{j}$ neglected in the
+paraxial equation, of relative order $(kz_{R})^{-2}=4\varepsilon^{4}$. We
+checked this by fourth-order finite differences of the fields at 40 random
+points within the beam and the pulse, for both variants of the model and
+waists from $5\lambda$ to $20\lambda$
+(\code{scripts/check_focused_maxwell.py}). Relative to the field amplitude
+$a_{0}$, the residuals of the two identities are at the finite-difference
+floor (below $4\times10^{-10}$); the residual of Amp\`ere's law is between
+$1.3$ and $1.4$ times $4\varepsilon^{4}$ and scales as $\varepsilon^{4.00}$;
+and that of Gauss's law is at most $0.19\times4\varepsilon^{4}$ and falls as
+$\varepsilon^{5}$. The model is therefore consistent with Maxwell's
+equations through order $\varepsilon^{3}$ in the interior of the pulse; it is
+not valid for waists of the order of the wavelength, and the smallest waists of
+the scan ($2\lambda$--$3\lambda$) should be regarded as indicative. These
+interior tests say nothing about the switching surfaces, which are treated in
+Sec.~\ref{sec:focus_boundaries}.
+
+\subsection{Comparison procedure}
+
+The Lorentz and BMT equations are integrated in proper time (twelve equations,
+DOP853, tolerances $10^{-12}$ and $10^{-14}$) with the field of
+Eq.~(\ref{eq:S_fields}) evaluated on the computed trajectory. The electron is
+placed at the position $\bm{r}_{0}$ with four-velocity $u_{i}$ and polarization
+$\bm{\zeta}_{i}=\hat{\bm z}$ when its local phase $\eta=t-z$ is zero, and the
+integration ends when the local phase reaches $2\pi N$. The reference is the
+plane-wave solution of the article, \Meq{eq:transfer}{20}, for the plane wave
+whose electric-field waveform coincides with that of the focused field at
+$\bm{r}_{0}$; for an electron on the axis at the focus this is the pulse of
+the article with amplitude $a_{0}$, up to $O(\varepsilon^{2}/N)$ in the two
+side frequencies. For the relativistic electrons of
+Sec.~\ref{sec:focus_results} the nominal plane wave of the article (amplitude
+$a_{0}$, the same CEP) is used as the reference as well. The two solutions are
+compared at equal local phase of the electron, in the fixed laboratory axes,
+with the polarization defined in both by the inverse of the rotation-free boost of the instantaneous
+four-velocity. The measures are
+\begin{equation}
+\delta_{\kappa}=\max_{\eta}\frac{|\kappa(\eta)-\kappa_{i}|}{\kappa_{i}},\qquad
+\delta_{\zeta}=\max_{\eta}\big\|\bm{\zeta}_{\mathrm{focused}}(\eta)-\bm{\zeta}_{\mathrm{plane}}(\eta)\big\| ,
+\label{eq:S_deltas}
+\end{equation}
+and the net rotation, the angle between the polarization at the end of the
+period and the initial one (zero for the plane wave). As the acceptable error
+we take a given fraction of the effect of interest, the CEP-induced spread of
+the peak angle, $0.052789$~rad for $N=2$ and $0.003841$~rad for $N=8$; $1\%$
+and $10\%$ of it are used as thresholds. In the plane-wave limit of the same
+integrator (all focusing corrections switched off)
+$\delta_{\kappa}=10^{-15}$ and $\delta_{\zeta}=3\times10^{-12}$~rad, which is
+the numerical floor of the comparison.
+
+\subsection{Results}
+\label{sec:focus_results}
+
+\paragraph*{Electron at rest on the axis at the focus.} Table~\ref{tab:focus}
+and Fig.~\ref{fig:focus}(a) give the deviations. Both scale as $w_{0}^{-2}$
+(fitted exponents $-1.97$ to $-2.00$): $\delta_{\zeta}=(0.18$--$0.19)\varepsilon^{2}$
+for $N=2$ and $(0.47$--$0.49)\varepsilon^{2}$ for $N=8$ with the common
+Rayleigh range, $\delta_{\kappa}\approx0.32\,\varepsilon^{2}$ and
+$0.27\,\varepsilon^{2}$. The common-waist model gives the same
+$\delta_{\zeta}$ within $15\%$ for $N=2$ and within $3\%$ for $N=8$. The
+electron moves by less than $0.04\,w_{0}$ transversely and $0.01\,z_{R}$
+longitudinally in all cases, so the deviation is not due to its leaving the
+focal region but to the structure of the focused field over its orbit.
+
+\begin{table}[!ht]
+\caption{Focused pulse against the plane wave for an electron initially at
+rest on the axis at the focus ($a_{0}=0.42$, $\CEP=0.7$, common Rayleigh
+range): relative drift of the light-front constant, largest deviation of the
+polarization vector over the pulse, the same in units of the CEP-induced
+spread $D$ of the peak angle, and the net rotation left after the pulse.}
+\label{tab:focus}
+\begin{ruledtabular}
+\begin{tabular}{rcccccc}
+$N$ & $w_{0}/\lambda$ & $\varepsilon^{2}$ & $\delta_{\kappa}$ & $\delta_{\zeta}$ (rad) & $\delta_{\zeta}/D$ & net rotation (rad) \\
+\hline
+2 & 3 & $2.81\times10^{-3}$ & $8.97\times10^{-4}$ & $5.30\times10^{-4}$ & $1.0\times10^{-2}$ & $3.55\times10^{-4}$ \\
+2 & 5 & $1.01\times10^{-3}$ & $3.27\times10^{-4}$ & $1.94\times10^{-4}$ & $3.7\times10^{-3}$ & $1.31\times10^{-4}$ \\
+2 & 10 & $2.53\times10^{-4}$ & $8.21\times10^{-5}$ & $4.90\times10^{-5}$ & $9.3\times10^{-4}$ & $3.31\times10^{-5}$ \\
+2 & 20 & $6.33\times10^{-5}$ & $2.05\times10^{-5}$ & $1.23\times10^{-5}$ & $2.3\times10^{-4}$ & $8.30\times10^{-6}$ \\
+2 & 50 & $1.01\times10^{-5}$ & $3.29\times10^{-6}$ & $1.96\times10^{-6}$ & $3.7\times10^{-5}$ & $1.33\times10^{-6}$ \\
+2 & 100 & $2.53\times10^{-6}$ & $8.22\times10^{-7}$ & $4.91\times10^{-7}$ & $9.3\times10^{-6}$ & $3.32\times10^{-7}$ \\
+8 & 3 & $2.81\times10^{-3}$ & $7.41\times10^{-4}$ & $1.35\times10^{-3}$ & $3.5\times10^{-1}$ & $1.68\times10^{-5}$ \\
+8 & 5 & $1.01\times10^{-3}$ & $2.69\times10^{-4}$ & $4.91\times10^{-4}$ & $1.3\times10^{-1}$ & $6.81\times10^{-6}$ \\
+8 & 10 & $2.53\times10^{-4}$ & $6.76\times10^{-5}$ & $1.23\times10^{-4}$ & $3.2\times10^{-2}$ & $1.78\times10^{-6}$ \\
+8 & 20 & $6.33\times10^{-5}$ & $1.69\times10^{-5}$ & $3.09\times10^{-5}$ & $8.0\times10^{-3}$ & $4.51\times10^{-7}$ \\
+8 & 50 & $1.01\times10^{-5}$ & $2.71\times10^{-6}$ & $4.95\times10^{-6}$ & $1.3\times10^{-3}$ & $7.23\times10^{-8}$ \\
+8 & 100 & $2.53\times10^{-6}$ & $6.77\times10^{-7}$ & $1.24\times10^{-6}$ & $3.2\times10^{-4}$ & $1.81\times10^{-8}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.48\textwidth]{figS_focused.pdf}
+\caption{Focused pulse against the plane wave, $a_{0}=0.42$. (a) Largest
+deviation of the polarization vector over the pulse, in units of the
+CEP-induced spread of the peak angle, versus the waist, for an electron
+initially at rest on the axis at the focus ($N=2$ and $N=8$), for an electron
+initially at rest displaced by $w_{0}/2$ along the polarization direction, and
+for the co-propagating electron with $\gamma_{0}=10$; $\CEP=0.7$. The dotted
+lines mark the $1\%$ and $10\%$ thresholds. (b) Net rotation left by the
+focused two-cycle pulse for an electron initially at rest at the focus,
+multiplied by $(kw_{0})^{2}$, versus the CEP, for three waists. The plane-wave
+result is zero for every CEP.}
+\label{fig:focus}
+\end{figure}
+
+\paragraph*{Other initial positions.} Table~\ref{tab:focus_other} gives the
+deviations at $w_{0}=10\lambda$ for an electron initially at rest away from
+the focus (common-waist model, $N=2$), together with the exponent of their
+dependence on the waist between $5\lambda$ and $20\lambda$. A longitudinal
+displacement leaves the $\varepsilon^{2}$ scaling unchanged; the local waveform
+is then the pulse of the article with a reduced amplitude and with its CEP
+shifted by the Gouy phase $\arctan(z_{0}/z_{R})$~\cite{Lindner2004}, which the
+reference plane wave takes into account. A transverse displacement changes the
+scaling to $\varepsilon^{1}$: the deviation is then produced at first order by
+the transverse gradient of the field (displacement along the polarization
+direction) or by the longitudinal magnetic field (displacement perpendicular
+to it), and is larger by two orders of magnitude at $w_{0}=10\lambda$.
+
+\begin{table}[!ht]
+\caption{Electron initially at rest at other positions
+$(x_{0},y_{0},z_{0})$ in the focused two-cycle pulse, $w_{0}=10\lambda$,
+$\CEP=0.7$, common waist. The local amplitude is that of the reference plane
+wave relative to $a_{0}$; $p$ is the fitted exponent of
+$\delta_{\zeta}\propto w_{0}^{-p}$ between $5\lambda$ and $20\lambda$.}
+\label{tab:focus_other}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$(x_{0}/w_{0},\,y_{0}/w_{0},\,z_{0}/z_{R})$ & local amplitude & $\delta_{\kappa}$ & $\delta_{\zeta}$ (rad) & $\delta_{\zeta}/D$ & net rotation (rad) & $p$ \\
+\hline
+$(0,0,0)$ & $1.000$ & $6.53\times10^{-5}$ & $4.62\times10^{-5}$ & $8.8\times10^{-4}$ & $4.12\times10^{-5}$ & $1.97$ \\
+$(0.5,0,0)$ & $0.779$ & $6.31\times10^{-3}$ & $4.47\times10^{-3}$ & $8.5\times10^{-2}$ & $4.00\times10^{-3}$ & $1.00$ \\
+$(0,0.5,0)$ & $0.779$ & $4.78\times10^{-5}$ & $4.02\times10^{-3}$ & $7.6\times10^{-2}$ & $4.02\times10^{-3}$ & $1.00$ \\
+$(1,0,0)$ & $0.368$ & $5.94\times10^{-3}$ & $2.03\times10^{-3}$ & $3.8\times10^{-2}$ & $1.78\times10^{-3}$ & $1.02$ \\
+$(0,0,0.5)$ & $0.894$ & $7.14\times10^{-5}$ & $2.54\times10^{-5}$ & $4.8\times10^{-4}$ & $3.23\times10^{-6}$ & $2.00$ \\
+$(0,0,1)$ & $0.707$ & $4.81\times10^{-5}$ & $9.56\times10^{-6}$ & $1.8\times10^{-4}$ & $1.89\times10^{-6}$ & $2.01$ \\
+$(0.5,0,0.5)$ & $0.697$ & $4.00\times10^{-3}$ & $3.07\times10^{-3}$ & $5.8\times10^{-2}$ & $2.70\times10^{-3}$ & $0.99$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Relativistic electrons on the axis.} The co-propagating electron
+of Sec.~V of the article ($\gamma_{0}=10$, $\kappa=0.0501$) stays inside the
+two-cycle pulse over a path of $397\lambda$. It was started so that it reaches
+the focus at the middle of the pulse and compared with the nominal plane wave.
+The deviation is governed by the ratio of that path to the Rayleigh range:
+$\delta_{\zeta}=0.138$, $0.0405$, $0.0185$, $6.77\times10^{-3}$,
+$1.70\times10^{-3}$, $4.26\times10^{-4}$ and $1.07\times10^{-4}$~rad for
+$w_{0}/\lambda=10$, $20$, $30$, $50$, $100$, $200$ and $400$, that is
+$\delta_{\zeta}\approx0.13\,L/z_{R}$ once $L\ll z_{R}$, with
+$\delta_{\kappa}=2.2\times10^{-2}$ at $10\lambda$ and $3.3\times10^{-4}$ at
+$100\lambda$. A counter-propagating electron with the same energy
+($\kappa=19.95$) crosses the pulse within one wavelength, and
+$\delta_{\zeta}=1.4\times10^{-5}$~rad already at $w_{0}=10\lambda$, falling as
+$w_{0}^{-2}$.
+
+\paragraph*{Thresholds.} The smallest waists for which $\delta_{\zeta}$ stays
+below $1\%$ ($10\%$) of the CEP-induced spread, obtained by interpolation of
+the scans, are: electron at rest on the axis at the focus, $N=2$:
+$3.0\lambda$ (below $2\lambda$, the smallest waist tried); $N=8$:
+$17.9\lambda$ ($5.7\lambda$); at rest, displaced by $w_{0}/2$ along the
+polarization direction, $N=2$: $84\lambda$ ($8.5\lambda$); displaced by
+$w_{0}/2$ perpendicular to it: $76\lambda$ ($7.6\lambda$); co-propagating,
+$\gamma_{0}=10$, $N=2$: $180\lambda$ ($57\lambda$); counter-propagating,
+$\gamma_{0}=10$: below $10\lambda$, the smallest waist tried. These are
+conditions for the present pulse family, amplitude and electron states within
+the paraxial model. The small parameters $\varepsilon$ and $L/z_{R}$ are
+useful diagnostics, but which power of them controls the error, and with what
+coefficient, depends on where the electron starts and how long it stays in the
+field.
+
+\paragraph*{Origin of the deviation.} To attribute the deviation we repeated
+the integration with the reference plane wave plus one focusing correction at
+a time: the longitudinal components ($E_{z}$, $B_{z}$ and $E_{y}$); the
+transverse variation of the transverse field across the beam; its variation
+along the axis (amplitude and Gouy phase); and the mismatch $E_{x}-B_{y}$,
+which vanishes on the axis. Such partial fields are not solutions of Maxwell's
+equations and serve only this purpose; their sum reproduces the full field to
+$10^{-14}$, and the single-term end states add up to the full one within
+$0.7\%$. Table~\ref{tab:attribution} shows that the drift of $\kappa$ is
+produced almost entirely by the longitudinal components, as the equation
+$\ud\kappa/\ud\tau=\kappa E_{z}-u_{x}(E_{x}-B_{y})-u_{y}(E_{y}+B_{x})$
+requires (the mismatch $E_{x}-B_{y}$ adds $17\%$ for the displacement along
+$y$), whereas the deviation of the polarization and the net rotation come from
+the variation of the transverse field on the axis and for a displacement along
+the polarization direction, and from the longitudinal components---the
+longitudinal magnetic field---for a displacement perpendicular to it. The
+drift of $\kappa$ is therefore a diagnostic of the broken conservation law but
+not a measure of the spin error.
+
+\begin{table}[!ht]
+\caption{Attribution of the deviation from the plane-wave result: the
+reference plane wave plus a single focusing correction, for the two-cycle
+pulse at $w_{0}=10\lambda$, $\CEP=0.7$ (common Rayleigh range for the electron
+on the axis, common waist for the displaced ones, as in
+Tables~\ref{tab:focus} and \ref{tab:focus_other}). Entries $<10^{-14}$ are at
+rounding level.}
+\label{tab:attribution}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+Initial position & Correction included & $\delta_{\kappa}$ & $\delta_{\zeta}$ (rad) & net rotation (rad) \\
+\hline
+On axis at focus & all (full model) & $8.21\times10^{-5}$ & $4.90\times10^{-5}$ & $3.31\times10^{-5}$ \\
+ & longitudinal components & $8.21\times10^{-5}$ & $8.49\times10^{-6}$ & $3.43\times10^{-8}$ \\
+ & transverse variation & $<10^{-14}$ & $3.01\times10^{-5}$ & $2.96\times10^{-5}$ \\
+ & longitudinal variation & $<10^{-14}$ & $2.82\times10^{-5}$ & $3.55\times10^{-6}$ \\
+ & $E_{x}-B_{y}$ mismatch & $1.42\times10^{-9}$ & $1.40\times10^{-8}$ & $1.38\times10^{-8}$ \\
+$x_{0}=w_{0}/2$ & all (full model) & $6.31\times10^{-3}$ & $4.47\times10^{-3}$ & $4.00\times10^{-3}$ \\
+ & longitudinal components & $6.32\times10^{-3}$ & $5.53\times10^{-4}$ & $4.65\times10^{-6}$ \\
+ & transverse variation & $<10^{-14}$ & $4.07\times10^{-3}$ & $4.01\times10^{-3}$ \\
+ & longitudinal variation & $<10^{-14}$ & $1.10\times10^{-5}$ & $4.91\times10^{-6}$ \\
+ & $E_{x}-B_{y}$ mismatch & $8.31\times10^{-6}$ & $8.26\times10^{-5}$ & $1.04\times10^{-6}$ \\
+$y_{0}=w_{0}/2$ & all (full model) & $4.78\times10^{-5}$ & $4.02\times10^{-3}$ & $4.02\times10^{-3}$ \\
+ & longitudinal components & $3.96\times10^{-5}$ & $4.02\times10^{-3}$ & $4.02\times10^{-3}$ \\
+ & transverse variation & $<10^{-14}$ & $1.30\times10^{-5}$ & $1.30\times10^{-5}$ \\
+ & longitudinal variation & $<10^{-14}$ & $1.09\times10^{-5}$ & $4.88\times10^{-6}$ \\
+ & $E_{x}-B_{y}$ mismatch & $8.20\times10^{-6}$ & $8.32\times10^{-5}$ & $1.10\times10^{-6}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{CEP dependence of the net rotation.} In the plane wave the net
+rotation vanishes for every CEP. In the focused field it does not:
+Fig.~\ref{fig:focus}(b) shows the signed net rotation about $\hat{\bm y}$ for
+the electron initially at rest at the focus, for 16 CEP values and three
+waists (common Rayleigh range, $N=2$). Multiplied by $(kw_{0})^{2}$ the three
+curves coincide; the mean over the CEP vanishes (to $2\times10^{-13}$~rad) and
+the largest value is $0.202$, $0.203$ and $0.204\,(kw_{0})^{-2}$~rad at
+$w_{0}=5\lambda$, $10\lambda$ and $20\lambda$, that is
+$2.05\times10^{-4}$~rad ($0.0117^{\circ}$), $5.15\times10^{-5}$~rad
+($0.00295^{\circ}$) and $1.29\times10^{-5}$~rad. The dependence on the CEP is
+sinusoidal: a fit of $A\sin\CEP+B\cos\CEP$ to the scaled values gives
+$A=0.202$, $0.203$ and $0.204$ with $|B|/A=4\times10^{-3}$,
+$1\times10^{-3}$ and $3\times10^{-4}$ at the three waists, the residuals of
+the fit being below $2\times10^{-5}A$. These values are those of the
+truncated field; with the smooth boundaries of Sec.~\ref{sec:focus_boundaries}
+the coefficient at $w_{0}=10\lambda$ is $0.181$ to $0.203$, so that we quote
+$A=(0.18$--$0.20)$.
+Finite focusing thus produces a CEP-dependent net rotation, of second order in
+the diffraction angle; at $w_{0}=10\lambda$ it is three orders of magnitude
+below the CEP-induced spread of the transient.
+
+\paragraph*{Relation to earlier estimates.} The companion
+paper~\cite{Akintsov2026holonomy} estimates the effect of focusing on the
+post-pulse rotation for a circularly polarized pulse with a Gaussian temporal
+envelope and a different representation of the focused field, and also finds a
+correction of second order in the diffraction angle. The present calculation
+differs in the pulse (the linearly polarized $\cos^{2}$ pulse of the article,
+for which the plane-wave net rotation is exactly zero), in following the
+polarization through the pulse rather than only after it, and in resolving the
+dependence on the initial position.
+
+\subsection{Pulse boundaries of the focused-field model}
+\label{sec:focus_boundaries}
+
+The focused field used above is one period, $0\le\eta\le2\pi N$, of a field
+that is periodic in $\eta$, and the fields are set to zero outside it
+(``truncated'' model). Interior Maxwell residuals do not test the two switching
+surfaces, so we examined them separately
+(\code{scripts/check_focused_boundaries.py},
+\code{configs/focused_boundaries.json}).
+
+\paragraph*{Fields at the switching surfaces.} We evaluated $A_{x}$, $\Phi$,
+$\bm{E}$, $\bm{B}$ and the one-sided derivative $\ud\bm{E}/\ud\eta$ at
+$\eta=0^{+}$ and $\eta=2\pi N^{-}$ for both variants of the model, $N=2$ and
+$8$, waists $5$, $10$, $20$ and $40\lambda$, on the axis at the focus and at
+$z_{0}=z_{R}/2$, and off the axis at $x_{0}=w_{0}/2$, $y_{0}=w_{0}/2$ and
+$(x_{0},z_{0})=(w_{0}/2,z_{R}/2)$. A field switched off across the null surface
+$t-z=\mathrm{const}$ is a vacuum solution only if its value there satisfies
+the jump conditions of a front moving at $c$ along $+z$, $E_{z}=B_{z}=0$,
+$B_{y}=E_{x}$, $B_{x}=-E_{y}$. On the axis the potentials and all field
+components vanish at both surfaces (to $10^{-15}a_{0}$), the jump conditions
+hold, and the fields are continuous; their $\eta$-derivative is discontinuous
+($|\ud\bm{E}/\ud\eta|\approx0.096\,a_{0}$ at $N=2$), as for the $\cos^{2}$ plane
+wave, whose potential is continuously differentiable. Off the axis the fields
+at the surfaces are of order $10^{-2}a_{0}$, the potentials up to
+$4\times10^{-2}a_{0}$ (common waist, $z_{0}=z_{R}/2$, $w_{0}=5\lambda$), and
+the jump conditions are violated by up to $6.4\times10^{-4}a_{0}$ at
+$w_{0}=5\lambda$, decreasing as $\varepsilon^{1}$ (and as $\varepsilon^{2}$ for
+the common waist at the focal plane). The truncated model therefore contains
+unmodeled surface sources off the axis. Fourth-order finite differences at 20
+points in each switching region ($0.05<\eta<0.5$ and the mirror region) give
+Maxwell residuals of the same size as in the interior, of order
+$4\varepsilon^{4}$, because the fields inside the period are those of the
+smooth model.
+
+\paragraph*{Alternative smooth boundaries built from the potentials.} Rather
+than multiplying computed fields by a window, we switched the potentials with
+a $C^{3}$ function $W(\eta)$ that rises from $0$ to $1$ over a phase width
+$\delta_{w}$ at each edge, $W=s^{4}(35-84s+70s^{2}-20s^{3})$, and derived the
+fields from them. In the first variant both potentials are switched,
+$A_{w}=WA$, $\Phi_{w}=W\Phi$, so that
+$\bm{E}_{w}=W\bm{E}-W'A\hat{\bm x}+W'\Phi\hat{\bm z}$ and
+$\bm{B}_{w}=W\bm{B}-W'A\hat{\bm y}$; Faraday's law and $\nabla\cdot\bm{B}=0$ hold
+identically, but Gauss's and Amp\`ere's laws acquire residuals of
+$10^{-3}$--$5\times10^{-2}a_{0}$ in the switching regions. In the second
+variant $A_{w}=WA$ and the scalar potential is recomputed from the Lorenz
+condition by quadrature of $W e^{i\nu_{j}\eta}$ for each frequency component;
+the residuals in the switching regions fall to
+$1.5\times10^{-5}$--$4\times10^{-4}a_{0}$ (Amp\`ere) and $10^{-6}a_{0}$ (Gauss),
+at the price of a small static remnant of $\Phi$ after the pulse. Neither
+variant is an exact vacuum solution in the switching regions; they serve to
+measure how much the results depend on the boundary prescription. The
+plane-wave reference is switched in the same way, so that its net rotation
+remains zero. In this test all comparisons use the plane wave with the local
+waveform at the initial position as the reference.
+
+\paragraph*{Effect on the results.} Table~\ref{tab:focus_boundaries} gives the
+relative change of $\delta_{\kappa}$, $\delta_{\zeta}$ and the net rotation for
+$\delta_{w}=0.5$, $1$ and $2$ (worst of the two variants). For
+$\delta_{w}\le1$ the polarization deviations $\delta_{\zeta}$ on which the
+waist conditions of Sec.~\ref{sec:focus_results} rest change by at most $3\%$
+(on the axis at the focus, at $x_{0}=w_{0}/2$, $y_{0}=w_{0}/2$, and for the
+relativistic electrons), and the net rotations of the displaced and the
+co-propagating electrons by at most $2\%$; the drift of $\kappa$ changes by up
+to $9\%$ (first variant) and, for the displacement along $y$, by $15\%$
+(second variant). The small net rotations depend on the boundary prescription:
+on the axis at the focus the $N=2$ value changes by up to $5\%$ ($20\%$ at
+$\delta_{w}=2$), the $N=8$ value by up to $18\%$ ($64\%$), the value at
+$z_{0}=z_{R}/2$ by up to a factor $3.8$, and that of the counter-propagating
+electron by up to a factor of about 500, while $\delta_{\zeta}$ at
+$z_{0}=z_{R}/2$ changes by up to $33\%$. Those values in
+Tables~\ref{tab:focus}--\ref{tab:attribution} are therefore model dependent
+and are given as orders of magnitude only.
+
+\begin{table}[!ht]
+\caption{Relative change of the focused-pulse results when the truncated field
+is replaced by the smooth boundaries built from the potentials, for switch
+widths $\delta_{w}=0.5$, $1$ and $2$ (largest change over the two variants);
+$N=2$ unless stated, $\CEP=0.7$, $w_{0}=10\lambda$ unless stated.}
+\label{tab:focus_boundaries}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Case (truncated-model net rotation) & $\delta_{\kappa}$ & $\delta_{\zeta}$ & net rotation \\
+\hline
+On axis, focus ($3.31\times10^{-5}$~rad) & $0.5/2.3/7.9\%$ & $0.5/3.0/16\%$ & $0.9/5.1/20\%$ \\
+On axis, focus, $N=8$ ($1.78\times10^{-6}$~rad) & $<1\%$ & $<1\%$ & $3.8/18/64\%$ \\
+$x_{0}=w_{0}/2$ ($4.00\times10^{-3}$~rad) & $8.9\%$ & $\le1.3\%$ & $\le0.6\%$ \\
+$x_{0}=w_{0}/2$, $w_{0}=80\lambda$ ($5.01\times10^{-4}$~rad) & $8.9\%$ & $\le1.4\%$ & $<0.1\%$ \\
+$y_{0}=w_{0}/2$ ($4.02\times10^{-3}$~rad) & $14.8/14.5/15.5\%$ & $\le0.1\%$ & $\le0.1\%$ \\
+On axis, $z_{0}=z_{R}/2$ ($3.23\times10^{-6}$~rad) & $3.9/4.2/5.0\%$ & $33/18/16\%$ & $277/68/87\%$ \\
+Co-propagating, $w_{0}=100\lambda$ ($2.45\times10^{-4}$~rad) & $0.5/2.3/8.0\%$ & $\le0.4\%$ & $0.2/1.7/6.0\%$ \\
+Co-propagating, $w_{0}=180\lambda$ ($7.71\times10^{-5}$~rad) & $0.5/2.3/7.9\%$ & $\le0.4\%$ & $0.2/1.6/5.7\%$ \\
+Counter-propagating ($1.50\times10^{-8}$~rad) & $0.5/2.3/7.9\%$ & $0.3/1.5/5.2\%$ & up to $\times490$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Observed convergence orders of the Runge--Kutta schemes}
+\label{sec:rk4_supp}
+
+The article reports the error of the final state after the pulse,
+\Meq{eq:errmetric}{39}. This section separates four things: the formal order
+of the method (four for the classical Runge--Kutta scheme~\cite{Hairer1993}),
+the observed order of the end-of-pulse error, the observed order of the error
+maximized over the trajectory, and the roundoff-limited regime
+(\code{scripts/analyze_rk4_convergence.py}). Because the transfer operator
+of Sec.~\ref{sec:general_supp} gives the exact spin at every phase for any
+initial momentum, the trajectory error of the light-front scheme is measured
+against the exact solution; that of the laboratory-time scheme is measured
+against a DOP853 laboratory-time integration, itself accurate to
+$4\times10^{-14}$ at the end of the pulse. Observed orders are
+$\log_{2}$ of the ratio of the errors at $N_{\mathrm{steps}}$ and
+$2N_{\mathrm{steps}}$.
+
+\begin{table}[!ht]
+\caption{Observed orders of convergence, $\log_{2}[e(N_{\mathrm{steps}})/e(2N_{\mathrm{steps}})]$,
+for $a_{0}=0.42$, $N=2$, $\CEP=0.7$ unless stated. ``Table II'' denotes the
+data of Table~II of the article. Entries in brackets are affected by roundoff
+(errors below $10^{-12}$).}
+\label{tab:rk4}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Series & 32--64 & 64--128 & 128--256 & 256--512 & 512--1024 & 1024--2048 \\
+\hline
+\multicolumn{7}{l}{Co-propagating electron, $\gamma_{0}=10$} \\
+Light-front RK4, end of pulse (Table II) & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $4.88$ & $[3.43]$ \\
+Light-front RK4, end of pulse (exact reference) & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $5.09$ & $[3.71]$ \\
+Light-front RK4, maximum over trajectory & $4.91$ & $4.83$ & $3.82$ & $3.89$ & $3.95$ & $[3.56]$ \\
+Laboratory-time RK4, end of pulse (Table II) & $4.95$ & $4.92$ & $4.86$ & $4.49$ & $3.88$ & $[2.52]$ \\
+Laboratory-time RK4, end of pulse (exact end state) & $4.95$ & $4.92$ & $4.86$ & $4.47$ & $4.00$ & $[3.56]$ \\
+Laboratory-time RK4, maximum over trajectory & $4.06$ & $3.94$ & $3.94$ & $3.97$ & $3.98$ & $4.05$ \\
+Boris--BMT, end of pulse (Table II) & $3.08$ & $0.26$ & $1.95$ & $3.28$ & $2.45$ & $2.02$ \\
+Higuera--Cary--BMT, end of pulse (Table II) & $1.98$ & $2.00$ & $2.00$ & $2.00$ & $2.00$ & $2.00$ \\
+\hline
+\multicolumn{7}{l}{Electron initially at rest, light-front RK4} \\
+End of pulse & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $5.00$ & $5.03$ \\
+Maximum over trajectory & $4.06$ & $4.00$ & $4.00$ & $4.00$ & $4.00$ & $4.00$ \\
+End of pulse, $a_{e}=0.3$ & $4.99$ & $5.00$ & $5.00$ & $4.22$ & $4.00$ & $4.00$ \\
+\hline
+\multicolumn{7}{l}{Controls, co-propagating electron, light-front RK4, end point} \\
+Stopped inside the pulse at $\eta=0.5\,T$ & $2.15$ & $3.53$ & $3.81$ & $3.92$ & $3.55$ & $[1.17]$ \\
+Stopped inside the pulse at $\eta=0.7\,T$ & $5.06$ & $5.13$ & $5.31$ & $5.87$ & $4.08$ & $[0.53]$ \\
+$\CEP=0$ & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $4.86$ & $[5.11]$ \\
+$\CEP=\pi/2$ & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $5.08$ & $[4.51]$ \\
+$N=3$ & $4.98$ & $4.99$ & $5.00$ & $5.00$ & $4.99$ & $[5.57]$ \\
+$a_{e}=0$ ($g=2$) & $4.99$ & $5.00$ & $5.00$ & $5.00$ & $5.00$ & $[5.18]$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.48\textwidth]{figS_rk4.pdf}
+\caption{Relative error of the two Runge--Kutta schemes for the co-propagating
+electron of the article versus the number of steps: error of the final state
+after the pulse (filled symbols, the metric of Table~II of the article) and
+error maximized over the whole trajectory (open symbols). The grey lines have
+slopes $-4$ and $-5$.}
+\label{fig:rk4}
+\end{figure}
+
+\paragraph*{What the data show.} Table~\ref{tab:rk4} and Fig.~\ref{fig:rk4}
+give four results. (i) The error maximized over the trajectory converges at
+the formal order four for both schemes. (ii) The end-of-pulse error of the
+light-front scheme converges with observed order $5.0$ over the whole range
+resolved in double precision, for every CEP and pulse length tried and for both
+initial conditions. (iii) The end-of-pulse error of the laboratory-time scheme
+has an observed order that drifts from $4.95$ towards $4$. (iv) Stopping the
+integration inside the pulse gives end-point orders that depend on where one
+stops, approaching four from below at $\eta=T/2$ and exceeding five over part
+of the range at $\eta=0.7\,T$, which signals a cancellation between the
+$h^{4}$ and $h^{5}$ terms there and not a higher order. The statement of the
+originally submitted article that the two schemes ``converge at the same
+fourth order'' is therefore correct for the trajectory error and for the
+formal order, but it does not describe the end-of-pulse data of Table~II, whose
+pre-asymptotic order is close to five.
+
+\paragraph*{Why the end-point order exceeds four.} The error of the final
+state has the form $c_{4}h^{4}+c_{5}h^{5}+\dots$, and for this problem $c_{4}$
+is small. The evidence is the error of each spin component at the end of the
+pulse for the electron initially at rest, Table~\ref{tab:rk4mech}. At $g=2$
+and integer $N$ the transverse component $S^{1}=-\Delta a_{x}(T)$ is obtained
+by the scheme as a composite Simpson quadrature of $a_{x}'$ over one period of
+a smooth periodic function, for which all end-point terms of the
+Euler--Maclaurin expansion cancel~\cite{Trefethen2014}: its error is at
+rounding level, and the remaining components converge as $h^{5}$. With a
+non-integer number of cycles ($N=2.5$, used here as a control only) the
+integrand is no longer periodic and the $h^{4}$ term reappears with the
+Euler--Maclaurin coefficient
+$-(h^{4}/2880)[a_{x}^{(4)}(T)-a_{x}^{(4)}(0)]$: the predicted value at 32
+steps is $-6.38\times10^{-6}$, the observed one $-6.51\times10^{-6}$. With
+$g\neq2$ and integer $N$ an $h^{4}$ term is present in $S^{1}$; at the
+physical anomaly it is $3.7\times10^{-9}$ at 32 steps, more than three orders
+below the $h^{5}$ term of the other components, so that it would dominate only
+at step counts far beyond those at which double precision is exhausted, while
+at $a_{e}=0.3$ it is $1.3\times10^{-6}$ and takes over near 256 steps, as the
+corresponding row of Table~\ref{tab:rk4} shows. We have not derived the
+$h^{5}$ behavior of the remaining components analytically.
+
+\begin{table}[!ht]
+\caption{Error of individual spin components at the end of the pulse,
+light-front RK4, electron initially at rest, $a_{0}=0.42$, $\CEP=0.7$:
+absolute error at 32 steps and observed orders between 32 and 512 steps.}
+\label{tab:rk4mech}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Case & $|\Delta S^{1}|$ at 32 steps & orders of $\Delta S^{1}$ & $|\Delta S^{0}|$ at 32 steps & orders of $\Delta S^{0}$ \\
+\hline
+$N=2$, $g=2$ & $6\times10^{-16}$ & rounding level & $8.55\times10^{-6}$ & $4.99$, $5.00$, $5.00$, $5.00$ \\
+$N=2.5$, $g=2$ & $6.51\times10^{-6}$ & $4.02$, $4.01$, $4.00$, $4.00$ & $2.44\times10^{-5}$ & $4.98$, $5.00$, $5.00$, $5.00$ \\
+$N=2$, physical $a_{e}$ & $3.65\times10^{-9}$ & $3.96$, $3.99$, $4.00$, $4.02$ & $8.55\times10^{-6}$ & $4.99$, $5.00$, $5.00$, $5.00$ \\
+$N=2$, $a_{e}=0.3$ & $1.26\times10^{-6}$ & $3.95$, $3.99$, $4.00$, $4.00$ & $9.63\times10^{-6}$ & $4.99$, $5.00$, $5.00$, $5.00$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Roundoff floor.} In Table~II of the article the laboratory-time
+scheme stops improving between $2\times10^{-13}$ and $1.3\times10^{-12}$ and
+the light-front scheme near $2\times10^{-14}$. Roundoff-level errors depend on
+the platform: in the repetition made for this section, on other hardware and
+library versions and against the exact end state, the laboratory-time errors
+at 2048, 4096 and 8192 steps are $0.9$, $1.0$ and $1.7\times10^{-13}$. The
+originally submitted article attributed the floor to the cancellation in the
+phase $\eta=t-z$, which is formed from two numbers of order $t_{1}=2.6\times10^{3}$.
+Two tests were made. First, $t$ and $z$ were shifted by a common constant $C$,
+which leaves the problem unchanged: the end-of-pulse errors at the three
+largest step counts become $(3.5$--$10)\times10^{-13}$ for $C=10^{4}$,
+$(0.2$--$9)\times10^{-12}$ for $C=10^{5}$ and $(3.7$--$4.6)\times10^{-11}$ for
+$C=10^{6}$, between $0.07$ and $0.28$ of
+$\epsilon_{\mathrm{mach}}(C+t_{1})$ throughout. The rounding of the phase
+difference therefore does propagate to the result with a coefficient of order
+$0.1$--$0.3$, and for $C=0$ it accounts for an error of order $10^{-13}$, the
+size of the observed floor. Second, the phase was carried as an eleventh
+integrated variable, so that the difference is never formed: the errors are
+then $0.7$, $0.1$ and $1.6\times10^{-13}$, not consistently lower, because the
+rounding accumulated in that variable over thousands of steps is of the same
+order. We conclude that the rounding of the phase is a contribution of the
+right size to the floor of the laboratory-time scheme, without claiming that
+it is the only one. The light-front scheme uses the phase as its independent
+variable and is affected by neither mechanism.
+
+\section{Neural solver: training trace, hyperparameters and ablations}
+\label{sec:training_details}
+
+\subsection{Training trace}
+
+The architecture, the loss and the training protocol are described in
+\Msec{sec:pinn}{VI} of the article. Table~\ref{tab:loss} gives the loss trace
+of the main configuration, which the article summarizes in one sentence.
+
+\begin{table}[!ht]
+\caption{Loss trace for $a_{0}=0.42$, $N=2$, $\CEP=0.7$~rad. Rows labeled by
+step give the weighted total loss and its terms on the resampled collocation
+batch of that step; rows marked $^{a}$ are evaluated on 1200 uniform points
+with the final weights $(w_{o},w_{s},\lambda_{i})=(8,3,20)$. The last column
+is $\mathcal{L}_{\mathrm{inv}}=\tfrac12(\mathcal{L}_{u\cdot u}+\mathcal{L}_{S\cdot S})$
+of \Meq{eq:loss}{41} of the article.}
+\label{tab:loss}
+\begin{ruledtabular}
+\begin{tabular}{rcccc}
+Step & Total loss & Orbital MSE & Spin MSE & Invariant MSE \\
+\hline
+0 & $3.27\times10^{1}$ & $6.62\times10^{-2}$ & $2.06\times10^{-2}$ & $1.63\times10^{0}$ \\
+2000 & $2.15\times10^{-4}$ & $3.77\times10^{-5}$ & $1.40\times10^{-5}$ & $2.95\times10^{-6}$ \\
+8000 & $2.51\times10^{-5}$ & $1.18\times10^{-6}$ & $6.85\times10^{-7}$ & $8.49\times10^{-7}$ \\
+16000 & $4.70\times10^{-5}$ & $1.72\times10^{-6}$ & $1.71\times10^{-6}$ & $1.41\times10^{-6}$ \\
+24000 & $6.23\times10^{-6}$ & $1.93\times10^{-7}$ & $7.31\times10^{-8}$ & $2.23\times10^{-7}$ \\
+31999 & $1.05\times10^{-6}$ & $8.73\times10^{-8}$ & $8.74\times10^{-9}$ & $1.61\times10^{-8}$ \\
+Adam, best checkpoint$^{a}$ & $1.04\times10^{-6}$ & $8.59\times10^{-8}$ & $1.06\times10^{-8}$ & $1.59\times10^{-8}$ \\
+after L-BFGS polish$^{a}$ & $1.02\times10^{-6}$ & $8.45\times10^{-8}$ & $9.87\times10^{-9}$ & $1.59\times10^{-8}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The non-monotonic behavior between steps 8000 and 16000 is the reason for
+best-loss checkpointing: the parameter state retained is the one at the lowest
+observed total loss, not the state at the last step. Collocation points are
+resampled at every step (150 uniform, 150 in the pulse-central region, 50 near
+the edges), so the loss at a given step is evaluated on a different batch from
+the one before it, which also contributes to the scatter.
+
+The three auxiliary networks share the loss, the sampling and the schedule of
+the main one and differ only as stated in \Mtab{tab:ablation}{III} of the
+article: the ablated network has $k_{\max}=0$ and $67\,336$ weights, the small
+plain-input network has four hidden layers of 64 units, $13\,128$ weights,
+24\,000 Adam steps and no polish, and the elliptical network is the main one
+retrained with $\delta=0.5$ in the field entering the residuals.
+Table~\ref{tab:times} lists the training times recorded with the deposited
+networks. They are wall-clock times of single runs, on the processor and with
+the number of threads recorded in the deposit, and are quoted as documentation
+of the cost, not as a benchmark.
+
+\begin{table}[!ht]
+\caption{Training times recorded with the deposited networks (release 1.1.1 of
+Ref.~\cite{Akintsov2026code}).}
+\label{tab:times}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Network & Weights & Threads & Adam (s) & L-BFGS (s) & Total (min) \\
+\hline
+Main, $k_{\max}=8$ & $69\,384$ & 8 & $3853$ & $1387$ & $87.3$ \\
+No embedding, $k_{\max}=0$ & $67\,336$ & 6 & $3991$ & $477$ & $74.5$ \\
+Small plain-input network & $13\,128$ & 4 & $1048$ & --- & $17.5$ \\
+Elliptical, $\delta=0.5$ & $69\,384$ & 6 & $4601$ & $512$ & $85.2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Ablation of the invariant penalties}
+\label{sec:inv_supp}
+
+The ablation of \Msec{sec:inv_ablation}{VI F} of the article consists of 20
+training runs: four variants of the loss, each with five random
+initializations (\code{scripts/run_invariant_ablation.py}). The variants
+differ only in a mask $(m_{u},m_{S})$ of zeros and ones in front of the two
+invariant terms of \Meq{eq:loss}{41} of the article,
+\begin{equation}
+\mathcal{L}=w_{o}\mathcal{L}_{\mathrm{orb}}+w_{s}\mathcal{L}_{\mathrm{spin}}
++\frac{\lambda_{i}}{2}\big(m_{u}\mathcal{L}_{u\cdot u}+m_{S}\mathcal{L}_{S\cdot S}\big) ,
+\label{eq:S_masked}
+\end{equation}
+with $(m_{u},m_{S})=(1,1)$ in variant A, $(0,1)$ in B, $(1,0)$ in C and
+$(0,0)$ in D. A term that is switched off enters neither the loss nor its
+gradient; both mean squares are recorded during training in every variant.
+Everything else is the protocol of the main network: architecture and hard
+initial conditions, resampled collocation points, ramp of the weights
+$(w_{o},w_{s})$, 32\,000 Adam steps with the cosine schedule, gradient
+clipping and best-loss checkpointing, and the L-BFGS polish on 1200 fixed
+points, which stopped at its limit on function evaluations (3750) in all 20
+runs, so that every run had the same budget. The random seed ($0$ to $4$)
+fixes the initial weights and the sequence of collocation points; runs with
+the same seed therefore start from the same weights and see the same
+collocation points in all four variants. With the mask $(1,1)$ the code
+executes the deposited training procedure operation for operation (a unit test
+of the package compares the two). Every network is evaluated in the same way,
+on the 2000-point grid of the article: $\gamma$, $u_{i}$ and $S^{\mu}$ against
+the Dormand--Prince reference, and the rest-frame polarization vector
+$\bm{\zeta}$ and the angle $\Sigma$, computed from the network's own $S^{\mu}$,
+$\gamma$ and $u_{i}$, against the closed form. The training loss is not used
+to compare the variants, since they minimize different functions.
+
+The runs were made in double precision on the computer described in
+Sec.~\ref{sec:repro}, each as a separate process restricted to one thread.
+Eight processes ran concurrently for the seeds 0 to 3 and four for the seed 4,
+while other calculations of this revision were running on the same machine.
+The wall-clock times of Table~\ref{tab:inv_runs} are therefore not comparable
+with those of Table~\ref{tab:times}, and the runs with seed 4 are faster than
+the others for that reason alone. The times are comparable between variants,
+because the four variants of a seed ran side by side: the medians are 80
+minutes for every variant.
+
+\begin{table}[!ht]
+\caption{The 20 training runs of the invariant-penalty ablation: variant
+(A, both penalties; B, no penalty on $u\cdot u$; C, no penalty on $S\cdot S$;
+D, no invariant penalty), random seed, the eight quantities of
+\Mtab{tab:inv_ablation}{IV} of the article for the final network (largest
+values over the 2000-point grid), in the unit given in the second line of the
+heading, and the wall-clock training time (Adam stage and polish).}
+\label{tab:inv_runs}
+\begin{ruledtabular}
+\begin{tabular}{ccccccccccc}
+Variant & Seed & $|\Delta\gamma|$ & $|\Delta u_{i}|$ & $|\Delta S^{\mu}|$ & $\|\Delta\bm{\zeta}\|$ & $|\Delta\Sigma|$ & $|u\cdot u-1|$ & $|S\cdot S+1|$ & $|S\cdot u|$ & Time \\
+\multicolumn{2}{c}{} & $10^{-4}$ & $10^{-4}$ & $10^{-5}$ & $10^{-5}$ & $10^{-3}$\,deg & $10^{-4}$ & $10^{-5}$ & $10^{-5}$ & min \\
+\hline
+A & 0 & 4.31 & 6.97 & 3.99 & 3.93 & 2.00 & 8.63 & 4.08 & 3.23 & 80.3 \\
+A & 1 & 5.15 & 5.80 & 3.31 & 3.37 & 1.89 & 10.3 & 3.17 & 8.07 & 79.9 \\
+A & 2 & 5.70 & 2.11 & 3.19 & 2.77 & 1.56 & 11.4 & 3.09 & 5.57 & 79.1 \\
+A & 3 & 5.43 & 5.29 & 5.13 & 5.15 & 2.92 & 10.9 & 3.96 & 5.00 & 79.5 \\
+A & 4 & 4.84 & 3.31 & 7.04 & 7.22 & 4.03 & 9.68 & 4.10 & 4.65 & 54.8 \\
+\hline
+B & 0 & 23.8 & 8.05 & 1.34 & 2.65 & 1.48 & 46.2 & 1.20 & 7.21 & 81.4 \\
+B & 1 & 22.6 & 7.52 & 1.88 & 2.98 & 1.70 & 45.3 & 1.55 & 6.37 & 79.8 \\
+B & 2 & 24.8 & 8.17 & 2.05 & 3.45 & 1.97 & 48.3 & 1.65 & 8.15 & 80.7 \\
+B & 3 & 24.9 & 8.65 & 1.75 & 2.19 & 1.24 & 49.5 & 1.67 & 6.86 & 80.4 \\
+B & 4 & 23.2 & 8.01 & 0.968 & 2.13 & 1.22 & 46.4 & 1.03 & 6.92 & 55.8 \\
+\hline
+C & 0 & 4.48 & 10.4 & 2.57 & 2.78 & 1.48 & 8.98 & 3.34 & 5.14 & 80.6 \\
+C & 1 & 4.42 & 8.52 & 4.44 & 4.53 & 2.52 & 8.85 & 2.41 & 5.82 & 80.5 \\
+C & 2 & 3.84 & 9.91 & 4.62 & 4.54 & 2.59 & 7.70 & 2.56 & 7.17 & 79.5 \\
+C & 3 & 3.00 & 1.54 & 9.32 & 10.8 & 3.18 & 6.00 & 18.7 & 5.29 & 80.6 \\
+C & 4 & 4.22 & 6.84 & 5.06 & 5.63 & 2.90 & 8.45 & 5.89 & 5.82 & 55.2 \\
+\hline
+D & 0 & 24.3 & 7.84 & 0.930 & 2.17 & 1.24 & 48.4 & 1.51 & 7.64 & 79.6 \\
+D & 1 & 24.3 & 8.13 & 0.804 & 1.83 & 1.03 & 48.7 & 1.06 & 8.05 & 79.7 \\
+D & 2 & 23.8 & 8.02 & 0.758 & 2.07 & 1.17 & 47.6 & 1.04 & 7.39 & 79.6 \\
+D & 3 & 25.5 & 8.29 & 2.22 & 2.91 & 1.55 & 50.0 & 4.50 & 11.4 & 79.4 \\
+D & 4 & 25.0 & 8.07 & 0.783 & 1.91 & 1.06 & 49.9 & 1.56 & 8.50 & 55.1 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\textwidth]{figS_ablation.pdf}
+\caption{Invariant-penalty ablation: the 20 trained networks. Each circle is
+one run (five random initializations per variant) and the bar is the median.
+Top row: largest errors of $\gamma$, of the spin components and of the
+rest-frame polarization vector; bottom row: largest deviations of $u\cdot u$,
+$S\cdot S$ and $S\cdot u$ on the 2000-point grid. A, both penalties; B, no
+penalty on $u\cdot u$; C, no penalty on $S\cdot S$; D, no invariant penalty.}
+\label{fig:inv_ablation}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{Variants B, C and D relative to variant A at equal random seed, that
+is, for the same initial weights and the same collocation points: geometric
+mean of the five ratios, their smallest and largest value in parentheses, and
+the number of seeds for which the variant is more accurate than variant A. A
+ratio above one means that the variant is less accurate.}
+\label{tab:inv_paired}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Quantity & B/A & C/A & D/A \\
+\hline
+$\max|\Delta\gamma|$ & 4.7 (4.4--5.5); 0/5 & 0.78 (0.55--1.0); 4/5 & 4.9 (4.2--5.6); 0/5 \\
+$\max_{i}|\Delta u_{i}|$ & 1.9 (1.2--3.9); 0/5 & 1.4 (0.29--4.7); 1/5 & 1.9 (1.1--3.8); 0/5 \\
+$\max_{\mu}|\Delta S^{\mu}|$ & 0.36 (0.14--0.64); 5/5 & 1.1 (0.65--1.8); 2/5 & 0.23 (0.11--0.43); 5/5 \\
+$\max\|\Delta\bm{\zeta}\|$ & 0.62 (0.30--1.2); 4/5 & 1.2 (0.71--2.1); 2/5 & 0.51 (0.26--0.75); 5/5 \\
+$\max|\Delta\Sigma|$ & 0.64 (0.30--1.3); 4/5 & 1.1 (0.72--1.7); 2/5 & 0.51 (0.26--0.75); 5/5 \\
+$\max|u\cdot u-1|$ & 4.7 (4.2--5.4); 0/5 & 0.78 (0.55--1.0); 4/5 & 4.8 (4.2--5.6); 0/5 \\
+$\max|S\cdot S+1|$ & 0.38 (0.25--0.53); 5/5 & 1.3 (0.76--4.7); 3/5 & 0.45 (0.33--1.1); 4/5 \\
+$\max|S\cdot u|$ & 1.4 (0.79--2.2); 1/5 & 1.1 (0.72--1.6); 1/5 & 1.7 (1.0--2.4); 1/5 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:inv_runs} lists the runs, Fig.~\ref{fig:inv_ablation} displays
+them, and Table~\ref{tab:inv_paired} compares the variants B, C and D with
+variant A seed by seed. Four observations can be read off. (i) Without the
+penalty on $u\cdot u$ the error of $\gamma$ and the deviation from the mass
+shell are larger than in variant A by a factor between $4.2$ and $5.6$ in
+every one of the ten pairs, and the error of the spatial four-velocity is
+larger in every pair as well. (ii) Without that penalty the spin components
+are more accurate than in variant A in every pair, by a factor between $1.6$
+and $7.3$ in variant B and between $2.3$ and $9.0$ in variant D, and the
+deviation of $S\cdot S$ is smaller in nine pairs of ten. (iii) Variant C does
+not differ from variant A beyond the scatter of the initializations: the
+ranges of the two variants overlap in every quantity. The errors of $\gamma$
+and the deviations of $u\cdot u$ are smaller in variant C in four of the five
+pairs, by $22\%$ in the geometric mean, which is of the size of the scatter;
+on the other hand the two largest deviations of $S\cdot S$ of the whole study,
+$1.9\times10^{-4}$ and $5.9\times10^{-5}$, occur in variant C. The seed 3
+gives the largest spin error and the largest deviation of $S\cdot S$ in both
+variants without the spin-norm penalty, which is the one indication in the
+data that this penalty may protect against an unfavorable initialization; five
+seeds do not establish it. (iv) The orthogonality $S\cdot u$ is not imposed in
+any variant and is of the same order in all of them; it is larger than in
+variant A in four of the five pairs for each of the variants B, C and D, by
+factors of $1.4$, $1.1$ and $1.7$ in the geometric mean.
+
+The same ordering is present before the polish: after the Adam stage the
+median error of the spin components is $6.7\times10^{-5}$,
+$2.4\times10^{-5}$, $7.2\times10^{-5}$ and $2.6\times10^{-5}$ for the variants
+A to D, and that of $\gamma$ is $5.1\times10^{-4}$, $2.4\times10^{-3}$,
+$4.2\times10^{-4}$ and $2.4\times10^{-3}$. The scatter between nominally
+identical runs sets the resolution of the study. Expressed as a geometric
+standard deviation over the five initializations of variant A it is a factor
+$1.11$ for $\gamma$ and for $u\cdot u$, $1.15$ for $S\cdot S$, $1.39$ for the
+spin components and for $S\cdot u$, $1.45$ for $\bm{\zeta}$ and $1.62$ for the
+spatial four-velocity; differences smaller than that are not resolved.
+
+Variant A with seed 0 repeats the training of the network of the article with
+one thread instead of eight and on a different processor. Rounding differences
+are amplified by the optimization, so the two networks agree in magnitude and
+not digit for digit: the rerun gives $\max|\Delta\gamma|=4.31\times10^{-4}$
+against $4.73\times10^{-4}$ for the deposited network,
+$\max_{\mu}|\Delta S^{\mu}|=3.99\times10^{-5}$ against $3.90\times10^{-5}$,
+$\max|u\cdot u-1|=8.6\times10^{-4}$ against $9.5\times10^{-4}$,
+$\max|S\cdot S+1|=4.1\times10^{-5}$ against $3.4\times10^{-5}$ and
+$\max|S\cdot u|=3.2\times10^{-5}$ against $2.2\times10^{-5}$. The deposited
+network lies within the range of the five initializations of variant A in the
+first four of these quantities and slightly below it in the last.
+
+The study is limited to one set of laser parameters, one architecture and one
+training budget, and to five initializations per variant. Its conclusions
+should not be transferred to other problems without a test.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+\subsection{Units, parameters and software}
+
+All results are obtained in the dimensionless variables of
+Sec.~\ref{sec:units}, with charge-to-mass ratio $q/m=-1$, propagation along
+$+z$, light-front phase $\eta=\omega(t-z)$ and $\omega=1$; physical units are
+restored as described there. The anomaly is $a_{e}=0.00115965218$, with
+$g/2=1+a_{e}$. The reference integrator is
+\texttt{scipy.integrate.solve\_ivp} with \texttt{method="DOP853"} at the
+tolerances stated per scan above.
+
+The numerical results of the originally submitted version (release 1.1.1 of
+the deposit) were produced with Python 3.14.3, \texttt{scipy 1.18.1},
+\texttt{numpy 2.4.2}, \texttt{matplotlib 3.11.1}, \texttt{torch 2.10.0+cpu} and,
+for the arbitrary-precision study of Sec.~\ref{sec:highprec},
+\texttt{mpmath 1.3.0}; these versions are pinned in \code{requirements.txt}
+of the deposit. The analyses added in the revision were produced with
+Python 3.13.1, \texttt{scipy 1.18.1}, \texttt{numpy 2.5.5},
+\texttt{matplotlib 3.11.2}, \texttt{torch 2.15.0+cpu} and
+\texttt{mpmath 1.3.0} on Windows~10 with an eight-core (16 logical CPUs)
+Intel laptop processor; the versions and the hardware are recorded in every
+result file. The checks added in the final revision
+(\code{check_focused_boundaries.py}, \code{check_holonomy_cep_dependence.py},
+\code{compare_unwrapped_principal.py},
+\code{check_radiation_fit_sensitivity.py}) and the rerun of
+\code{validate_general_initial_conditions.py} were made with Python 3.13,
+\texttt{numpy 2.5.3}, \texttt{scipy 1.18.1} and \texttt{mpmath 1.3.0} on
+Linux; their result files record the environment in the same way. The reference integrations are
+deterministic and involve no random seed. For the network training,
+\texttt{numpy.random.seed} and \texttt{torch.manual\_seed} are set at the
+start (seed 0 for the deposited networks, seeds 0 to 4 for the
+invariant-penalty ablation) and are the only sources of stochasticity,
+governing collocation resampling and weight initialization. Figures are vector
+PDFs with an Okabe--Ito colorblind-safe palette.
+
+\subsection{Deposited archive and verification}
+
+The code, the computed data and the trained networks of the originally
+submitted version are deposited in the Zenodo repository of
+Ref.~\cite{Akintsov2026code}, with the source at
+\url{https://github.com/NewArtY/lfspin}. The driver
+\code{reproduce_all.py} of that release regenerates every number, table and
+figure of the originally submitted article and Supplemental Material. Running
+it with \texttt{--verify} checks every deposited file against the SHA-256
+manifest \code{MANIFEST.sha256} shipped with the archive, and reports any
+file that has been added, removed or altered; the archive as deposited passes
+that check. Individual stages can be rerun separately:
+\code{run_exact_checks.py}, \code{run_cep_scan.py},
+\code{run_param_scan.py}, \code{run_ellipticity_scan.py},
+\code{run_convergence.py}, \code{train_pinn.py} and
+\code{run_pinn_invariants.py}.
+
+\subsection{Reproducibility package of the revision}
+
+\begin{sloppypar}
+The analyses added in the revision are contained in the reproducibility
+package AWR1129A-R1, which includes release 1.1.1 unmodified and builds on its
+modules. Each analysis is
+one script with one configuration file and writes its results, a transcript
+and the software environment:
+\code{check_units.py} (Table~\ref{tab:units});
+\code{validate_general_initial_conditions.py} (Table~\ref{tab:general});
+\code{analyze_cep_amplitude_dependence.py},
+\code{check_large_N_scaling.py} and
+\code{check_energy_spin_relation.py} (Sec.~\ref{sec:spread_supp});
+\code{analyze_holonomy_correction.py} (Sec.~\ref{sec:holonomy_supp});
+\code{calculate_quantum_parameters.py} and
+\code{estimate_radiation_reaction.py} (Sec.~\ref{sec:validity_supp});
+\code{validate_focused_pulse.py} and \code{check_focused_maxwell.py}
+(Sec.~\ref{sec:focus_supp});
+\code{analyze_rk4_convergence.py} (Sec.~\ref{sec:rk4_supp});
+\code{evaluate_deposited_network.py},
+\code{run_invariant_ablation.py} and
+\code{summarize_invariant_ablation.py}
+(Sec.~\ref{sec:training_details}); and
+\code{make_revision_figures.py}; the checks added in the final revision are
+\code{check_focused_boundaries.py} (Sec.~\ref{sec:focus_boundaries}),
+\code{check_holonomy_cep_dependence.py} (Sec.~\ref{sec:holonomy_supp}),
+\code{compare_unwrapped_principal.py} (Sec.~\ref{sec:spread_supp}) and
+\code{check_radiation_fit_sensitivity.py} (Sec.~\ref{sec:validity_supp}).
+The driver \code{reproduce_all.py} of
+the package runs them in order, with a reduced mode that exercises every code
+path in minutes and a mode that omits the network training; it verifies the
+integrity of the included release first and stops with an error message if an
+input is missing. The script \code{check_manuscript_numbers.py} compares
+the numbers quoted in the article and in this document with the result files.
+The package is identified as AWR1129A-R1 (14 December 2026). Release
+1.1.1~\cite{Akintsov2026code} supports the results of the originally submitted
+version; the package AWR1129A-R1 supports, in addition, every analysis added
+in the revision.
+\end{sloppypar}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}

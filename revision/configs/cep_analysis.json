@@ -1,0 +1,17 @@
+{
+ "_comment": "CEP-induced spread of the peak polarization angle versus amplitude (Report A, comment 3), large-N scaling and energy-spin relation (task items B5).",
+ "N_decomposition": [2, 4, 8],
+ "N_extremes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 24, 32],
+ "a0_table": {"min": 0.01, "max": 1000.0, "points_per_decade": 40},
+ "investigated_range": [0.1, 2.0],
+ "direct_validation": {
+  "N": 2,
+  "a0_list": [0.1, 0.42, 1.0, 2.0, 5.0, 10.0, 30.0, 63.0, 100.0],
+  "n_cep_scan": 49,
+  "n_dense": 40001,
+  "rtol": 1e-12,
+  "atol": 1e-14
+ },
+ "large_N": {"N_list": [2, 3, 4, 6, 8, 12, 16, 24, 32], "a0": 0.42, "cep_grids": [49, 97, 193, 721]},
+ "energy_spin": {"cases": [[0.42, 2, 0.7], [0.42, 8, 2.0], [2.0, 3, 0.3], [10.0, 2, 0.0]]}
+}

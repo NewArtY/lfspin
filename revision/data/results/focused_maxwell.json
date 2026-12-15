@@ -1,0 +1,185 @@
+{
+ "config": {
+  "_comment": "Residuals of Maxwell's equations for the focused-pulse model (Report A, comment 2): fourth-order finite differences of the fields at random points inside the beam (|x|, |y| < 0.7 w0, |z| < z_R/2) and inside the pulse.",
+  "a0": 0.42,
+  "N": 2,
+  "phi": 0.7,
+  "modes": [
+   "isodiffracting",
+   "equal_waist"
+  ],
+  "waists_in_wavelengths": [
+   5,
+   7.5,
+   10,
+   15,
+   20
+  ],
+  "n_points": 40,
+  "seed": 3,
+  "fd_step": 0.02,
+  "identity_tolerance": 1e-08,
+  "order_one_bound": 2.0
+ },
+ "cases": [
+  {
+   "mode": "isodiffracting",
+   "w0_over_lambda": 5,
+   "eps": 0.03183098861837907,
+   "paraxial_remainder_4eps4": 4.1063929018737346e-06,
+   "fields": 1.1330561224714722e-08,
+   "gauss": 2.7316579623706287e-07,
+   "div_b": 3.7302793542573886e-10,
+   "ampere": 5.194182165728962e-06,
+   "faraday": 3.771832011736259e-10,
+   "gauss_over_remainder": 0.06652207978257954,
+   "ampere_over_remainder": 1.264901408571711
+  },
+  {
+   "mode": "isodiffracting",
+   "w0_over_lambda": 7.5,
+   "eps": 0.02122065907891938,
+   "paraxial_remainder_4eps4": 8.111393386417256e-07,
+   "fields": 1.1319578872121248e-08,
+   "gauss": 3.5745380175983015e-08,
+   "div_b": 2.499198000500638e-10,
+   "ampere": 1.024864555159208e-06,
+   "faraday": 2.511562510544772e-10,
+   "gauss_over_remainder": 0.04406811317503057,
+   "ampere_over_remainder": 1.2634876726301685
+  },
+  {
+   "mode": "isodiffracting",
+   "w0_over_lambda": 10,
+   "eps": 0.015915494309189534,
+   "paraxial_remainder_4eps4": 2.566495563671084e-07,
+   "fields": 1.1314720060355621e-08,
+   "gauss": 8.359834513626304e-09,
+   "div_b": 1.877985428377122e-10,
+   "ampere": 3.2414987813631606e-07,
+   "faraday": 1.8831780546333495e-10,
+   "gauss_over_remainder": 0.0325729552466808,
+   "ampere_over_remainder": 1.2630057995216482
+  },
+  {
+   "mode": "isodiffracting",
+   "w0_over_lambda": 15,
+   "eps": 0.01061032953945969,
+   "paraxial_remainder_4eps4": 5.069620866510785e-08,
+   "fields": 1.1311535967154878e-08,
+   "gauss": 1.0445989386503906e-09,
+   "div_b": 1.2535575875938232e-10,
+   "ampere": 6.401392042104923e-08,
+   "faraday": 1.2551470796073618e-10,
+   "gauss_over_remainder": 0.020605070204576182,
+   "ampere_over_remainder": 1.2626964048518172
+  },
+  {
+   "mode": "isodiffracting",
+   "w0_over_lambda": 20,
+   "eps": 0.007957747154594767,
+   "paraxial_remainder_4eps4": 1.6040597272944276e-08,
+   "fields": 1.131042019301513e-08,
+   "gauss": 2.603940531699973e-10,
+   "div_b": 9.405562782815749e-11,
+   "ampere": 2.025345298219326e-08,
+   "faraday": 9.411812124137955e-11,
+   "gauss_over_remainder": 0.016233438739167445,
+   "ampere_over_remainder": 1.262637084989025
+  },
+  {
+   "mode": "equal_waist",
+   "w0_over_lambda": 5,
+   "eps": 0.03183098861837907,
+   "paraxial_remainder_4eps4": 4.1063929018737346e-06,
+   "fields": 1.1646522238680949e-08,
+   "gauss": 7.793627864475676e-07,
+   "div_b": 3.130450635816359e-10,
+   "ampere": 5.780825964215216e-06,
+   "faraday": 3.160344795054348e-10,
+   "gauss_over_remainder": 0.18979255153396224,
+   "ampere_over_remainder": 1.4077625064999122
+  },
+  {
+   "mode": "equal_waist",
+   "w0_over_lambda": 7.5,
+   "eps": 0.02122065907891938,
+   "paraxial_remainder_4eps4": 8.111393386417256e-07,
+   "fields": 1.1635133597328226e-08,
+   "gauss": 1.0245326035241294e-07,
+   "div_b": 2.0954697344043898e-10,
+   "ampere": 1.1406201277137335e-06,
+   "faraday": 2.104331197554958e-10,
+   "gauss_over_remainder": 0.12630784314316904,
+   "ampere_over_remainder": 1.4061950559859815
+  },
+  {
+   "mode": "equal_waist",
+   "w0_over_lambda": 10,
+   "eps": 0.015915494309189534,
+   "paraxial_remainder_4eps4": 2.566495563671084e-07,
+   "fields": 1.163016230939665e-08,
+   "gauss": 2.4262584791177216e-08,
+   "div_b": 1.5741523701273157e-10,
+   "ampere": 3.6076382304797574e-07,
+   "faraday": 1.5778688499628364e-10,
+   "gauss_over_remainder": 0.09453585322575937,
+   "ampere_over_remainder": 1.4056670432422005
+  },
+  {
+   "mode": "equal_waist",
+   "w0_over_lambda": 15,
+   "eps": 0.01061032953945969,
+   "paraxial_remainder_4eps4": 5.069620866510785e-08,
+   "fields": 1.1626889134015123e-08,
+   "gauss": 3.162474006523357e-09,
+   "div_b": 1.0504633084350621e-10,
+   "ampere": 7.124574898296845e-08,
+   "faraday": 1.05157449175304e-10,
+   "gauss_over_remainder": 0.06238087797480524,
+   "ampere_over_remainder": 1.4053466888147006
+  },
+  {
+   "mode": "equal_waist",
+   "w0_over_lambda": 20,
+   "eps": 0.007957747154594767,
+   "paraxial_remainder_4eps4": 1.6040597272944276e-08,
+   "fields": 1.1625741242709305e-08,
+   "gauss": 7.301359830889193e-10,
+   "div_b": 7.881513418923044e-11,
+   "ampere": 2.2542067154706133e-08,
+   "faraday": 7.886189944293697e-11,
+   "gauss_over_remainder": 0.04551800476410201,
+   "ampere_over_remainder": 1.405313453803114
+  }
+ ],
+ "max_identity_residual": 3.771832011736259e-10,
+ "max_fields_vs_potentials": 1.1646522238680949e-08,
+ "max_gauss_over_remainder": 0.18979255153396224,
+ "max_ampere_over_remainder": 1.4077625064999122,
+ "min_ampere_over_remainder": 1.262637084989025,
+ "scaling_with_eps": {
+  "isodiffracting": {
+   "exponent_ampere": 4.001230130060724,
+   "exponent_gauss": 5.034634180338817
+  },
+  "equal_waist": {
+   "exponent_ampere": 4.001194731648435,
+   "exponent_gauss": 5.027001641579273
+  }
+ },
+ "consistent_to_paraxial_order": true,
+ "environment": {
+  "python": "3.13.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "timestamp": "2026-12-14T08:04:55+0800",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "float_eps": 2.220446049250313e-16
+ }
+}

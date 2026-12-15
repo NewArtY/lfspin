@@ -1,0 +1,23 @@
+{
+ "_comment": "Invariant-penalty ablation (Report A, comment 5). Everything except the 0/1 mask of the two invariant residuals is the deposited 'main' configuration of lfspin v1.1.1 (train_pinn.py).",
+ "tag": "ablation_inv",
+ "a0": 0.42,
+ "N": 2,
+ "phi": 0.7,
+ "omega": 1.0,
+ "k_max": 8,
+ "n_hidden": 128,
+ "n_layers": 5,
+ "adam_steps": 32000,
+ "n_colloc": 150,
+ "lr": 0.001,
+ "ramp_steps": 15000,
+ "grad_clip": 1.0,
+ "print_every": 2000,
+ "lbfgs_iters": 3000,
+ "lbfgs_colloc": 1200,
+ "variants": ["A", "B", "C", "D"],
+ "seeds": [0, 1, 2, 3, 4],
+ "threads_per_run": 1,
+ "workers": 8
+}

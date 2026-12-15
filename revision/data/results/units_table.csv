@@ -1,0 +1,53 @@
+quantity,value,unit,note
+omega_L,2354564459136066.0,rad/s,
+optical_period,2.6685127615852173,fs,
+photon_energy,1.5498024804150032,eV,hbar omega_L
+epsilon_L,3.032887794225396e-06,,hbar omega_L / m_e c^2  (NOT 1)
+E_unit(a=1),4013376373713.261,V/m,m_e c omega_L / |e|
+B_unit(a=1),13387.182587873043,T,m_e omega_L / |e|
+E_ref,1685618076959.5696,V/m,a0 m_e c omega_L / |e|
+B_ref,5622.616686906678,T,E_ref / c
+I_ref,3.771010986138418e+17,W/cm^2,eps0 c E_ref^2 / 2 (reference scale)
+E_schwinger,1.3232854777399644e+18,V/m,m_e^2 c^3 / (|e| hbar)
+E_ref_over_E_S,1.2738128735746665e-06,,= a0 epsilon_L
+length_unit_c_over_omega,127.3239544735163,nm,
+time_unit_1_over_omega,0.4247069967100917,fs,
+rr_prefactor_(2/3)alpha_epsilon_L,1.4754701014949908e-08,,
+pulse_support_N2,5.337025523170434,fs,N lambda_L / c (full support)
+pulse_length_N2,1.6,um,N lambda_L
+fwhm_field_envelope_N2,2.668512761585217,fs,FWHM of the vector-potential envelope
+fwhm_intensity_envelope_N2,1.9429797064414573,fs,FWHM of the envelope squared
+peak_field_over_E_ref_min_N2,0.9060248235438075,,min over CEP of max|a'|/a0
+peak_field_over_E_ref_max_N2,1.0,,max over CEP (attained at phi0 = pi/2)
+peak_field_min_N2,1527211820739.5461,V/m,
+peak_field_max_N2,1685618076959.5696,V/m,
+kinetic_energy_peak_max_N2,45.07010745101262,keV,largest transient K_kin over CEP
+kinetic_energy_peak_min_N2,34.0836917014417,keV,smallest peak K_kin over CEP
+kinetic_energy_peak_min_N2_deposit,34.08369163976069,keV,from deposited cep_scan.json (49-point CEP grid)
+kinetic_energy_peak_max_N2_deposit,45.0701024462409,keV,from deposited cep_scan.json
+quiver_amplitude_N2,71.30141406534587,nm,max |x| of an electron initially at rest
+forward_drift_N2,26.460000000000008,nm,(3/32) N a0^2 lambda_L
+forward_drift_formula_N2,26.459999999999997,nm,
+lab_crossing_time_rest_N2,5.425286582759864,fs,electron initially at rest; exceeds the pulse support by the drift
+pulse_support_N8,21.348102092681735,fs,N lambda_L / c (full support)
+pulse_length_N8,6.4,um,N lambda_L
+fwhm_field_envelope_N8,10.674051046340868,fs,FWHM of the vector-potential envelope
+fwhm_intensity_envelope_N8,7.771918825765829,fs,FWHM of the envelope squared
+peak_field_over_E_ref_min_N8,0.9906859598264686,,min over CEP of max|a'|/a0
+peak_field_over_E_ref_max_N8,1.0,,max over CEP (attained at phi0 = pi/2)
+peak_field_min_N8,1669918162473.5374,V/m,
+peak_field_max_N8,1685618076959.5696,V/m,
+kinetic_energy_peak_max_N8,45.07010745101262,keV,largest transient K_kin over CEP
+kinetic_energy_peak_min_N8,44.21490660013527,keV,smallest peak K_kin over CEP
+kinetic_energy_peak_min_N8_deposit,44.21486355742171,keV,from deposited cep_scan.json (49-point CEP grid)
+kinetic_energy_peak_max_N8_deposit,45.070035715986535,keV,from deposited cep_scan.json
+quiver_amplitude_N8,54.32488020486572,nm,max |x| of an electron initially at rest
+forward_drift_N8,105.83999999999999,nm,(3/32) N a0^2 lambda_L
+forward_drift_formula_N8,105.83999999999999,nm,
+lab_crossing_time_rest_N8,21.701146331039457,fs,electron initially at rest; exceeds the pulse support by the drift
+surfing_kappa,0.05012562893380057,,
+surfing_kinetic_energy,4.598990556225779,MeV,
+surfing_crossing_time_phase,2589.685537318199,1/omega_L,deposited convergence.json: t1
+surfing_crossing_time,1.099857566977972,ps,
+surfing_interaction_length,328.129003454226,um,distance travelled inside the two-cycle pulse
+surfing_interaction_length_in_wavelengths,410.16125431778244,lambda_L,

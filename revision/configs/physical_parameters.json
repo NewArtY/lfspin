@@ -1,0 +1,55 @@
+{
+ "_comment": "Illustrative dimensional interpretation (NOT an experiment performed by the authors): a Ti:sapphire wavelength and the amplitude used in the article. 'targets' are approximate consistency values supplied with the revision task, rounded to two or three significant digits (hence the 4% tolerance); the scripts compute every quantity independently from CODATA constants and the deposited data and only COMPARE with these.",
+ "wavelength_nm": 800.0,
+ "a0": 0.42,
+ "N_list": [
+  2,
+  8
+ ],
+ "surfing_gamma0": 10.0,
+ "n_phi_scan": 361,
+ "targets": {
+  "photon_energy_eV": 1.55,
+  "epsilon_L": 3.03e-06,
+  "E_ref_V_per_m": 1690000000000.0,
+  "I_ref_W_per_cm2": 3.8e+17,
+  "E_ref_over_E_schwinger": 1.27e-06,
+  "pulse_support_fs_N2": 5.34,
+  "pulse_support_fs_N8": 21.35,
+  "max_kinetic_energy_keV": 45.1,
+  "kinetic_energy_min_keV_N2": 34.1,
+  "kinetic_energy_min_keV_N8": 44.2,
+  "surfing_crossing_time_ps": 1.1,
+  "chi_characteristic_kappa1": 1.3e-06,
+  "chi_characteristic_surfing": 6.4e-08
+ },
+ "target_tolerance_relative": 0.04,
+ "radiation_reaction": {
+  "inflated_sigma": [
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "phi_list": [
+   0.0,
+   0.7,
+   1.5707963267948966
+  ],
+  "large_a0_list": [
+   0.42,
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   30.0,
+   63.0,
+   100.0
+  ],
+  "fit_sigma": [
+   0.01,
+   0.005,
+   0.0025
+  ],
+  "noise_floor_rad": 1e-12
+ }
+}

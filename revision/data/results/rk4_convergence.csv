@@ -1,0 +1,195 @@
+series,fitted_order,n_steps,error,pairwise_order_to_next
+"deposit: lab-time RK4, end of pulse",4.82404715700839,32,1.024171e-05,4.9519
+"deposit: lab-time RK4, end of pulse",4.82404715700839,64,3.309088e-07,4.9240
+"deposit: lab-time RK4, end of pulse",4.82404715700839,128,1.089992e-08,4.8634
+"deposit: lab-time RK4, end of pulse",4.82404715700839,256,3.744422e-10,4.4871
+"deposit: lab-time RK4, end of pulse",4.82404715700839,512,1.669628e-11,3.8775
+"deposit: lab-time RK4, end of pulse",4.82404715700839,1024,1.136011e-12,2.5155
+"deposit: lab-time RK4, end of pulse",4.82404715700839,2048,1.986720e-13,-2.7209
+"deposit: lab-time RK4, end of pulse",4.82404715700839,4096,1.309844e-12,1.7588
+"deposit: lab-time RK4, end of pulse",4.82404715700839,8192,3.870500e-13,
+"deposit: light-front RK4, end of pulse",4.995865563905288,32,1.707015e-05,4.9866
+"deposit: light-front RK4, end of pulse",4.995865563905288,64,5.384055e-07,4.9967
+"deposit: light-front RK4, end of pulse",4.995865563905288,128,1.686417e-08,4.9992
+"deposit: light-front RK4, end of pulse",4.995865563905288,256,5.272975e-10,4.9989
+"deposit: light-front RK4, end of pulse",4.995865563905288,512,1.649063e-11,4.8835
+"deposit: light-front RK4, end of pulse",4.995865563905288,1024,5.586642e-13,3.4340
+"deposit: light-front RK4, end of pulse",4.995865563905288,2048,5.169198e-14,0.5999
+"deposit: light-front RK4, end of pulse",4.995865563905288,4096,3.410605e-14,0.6077
+"deposit: light-front RK4, end of pulse",4.995865563905288,8192,2.238210e-14,
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,32,9.141699e-01,3.0839
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,64,1.078179e-01,0.2564
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,128,9.026076e-02,1.9542
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,256,2.329230e-02,3.2843
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,512,2.390757e-03,2.4467
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,1024,4.385497e-04,2.0220
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,2048,1.079763e-04,2.0004
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,4096,2.698695e-05,1.9999
+"deposit: Boris-BMT, end of pulse",2.1538150236999027,8192,6.747136e-06,
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,32,6.556607e-05,1.9795
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,64,1.662639e-05,1.9964
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,128,4.167084e-06,2.0001
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,256,1.041735e-06,2.0005
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,512,2.603415e-07,2.0004
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,1024,6.506810e-08,2.0002
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,2048,1.626477e-08,2.0005
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,4096,4.064660e-09,2.0006
+"deposit: Higuera-Cary-BMT, end of pulse",1.9984994709248967,8192,1.015721e-09,
+"light-front, surfing: end of pulse",4.995705052612723,32,1.707015e-05,4.9866
+"light-front, surfing: end of pulse",4.995705052612723,64,5.384055e-07,4.9967
+"light-front, surfing: end of pulse",4.995705052612723,128,1.686418e-08,4.9992
+"light-front, surfing: end of pulse",4.995705052612723,256,5.273050e-10,4.9981
+"light-front, surfing: end of pulse",4.995705052612723,512,1.649969e-11,5.0890
+"light-front, surfing: end of pulse",4.995705052612723,1024,4.847678e-13,3.7068
+"light-front, surfing: end of pulse",4.995705052612723,2048,3.712586e-14,2.0054
+"light-front, surfing: end of pulse",4.995705052612723,4096,9.246527e-15,-2.3918
+"light-front, surfing: end of pulse",4.995705052612723,8192,4.852782e-14,
+"light-front, surfing: max over trajectory",4.356348987752811,32,1.707015e-05,4.9108
+"light-front, surfing: max over trajectory",4.356348987752811,64,5.674845e-07,4.8333
+"light-front, surfing: max over trajectory",4.356348987752811,128,1.990677e-08,3.8201
+"light-front, surfing: max over trajectory",4.356348987752811,256,1.409395e-09,3.8910
+"light-front, surfing: max over trajectory",4.356348987752811,512,9.500347e-11,3.9545
+"light-front, surfing: max over trajectory",4.356348987752811,1024,6.128076e-12,3.5556
+"light-front, surfing: max over trajectory",4.356348987752811,2048,5.211831e-13,1.2495
+"light-front, surfing: max over trajectory",4.356348987752811,4096,2.192024e-13,-0.7259
+"light-front, surfing: max over trajectory",4.356348987752811,8192,3.625544e-13,
+"light-front, at rest: end of pulse",4.994405771055625,32,8.561464e-06,4.9866
+"light-front, at rest: end of pulse",4.994405771055625,64,2.700351e-07,4.9967
+"light-front, at rest: end of pulse",4.994405771055625,128,8.458154e-09,4.9992
+"light-front, at rest: end of pulse",4.994405771055625,256,2.644700e-10,4.9997
+"light-front, at rest: end of pulse",4.994405771055625,512,8.266277e-12,4.9955
+"light-front, at rest: end of pulse",4.994405771055625,1024,2.591261e-13,5.0345
+"light-front, at rest: end of pulse",4.994405771055625,2048,7.906584e-15,3.4280
+"light-front, at rest: end of pulse",4.994405771055625,4096,7.346316e-16,-0.9743
+"light-front, at rest: end of pulse",4.994405771055625,8192,1.443290e-15,
+"light-front, at rest: max over trajectory",4.01177538489402,32,8.561464e-06,4.0648
+"light-front, at rest: max over trajectory",4.01177538489402,64,5.115986e-07,3.9952
+"light-front, at rest: max over trajectory",4.01177538489402,128,3.208090e-08,4.0007
+"light-front, at rest: max over trajectory",4.01177538489402,256,2.004063e-09,4.0002
+"light-front, at rest: max over trajectory",4.01177538489402,512,1.252372e-10,3.9999
+"light-front, at rest: max over trajectory",4.01177538489402,1024,7.827738e-12,3.9994
+"light-front, at rest: max over trajectory",4.01177538489402,2048,4.894418e-13,3.9820
+"light-front, at rest: max over trajectory",4.01177538489402,4096,3.097522e-14,3.2172
+"light-front, at rest: max over trajectory",4.01177538489402,8192,3.330669e-15,
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,32,4.261885e-08,2.1489
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,64,9.610182e-09,3.5289
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,128,8.325935e-10,3.8108
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,256,5.932907e-11,3.9220
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,512,3.914025e-12,3.5479
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,1024,3.346656e-13,1.1688
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,2048,1.488587e-13,-0.6290
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,4096,2.302158e-13,0.7087
+stop at eta = 0.5 T (inside the pulse): end point,3.199448972181087,8192,1.408651e-13,
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,32,2.229748e-06,5.0559
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,64,6.703347e-08,5.1331
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,128,1.910127e-09,5.3118
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,256,4.808935e-11,5.8687
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,512,8.229861e-13,4.0797
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,1024,4.867218e-14,0.5282
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,2048,3.375078e-14,0.0230
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,4096,3.321787e-14,-1.3630
+stop at eta = 0.7 T (inside the pulse): end point,5.163555119638153,8192,8.544276e-14,
+non-integer N = 2.5: end of pulse,4.994892375598441,32,4.873397e-05,4.9824
+non-integer N = 2.5: end of pulse,4.994892375598441,64,1.541630e-06,4.9956
+non-integer N = 2.5: end of pulse,4.994892375598441,128,4.832308e-08,4.9989
+non-integer N = 2.5: end of pulse,4.994892375598441,256,1.511249e-09,5.0003
+non-integer N = 2.5: end of pulse,4.994892375598441,512,4.721628e-11,5.0035
+non-integer N = 2.5: end of pulse,4.994892375598441,1024,1.471889e-12,5.0580
+non-integer N = 2.5: end of pulse,4.994892375598441,2048,4.418340e-14,-0.1760
+non-integer N = 2.5: end of pulse,4.994892375598441,4096,4.991563e-14,-0.2143
+non-integer N = 2.5: end of pulse,4.994892375598441,8192,5.790923e-14,
+CEP = 0.0000: end of pulse,4.996425494071278,32,1.707016e-05,4.9866
+CEP = 0.0000: end of pulse,4.996425494071278,64,5.384058e-07,4.9967
+CEP = 0.0000: end of pulse,4.996425494071278,128,1.686419e-08,4.9991
+CEP = 0.0000: end of pulse,4.996425494071278,256,5.273217e-10,5.0018
+CEP = 0.0000: end of pulse,4.996425494071278,512,1.645830e-11,4.8634
+CEP = 0.0000: end of pulse,4.996425494071278,1024,5.654144e-13,5.1126
+CEP = 0.0000: end of pulse,4.996425494071278,2048,1.634248e-14,2.0000
+CEP = 0.0000: end of pulse,4.996425494071278,4096,4.085621e-15,-3.8601
+CEP = 0.0000: end of pulse,4.996425494071278,8192,5.933032e-14,
+CEP = 1.5708: end of pulse,4.99622870999421,32,1.707013e-05,4.9866
+CEP = 1.5708: end of pulse,4.99622870999421,64,5.384050e-07,4.9967
+CEP = 1.5708: end of pulse,4.99622870999421,128,1.686415e-08,4.9992
+CEP = 1.5708: end of pulse,4.99622870999421,256,5.273101e-10,5.0008
+CEP = 1.5708: end of pulse,4.99622870999421,512,1.646967e-11,5.0795
+CEP = 1.5708: end of pulse,4.99622870999421,1024,4.870770e-13,4.5141
+CEP = 1.5708: end of pulse,4.99622870999421,2048,2.131628e-14,-1.8379
+CEP = 1.5708: end of pulse,4.99622870999421,4096,7.620571e-14,1.3611
+CEP = 1.5708: end of pulse,4.99622870999421,8192,2.966516e-14,
+N = 3: end of pulse,4.993227988295049,32,1.214481e-04,4.9774
+N = 3: end of pulse,4.993227988295049,64,3.855128e-06,4.9944
+N = 3: end of pulse,4.993227988295049,128,1.209450e-07,4.9986
+N = 3: end of pulse,4.993227988295049,256,3.783222e-09,4.9993
+N = 3: end of pulse,4.993227988295049,512,1.182830e-10,4.9856
+N = 3: end of pulse,4.993227988295049,1024,3.733547e-12,5.5714
+N = 3: end of pulse,4.993227988295049,2048,7.851497e-14,-0.0638
+N = 3: end of pulse,4.993227988295049,4096,8.206769e-14,2.7225
+N = 3: end of pulse,4.993227988295049,8192,1.243450e-14,
+anomaly a_e = 0.0: end of pulse,4.99601647398122,32,1.704803e-05,4.9866
+anomaly a_e = 0.0: end of pulse,4.99601647398122,64,5.377131e-07,4.9967
+anomaly a_e = 0.0: end of pulse,4.99601647398122,128,1.684252e-08,4.9992
+anomaly a_e = 0.0: end of pulse,4.99601647398122,256,5.266333e-10,4.9997
+anomaly a_e = 0.0: end of pulse,4.99601647398122,512,1.646043e-11,4.9974
+anomaly a_e = 0.0: end of pulse,4.99601647398122,1024,5.153211e-13,5.1804
+anomaly a_e = 0.0: end of pulse,4.99601647398122,2048,1.421085e-14,1.9296
+anomaly a_e = 0.0: end of pulse,4.99601647398122,4096,3.730349e-15,2.6025
+anomaly a_e = 0.0: end of pulse,4.99601647398122,8192,6.142287e-16,
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,32,8.545432e-06,4.9866
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,64,2.695321e-07,4.9967
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,128,8.442420e-09,4.9992
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,256,2.639784e-10,4.9996
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,512,8.251400e-12,4.9966
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,1024,2.584599e-13,5.0075
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,2048,8.034733e-15,2.1773
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,4096,1.776357e-15,0.5560
+"anomaly a_e = 0.0, at rest: end of pulse",4.99439938893764,8192,1.208235e-15,
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,32,1.798474e-05,4.9873
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,64,5.670063e-07,4.9968
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,128,1.775825e-08,4.9992
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,256,5.552657e-10,4.9997
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,512,1.735572e-11,5.0144
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,1024,5.369927e-13,3.6852
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,2048,4.174439e-14,-0.4409
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,4096,5.666578e-14,0.6450
+anomaly a_e = 0.05: end of pulse,4.9961832931387535,8192,3.623768e-14,
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,32,9.230671e-06,4.9873
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,64,2.910153e-07,4.9968
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,128,9.114454e-09,4.9992
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,256,2.849938e-10,4.9997
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,512,8.907985e-12,4.9950
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,1024,2.793321e-13,4.9713
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,2048,8.904519e-15,4.3256
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,4096,4.440892e-16,-2.1699
+"anomaly a_e = 0.05, at rest: end of pulse",4.9946447006582115,8192,1.998401e-15,
+anomaly a_e = 0.3: end of pulse,4.997902683719791,32,2.176174e-05,4.9921
+anomaly a_e = 0.3: end of pulse,4.997902683719791,64,6.837887e-07,4.9980
+anomaly a_e = 0.3: end of pulse,4.997902683719791,128,2.139806e-08,4.9994
+anomaly a_e = 0.3: end of pulse,4.997902683719791,256,6.689872e-10,5.0014
+anomaly a_e = 0.3: end of pulse,4.997902683719791,512,2.088587e-11,5.0021
+anomaly a_e = 0.3: end of pulse,4.997902683719791,1024,6.517453e-13,4.7431
+anomaly a_e = 0.3: end of pulse,4.997902683719791,2048,2.433609e-14,0.0536
+anomaly a_e = 0.3: end of pulse,4.997902683719791,4096,2.344791e-14,-2.5922
+anomaly a_e = 0.3: end of pulse,4.997902683719791,8192,1.413980e-13,
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,32,1.217705e-05,4.9923
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,64,3.825786e-07,4.9978
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,128,1.197395e-08,4.9989
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,256,3.744816e-10,4.2189
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,512,2.011043e-11,3.9995
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,1024,1.257295e-12,4.0022
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,2048,7.846313e-14,4.4429
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,4096,3.607715e-15,1.2148
+"anomaly a_e = 0.3, at rest: end of pulse",4.841222389810194,8192,1.554312e-15,
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,32,1.024171e-05,4.9519
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,64,3.309088e-07,4.9240
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,128,1.089993e-08,4.8636
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,256,3.744104e-10,4.4710
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,512,1.688294e-11,3.9984
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,1024,1.056382e-12,3.5562
+"lab-time, surfing: end of pulse (exact end state)",4.820851417042964,2048,8.980211e-14,
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,32,1.482385e-05,4.0638
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,64,8.864169e-07,3.9443
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,128,5.757989e-08,3.9443
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,256,3.740314e-09,3.9654
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,512,2.394447e-10,3.9811
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,1024,1.516245e-11,4.0456
+"lab-time, surfing: max over trajectory (DOP853 ref.)",3.9714712900823064,2048,9.181989e-13,

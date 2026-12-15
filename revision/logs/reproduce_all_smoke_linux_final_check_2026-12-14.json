@@ -1,0 +1,160 @@
+{
+ "mode": "smoke",
+ "started": "2026-12-14T03:11:49+0000",
+ "python": "3.13.18",
+ "steps": [
+  {
+   "step": "0 deposit integrity",
+   "files_verified": 59,
+   "problems": [],
+   "status": "OK"
+  },
+  {
+   "step": "1 units",
+   "command": "scripts/check_units.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 4.3
+  },
+  {
+   "step": "2 quantum parameter",
+   "command": "scripts/calculate_quantum_parameters.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 16.6
+  },
+  {
+   "step": "3 radiation reaction",
+   "command": "scripts/estimate_radiation_reaction.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.4
+  },
+  {
+   "step": "3a radiation fit sensitivity",
+   "command": null,
+   "status": "SKIPPED",
+   "reason": "post-processes the full radiation-reaction result only; smoke outputs are not results"
+  },
+  {
+   "step": "4 general initial conditions",
+   "command": "scripts/validate_general_initial_conditions.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.7
+  },
+  {
+   "step": "5 CEP spread versus a0",
+   "command": "scripts/analyze_cep_amplitude_dependence.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.9
+  },
+  {
+   "step": "6 large-N scaling",
+   "command": "scripts/check_large_N_scaling.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 5.0
+  },
+  {
+   "step": "7 energy-spin relation",
+   "command": "scripts/check_energy_spin_relation.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.3
+  },
+  {
+   "step": "8 holonomy correction",
+   "command": "scripts/analyze_holonomy_correction.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.2
+  },
+  {
+   "step": "9 RK4 convergence",
+   "command": "scripts/analyze_rk4_convergence.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.4
+  },
+  {
+   "step": "10 focused pulse",
+   "command": "scripts/validate_focused_pulse.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.3
+  },
+  {
+   "step": "11 Maxwell residuals of the focused field",
+   "command": "scripts/check_focused_maxwell.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 3.6
+  },
+  {
+   "step": "12 deposited network evaluation",
+   "command": "scripts/evaluate_deposited_network.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.9
+  },
+  {
+   "step": "12b holonomy CEP dependence",
+   "command": "scripts/check_holonomy_cep_dependence.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 21.7
+  },
+  {
+   "step": "12c unwrapped versus principal angle",
+   "command": "scripts/compare_unwrapped_principal.py",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.2
+  },
+  {
+   "step": "12d focused-pulse boundaries",
+   "command": "scripts/check_focused_boundaries.py --smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 5.0
+  },
+  {
+   "step": "13 ablation training (smoke budget)",
+   "command": "scripts/run_invariant_ablation.py --smoke --variants A D --workers 2",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 20.0
+  },
+  {
+   "step": "14 ablation summary (smoke runs)",
+   "command": "scripts/summarize_invariant_ablation.py --config invariant_ablation_smoke",
+   "status": "OK",
+   "returncode": 0,
+   "wall_s": 2.8
+  },
+  {
+   "step": "15 figures",
+   "command": null,
+   "status": "SKIPPED",
+   "reason": "figures are made from full results only; smoke outputs are not plotted"
+  },
+  {
+   "step": "16 manuscript numbers",
+   "command": null,
+   "status": "SKIPPED",
+   "reason": "the number check compares the manuscript with full results only"
+  },
+  {
+   "step": "17 unit tests",
+   "command": "-m unittest discover -s tests -p test_*.py",
+   "status": "FAILED",
+   "returncode": 1,
+   "wall_s": 7.7
+  }
+ ],
+ "finished": "2026-12-14T03:13:40+0000",
+ "wall_s": 110.2,
+ "exit_code": 1
+}

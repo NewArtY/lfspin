@@ -1,0 +1,6 @@
+a0=0.42  N=2 phi0=0.7 : max|gamma-1-a^2/2| = 3.7e-14, max||Sigma| - f(K_kin)| = 7.0e-08 rad, peak K_kin = 42.6733 keV, peak |Sigma| = 23.1248 deg, same phase: True
+a0=0.42  N=8 phi0=2.0 : max|gamma-1-a^2/2| = 4.8e-14, max||Sigma| - f(K_kin)| = 8.4e-08 rad, peak K_kin = 44.6166 keV, peak |Sigma| = 23.6310 deg, same phase: True
+a0=2.0   N=3 phi0=0.3 : max|gamma-1-a^2/2| = 7.3e-13, max||Sigma| - f(K_kin)| = 4.2e-09 rad, peak K_kin = 1017.1643 keV, peak |Sigma| = 89.9968 deg, same phase: True
+a0=10.0  N=2 phi0=0.0 : max|gamma-1-a^2/2| = 1.4e-11, max||Sigma| - f(K_kin)| = 1.4e-06 rad, peak K_kin = 25549.9475 keV, peak |Sigma| = 158.0446 deg, same phase: True
+energy-spin relation VERIFIED (max deviations 1.4e-11, 1.4e-06 rad; the square root amplifies the integration error of gamma where K_kin -> 0)
+wrote data\results\energy_spin_relation.json

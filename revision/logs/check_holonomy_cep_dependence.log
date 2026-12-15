@@ -1,0 +1,32 @@
+a0 = 0.42, a_e = 0.02 (inflated), 30 digits
+  N=2 delta=0.5  phi=0.0000: K_az 0.091925916 (closed 0.091927083)  K_op 0.080815231 (closed 0.080815972)  tilt 8.3271e-08 (pred 8.3273e-08)  azimuth of Omega_perp +3.1416
+  N=2 delta=0.5  phi=0.7000: K_az 0.091277645 (closed 0.091278620)  K_op 0.083625223 (closed 0.083625979)  tilt 6.9106e-08 (pred 6.9108e-08)  azimuth of Omega_perp -2.7430
+  N=2 delta=0.5  phi=0.7854: K_az 0.091144863 (closed 0.091145833)  K_op 0.084200630 (closed 0.084201389)  tilt 6.5831e-08 (pred 6.5833e-08)  azimuth of Omega_perp -2.6780
+  N=2 delta=0.5  phi=1.5708: K_az 0.090363441 (closed 0.090364583)  K_op 0.087586030 (closed 0.087586806)  tilt 4.1633e-08 (pred 4.1636e-08)  azimuth of Omega_perp -1.5708
+   -> CEP variation: K_az 1.56e-03 (closed 1.56e-03), K_op 6.77e-03 (closed 6.77e-03), tilt 4.16e-08 rad (max 8.33e-08), azimuth of Omega_perp 5.885 rad
+  N=2 delta=1    phi=0.0000: K_az 0.091144153 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp +3.1416
+  N=2 delta=1    phi=0.7000: K_az 0.091144438 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -2.4416
+  N=2 delta=1    phi=0.7854: K_az 0.091144442 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -2.3562
+  N=2 delta=1    phi=1.5708: K_az 0.091144153 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -1.5708
+   -> CEP variation: K_az 2.89e-07 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 8.23e-08), azimuth of Omega_perp 5.583 rad
+  N=3 delta=0.5  phi=0.0000: K_az 0.091144801 (closed 0.091145833)  K_op 0.090836203 (closed 0.090837191)  tilt 2.0817e-08 (pred 2.0818e-08)  azimuth of Omega_perp -0.0000
+  N=3 delta=0.5  phi=0.7000: K_az 0.091144809 (closed 0.091145833)  K_op 0.090932269 (closed 0.090933260)  tilt 1.7275e-08 (pred 1.7277e-08)  azimuth of Omega_perp +0.3985
+  N=3 delta=0.5  phi=0.7854: K_az 0.091144809 (closed 0.091145833)  K_op 0.090951941 (closed 0.090952932)  tilt 1.6456e-08 (pred 1.6458e-08)  azimuth of Omega_perp +0.4636
+  N=3 delta=0.5  phi=1.5708: K_az 0.091144801 (closed 0.091145833)  K_op 0.091067679 (closed 0.091068673)  tilt 1.0406e-08 (pred 1.0409e-08)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 7.89e-09 (closed 0.00e+00), K_op 2.31e-04 (closed 2.31e-04), tilt 1.04e-08 rad (max 2.08e-08), azimuth of Omega_perp 1.571 rad
+  N=3 delta=1    phi=0.0000: K_az 0.091144345 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.0000
+  N=3 delta=1    phi=0.7000: K_az 0.091144357 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.7000
+  N=3 delta=1    phi=0.7854: K_az 0.091144357 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.7854
+  N=3 delta=1    phi=1.5708: K_az 0.091144345 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 1.20e-08 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 2.06e-08), azimuth of Omega_perp 1.571 rad
+  N=4 delta=0.5  phi=0.0000: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 4.6422e-13 (pred 1.5748e-49)  azimuth of Omega_perp +0.0000
+  N=4 delta=0.5  phi=0.7000: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 6.2097e-13 (pred 1.3926e-49)  azimuth of Omega_perp +0.9621
+  N=4 delta=0.5  phi=0.7854: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 6.4841e-13 (pred 2.1755e-49)  azimuth of Omega_perp +1.0400
+  N=4 delta=0.5  phi=1.5708: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 7.9081e-13 (pred 1.5881e-49)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 5.17e-14 (closed 0.00e+00), K_op 1.12e-13 (closed 0.00e+00), tilt 3.27e-13 rad (max 7.91e-13), azimuth of Omega_perp 1.571 rad
+  N=4 delta=1    phi=0.0000: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 3.0209e-49)  azimuth of Omega_perp +0.0000
+  N=4 delta=1    phi=0.7000: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.0718e-49)  azimuth of Omega_perp +0.7000
+  N=4 delta=1    phi=0.7854: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.4295e-49)  azimuth of Omega_perp +0.7854
+  N=4 delta=1    phi=1.5708: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.8805e-49)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 2.78e-17 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 1.01e-12), azimuth of Omega_perp 1.571 rad
+wrote data/results/holonomy_cep_dependence.json

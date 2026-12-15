@@ -1,0 +1,562 @@
+AWR1129A reproducibility package, mode = smoke, 2026-12-14T03:11:49+0000
+deposited release lfspin v1.1.1: 59 files match MANIFEST.sha256
+
+=== 1 units: scripts/check_units.py
+Illustrative laser: lambda_L = 800.0 nm, a0 = 0.42
+  omega_L                                         2.354564e+15 rad/s      
+  optical_period                                  2.668513e+00 fs         
+  photon_energy                                   1.549802e+00 eV         hbar omega_L
+  epsilon_L                                       3.032888e-06            hbar omega_L / m_e c^2  (NOT 1)
+  E_unit(a=1)                                     4.013376e+12 V/m        m_e c omega_L / |e|
+  B_unit(a=1)                                     1.338718e+04 T          m_e omega_L / |e|
+  E_ref                                           1.685618e+12 V/m        a0 m_e c omega_L / |e|
+  B_ref                                           5.622617e+03 T          E_ref / c
+  I_ref                                           3.771011e+17 W/cm^2     eps0 c E_ref^2 / 2 (reference scale)
+  E_schwinger                                     1.323285e+18 V/m        m_e^2 c^3 / (|e| hbar)
+  E_ref_over_E_S                                  1.273813e-06            = a0 epsilon_L
+  length_unit_c_over_omega                        1.273240e+02 nm         
+  time_unit_1_over_omega                          4.247070e-01 fs         
+  rr_prefactor_(2/3)alpha_epsilon_L               1.475470e-08            
+
+Pulse of N = 2 cycles (cos^2 envelope)
+  pulse_support_N2                                5.337026e+00 fs         N lambda_L / c (full support)
+  pulse_length_N2                                 1.600000e+00 um         N lambda_L
+  fwhm_field_envelope_N2                          2.668513e+00 fs         FWHM of the vector-potential envelope
+  fwhm_intensity_envelope_N2                      1.942980e+00 fs         FWHM of the envelope squared
+  peak_field_over_E_ref_min_N2                    9.060248e-01            min over CEP of max|a'|/a0
+  peak_field_over_E_ref_max_N2                    1.000000e+00            max over CEP (attained at phi0 = pi/2)
+  peak_field_min_N2                               1.527212e+12 V/m        
+  peak_field_max_N2                               1.685618e+12 V/m        
+  kinetic_energy_peak_max_N2                      4.507011e+01 keV        largest transient K_kin over CEP
+  kinetic_energy_peak_min_N2                      3.408369e+01 keV        smallest peak K_kin over CEP
+  kinetic_energy_peak_min_N2_deposit              3.408369e+01 keV        from deposited cep_scan.json (49-point CEP grid)
+  kinetic_energy_peak_max_N2_deposit              4.507010e+01 keV        from deposited cep_scan.json
+  quiver_amplitude_N2                             7.130141e+01 nm         max |x| of an electron initially at rest
+  forward_drift_N2                                2.646000e+01 nm         (3/32) N a0^2 lambda_L
+  forward_drift_formula_N2                        2.646000e+01 nm         
+  lab_crossing_time_rest_N2                       5.425287e+00 fs         electron initially at rest; exceeds the pulse support by the drift
+
+Pulse of N = 8 cycles (cos^2 envelope)
+  pulse_support_N8                                2.134810e+01 fs         N lambda_L / c (full support)
+  pulse_length_N8                                 6.400000e+00 um         N lambda_L
+  fwhm_field_envelope_N8                          1.067405e+01 fs         FWHM of the vector-potential envelope
+  fwhm_intensity_envelope_N8                      7.771919e+00 fs         FWHM of the envelope squared
+  peak_field_over_E_ref_min_N8                    9.906860e-01            min over CEP of max|a'|/a0
+  peak_field_over_E_ref_max_N8                    1.000000e+00            max over CEP (attained at phi0 = pi/2)
+  peak_field_min_N8                               1.669918e+12 V/m        
+  peak_field_max_N8                               1.685618e+12 V/m        
+  kinetic_energy_peak_max_N8                      4.507011e+01 keV        largest transient K_kin over CEP
+  kinetic_energy_peak_min_N8                      4.421491e+01 keV        smallest peak K_kin over CEP
+  kinetic_energy_peak_min_N8_deposit              4.421486e+01 keV        from deposited cep_scan.json (49-point CEP grid)
+  kinetic_energy_peak_max_N8_deposit              4.507004e+01 keV        from deposited cep_scan.json
+  quiver_amplitude_N8                             5.432488e+01 nm         max |x| of an electron initially at rest
+  forward_drift_N8                                1.058400e+02 nm         (3/32) N a0^2 lambda_L
+  forward_drift_formula_N8                        1.058400e+02 nm         
+  lab_crossing_time_rest_N8                       2.170115e+01 fs         electron initially at rest; exceeds the pulse support by the drift
+
+Co-propagating ('surfing') electron of the convergence study
+  surfing_kappa                                   5.012563e-02            
+  surfing_kinetic_energy                          4.598991e+00 MeV        
+  surfing_crossing_time_phase                     2.589686e+03 1/omega_L  deposited convergence.json: t1
+  surfing_crossing_time                           1.099858e+00 ps         
+  surfing_interaction_length                      3.281290e+02 um         distance travelled inside the two-cycle pulse
+  surfing_interaction_length_in_wavelengths       4.101613e+02 lambda_L   
+
+Consistency with the approximate target values supplied with the revision task
+  photon_energy_eV                 computed 1.549802e+00  target 1.550e+00  deviation -0.01%
+  epsilon_L                        computed 3.032888e-06  target 3.030e-06  deviation +0.10%
+  E_ref_V_per_m                    computed 1.685618e+12  target 1.690e+12  deviation -0.26%
+  I_ref_W_per_cm2                  computed 3.771011e+17  target 3.800e+17  deviation -0.76%
+  E_ref_over_E_schwinger           computed 1.273813e-06  target 1.270e-06  deviation +0.30%
+  pulse_support_fs_N2              computed 5.337026e+00  target 5.340e+00  deviation -0.06%
+  pulse_support_fs_N8              computed 2.134810e+01  target 2.135e+01  deviation -0.01%
+  max_kinetic_energy_keV           computed 4.507011e+01  target 4.510e+01  deviation -0.07%
+  kinetic_energy_min_keV_N2        computed 3.408369e+01  target 3.410e+01  deviation -0.05%
+  kinetic_energy_min_keV_N8        computed 4.421491e+01  target 4.420e+01  deviation +0.03%
+  surfing_crossing_time_ps         computed 1.099858e+00  target 1.100e+00  deviation -0.01%
+  chi_characteristic_kappa1        computed 1.273813e-06  target 1.300e-06  deviation -2.01%
+  chi_characteristic_surfing       computed 6.385067e-08  target 6.400e-08  deviation -0.23%
+worst deviation 2.01% (tolerance 4%; the targets are rounded to two or three digits) -> CONSISTENT
+wrote data/results/units.json and data/results/units_table.csv
+--- 1 units: OK (4 s)
+
+=== 2 quantum parameter: scripts/calculate_quantum_parameters.py
+epsilon_L = hbar omega_L / m_e c^2 = 3.032888e-06   (lambda_L = 800.0 nm)
+E_ref / E_S = a0 epsilon_L = 1.273813e-06
+
+linear, N=2: max over phase and CEP of |a'|/a0 = 1.000000000000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.906025
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = +0.00e+00
+   chi_max [electron initially at rest        ] = 1.2738e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 6.3851e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.5412e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+linear, N=8: max over phase and CEP of |a'|/a0 = 1.000000000000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.990686
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = +0.00e+00
+   chi_max [electron initially at rest        ] = 1.2738e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 6.3851e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.5412e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+elliptical delta=0.5, N=2: max over phase and CEP of |a'|/a0 = 0.894427191000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.812481
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -1.06e-01
+   chi_max [electron initially at rest        ] = 1.1393e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 5.7110e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.2730e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+elliptical delta=0.5, N=8: max over phase and CEP of |a'|/a0 = 0.894427191000  (at phi0 = 1.570796 rad, eta/T = 0.5000); min over CEP = 0.886117
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -1.06e-01
+   chi_max [electron initially at rest        ] = 1.1393e-06   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 5.7110e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 2.2730e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+circular, N=2: max over phase and CEP of |a'|/a0 = 0.707106781187  (at phi0 = 0.008727 rad, eta/T = 0.5000); min over CEP = 0.707107
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -2.93e-01
+   chi_max [electron initially at rest        ] = 9.0072e-07   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 4.5149e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 1.7969e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+circular, N=8: max over phase and CEP of |a'|/a0 = 0.707106781187  (at phi0 = 0.008727 rad, eta/T = 0.5000); min over CEP = 0.707107
+   convergence: CEP grid 0.0e+00, phase grid vs refined 0.0e+00; max|a'|/a0 - 1 = -2.93e-01
+   chi_max [electron initially at rest        ] = 9.0072e-07   (characteristic kappa eps a0 = 1.2738e-06)
+   chi_max [co-propagating, gamma0 = 10       ] = 4.5149e-08   (characteristic kappa eps a0 = 6.3851e-08)
+   chi_max [counter-propagating, gamma0 = 10  ] = 1.7969e-05   (characteristic kappa eps a0 = 2.5412e-05)
+
+max_eta [f^2 + f'^2] for the cos^2 envelope (bound on |a_x'|^2/a0^2 for any CEP): {1: 1.0, 2: 1.0, 3: 1.0, 8: 1.0}
+field invariants of the plane-wave model (normalized units): {'linear': {'max_abs_E2_minus_B2': 0.0, 'max_abs_E_dot_B': 0.0, 'max_E2': 0.16605696625580585}, 'elliptical delta=0.5': {'max_abs_E2_minus_B2': 2.7755575615628914e-17, 'max_abs_E_dot_B': 0.0, 'max_E2': 0.13305428777641354}}
+
+SUMMARY {'chi_max_rest_linear': 1.2738128735746663e-06, 'chi_max_surfing_linear': np.float64(6.385067143190195e-08), 'chi_max_counter_linear': np.float64(2.5412406800061427e-05), 'linear_max_exceeds_a0_by': 0.0}
+wrote data/results/quantum_parameters.json
+--- 2 quantum parameter: OK (17 s)
+
+=== 3 radiation reaction: scripts/estimate_radiation_reaction.py --smoke
+sigma = (2/3) alpha epsilon_L = 1.475470e-08  [= (2/3) r_e omega_L / c = 1.475470e-08]
+
+1. int |a'|^2 d eta
+  N=2: [0.450268767076, 0.450268767076] over CEP; closed form 0.450268767076; max deviation 5.6e-17
+  N=8: [1.671189847031, 1.671189847031] over CEP; closed form 1.671189847031; max deviation 4.4e-16
+
+2. closed form for kappa against direct integration of the Landau-Lifshitz equation
+  electron initially at rest         sigma=1e-02: max|kappa_num/kappa_closed - 1| = 1.1e-15, dkappa/kappa = -4.4825e-03, net rotation = 2.3347e-04 rad
+  worst deviation of the closed form from the numerical LL solution: 1.1e-15
+smoke test PASSED
+--- 3 radiation reaction: OK (2 s)
+[SKIPPED] 3a radiation fit sensitivity: post-processes the full radiation-reaction result only; smoke outputs are not results
+
+=== 4 general initial conditions: scripts/validate_general_initial_conditions.py --smoke
+1. initial momenta x initial spins (physical anomaly); direct = full proper-time system
+  N=2 at rest                            spin z        kappa=  1.0000 rel_S=3.6e-14 rel_u=3.4e-14 d_zeta=3.5e-14 d_Sigma=9.9e-15
+  N=2 at rest                            spin generic  kappa=  1.0000 rel_S=3.8e-14 rel_u=4.6e-14 d_zeta=3.5e-14 d_Sigma=1.8e-14
+  N=2 generic                            spin z        kappa=  0.4401 rel_S=1.4e-12 rel_u=1.4e-12 d_zeta=2.0e-12
+  N=2 generic                            spin generic  kappa=  0.4401 rel_S=4.9e-13 rel_u=5.8e-13 d_zeta=6.4e-13
+smoke test PASSED
+--- 4 general initial conditions: OK (3 s)
+
+=== 5 CEP spread versus a0: scripts/analyze_cep_amplitude_dependence.py --smoke
+1. extremes of the unit-amplitude peak b(phi0) over the CEP (cos^2 envelope)
+  N= 2: b+ = 1.000000000000000 at phi0 = 2.46e-08 (mod pi);  b- = 0.869618994978570 at phi0 - pi/2 = +0.00e+00
+  N= 8: b+ = 1.000000000000000 at phi0 = 1.78e-07 (mod pi);  b- = 0.990467111250514 at phi0 - pi/2 = +7.33e-15
+2. decomposition against the deposited parametric map (lfspin v1.1.1, param_scan.json)
+  max |D0 + Da - deposited spread| over the map: 2.93e-07 deg;  max |b - deposited m|: 5.05e-09
+smoke test PASSED
+--- 5 CEP spread versus a0: OK (3 s)
+
+=== 6 large-N scaling: scripts/check_large_N_scaling.py
+a0 = 0.42: d Sigma/d a at a0 = 0.958922319
+ N   1-b_minus(exact)   leading pi^2/16N^2   rel.err    with N^-4 term     rel.err   | spread exact(deg)  asymptotic(deg)  rel.err   linearized-with-exact-b  rel.err
+  2  0.130381005021   0.154212568767   +1.83e-01   0.127008825549   -2.59e-02  | 3.02457614     3.55856679    +1.77e-01   3.00863618           -5.27e-03
+  3  0.063471748202   0.068538919452   +7.98e-02   0.063165340545   -4.83e-03  | 1.46850884     1.58158524    +7.70e-02   1.46465659           -2.62e-03
+  4  0.036907987294   0.038553142192   +4.46e-02   0.036852908241   -1.49e-03  | 0.85299100     0.88964170    +4.30e-02   0.85167856           -1.54e-03
+  6  0.016803747248   0.017134729863   +1.97e-02   0.016798881181   -2.90e-04  | 0.38803224     0.39539631    +1.90e-02   0.38775865           -7.05e-04
+  8  0.009532888749   0.009638285548   +1.11e-02   0.009532020926   -9.10e-05  | 0.22006655     0.22241042    +1.07e-02   0.21997832           -4.01e-04
+ 12  0.004262768218   0.004283682466   +4.91e-03   0.004262691923   -1.79e-05  | 0.09838413     0.09884908    +4.73e-03   0.09836647           -1.80e-04
+ 16  0.002402943433   0.002409571387   +2.76e-03   0.002402929848   -5.65e-06  | 0.05545528     0.05560261    +2.66e-03   0.05544966           -1.01e-04
+ 24  0.001069609901   0.001070920616   +1.23e-03   0.001069608708   -1.12e-06  | 0.02468314     0.02471227    +1.18e-03   0.02468202           -4.51e-05
+ 32  0.000601977963   0.000602392847   +6.89e-04   0.000601977751   -3.53e-07  | 0.01389143     0.01390065    +6.64e-04   0.01389108           -2.54e-05
+
+error of the leading droop decreases as N^-3.99 (expected 4); with the N^-4 term as N^-6.00 (expected 6)
+coefficient of N^-4: fitted (N >= 6) 0.433101, predicted pi^2/32 + pi^4/768 = 0.435260
+CEP-grid dependence of the exact spread (grids [49, 97, 193, 721], all containing 0 and pi/2): max range 0.0e+00 deg
+The expression is the leading term of an asymptotic expansion for N >> 1 (relative error 1.1% at N = 8 and 18% at N = 2); it is not an exact two-cycle result.
+wrote data/results/large_N_scaling.json
+--- 6 large-N scaling: OK (5 s)
+
+=== 7 energy-spin relation: scripts/check_energy_spin_relation.py
+a0=0.42  N=2 phi0=0.7 : max|gamma-1-a^2/2| = 3.6e-14, max||Sigma| - f(K_kin)| = 7.0e-08 rad, peak K_kin = 42.6733 keV, peak |Sigma| = 23.1248 deg, same phase: True
+a0=0.42  N=8 phi0=2.0 : max|gamma-1-a^2/2| = 4.6e-14, max||Sigma| - f(K_kin)| = 6.7e-08 rad, peak K_kin = 44.6166 keV, peak |Sigma| = 23.6310 deg, same phase: True
+a0=2.0   N=3 phi0=0.3 : max|gamma-1-a^2/2| = 7.2e-13, max||Sigma| - f(K_kin)| = 1.1e-09 rad, peak K_kin = 1017.1643 keV, peak |Sigma| = 89.9968 deg, same phase: True
+a0=10.0  N=2 phi0=0.0 : max|gamma-1-a^2/2| = 1.3e-11, max||Sigma| - f(K_kin)| = 1.4e-06 rad, peak K_kin = 25549.9475 keV, peak |Sigma| = 158.0446 deg, same phase: True
+energy-spin relation VERIFIED (max deviations 1.3e-11, 1.4e-06 rad; the square root amplifies the integration error of gamma where K_kin -> 0)
+wrote data/results/energy_spin_relation.json
+--- 7 energy-spin relation: OK (2 s)
+
+=== 8 holonomy correction: scripts/analyze_holonomy_correction.py --smoke
+1. reproduce the deposited arbitrary-precision value (full BMT system, mpmath odefun)
+  deposit        env=sin2         d=1     N= 2 phi=0.7            a0=0.42  a_e=0.00115965218  K_az 0.0911458286 (pred 0.0911458333)  K_op 0.0842013852 (pred 0.0842013889)  [0.41 s]
+     dps=20: rho_az = -2.1621751711188622e-08  deposit -2.1621751711206718e-08  |diff| = 1.8e-20;  rotation rel. diff 2.1e-20
+smoke test (|diff| < 1e-18 at 20 digits) PASSED
+--- 8 holonomy correction: OK (2 s)
+
+=== 9 RK4 convergence: scripts/analyze_rk4_convergence.py --smoke
+0. observed orders of the deposited Table II data (end of pulse)
+  deposit: lab-time RK4, end of pulse                        fitted order  4.824 (5 pts) | pairwise:  4.95  4.92  4.86  4.49  3.88  2.52 -2.72  1.76
+  deposit: light-front RK4, end of pulse                     fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00  4.88  3.43  0.60  0.61
+  deposit: Boris-BMT, end of pulse                           fitted order  2.154 (9 pts) | pairwise:  3.08  0.26  1.95  3.28  2.45  2.02  2.00  2.00
+  deposit: Higuera-Cary-BMT, end of pulse                    fitted order  1.998 (9 pts) | pairwise:  1.98  2.00  2.00  2.00  2.00  2.00  2.00  2.00
+1. light-front RK4, surfing electron: end of pulse vs whole trajectory (exact reference)
+  light-front, surfing: end of pulse                         fitted order  4.996 (5 pts) | pairwise:  4.99  5.00  5.00  5.00
+  light-front, surfing: max over trajectory                  fitted order  4.356 (5 pts) | pairwise:  4.91  4.83  3.82  3.89
+     (end-of-pulse errors agree with the deposited column to 1.2e-04 relative for the first 5 step counts; the deposit used a DOP853 reference, here the reference is exact)
+2. light-front RK4, electron initially at rest
+  light-front, at rest: end of pulse                         fitted order  4.994 (4 pts) | pairwise:  4.99  5.00  5.00  5.00
+  light-front, at rest: max over trajectory                  fitted order  4.012 (5 pts) | pairwise:  4.06  4.00  4.00  4.00
+4. laboratory-time RK4, surfing electron: end of pulse vs whole trajectory
+  lab-time, surfing: end of pulse (exact end state)          fitted order  4.914 (4 pts) | pairwise:  4.95  4.92  4.86
+  lab-time, surfing: max over trajectory (DOP853 ref.)       fitted order   3.98 (4 pts) | pairwise:  4.06  3.94  3.94
+     (the DOP853 laboratory-time reference itself is accurate to 2.4e-14 at the end of the pulse)
+
+SUMMARY (fitted orders on errors between 1e-11 and 1e-03)
+  deposit: lab-time RK4, end of pulse                        4.82404715700839
+  deposit: light-front RK4, end of pulse                     4.995865563905288
+  deposit: Boris-BMT, end of pulse                           2.153815023699902
+  deposit: Higuera-Cary-BMT, end of pulse                    1.9984994709248967
+  light-front, surfing: end of pulse                         4.995898445453996
+  light-front, surfing: max over trajectory                  4.356350607277502
+  light-front, at rest: end of pulse                         4.994406134315958
+  light-front, at rest: max over trajectory                  4.011775388874529
+  lab-time, surfing: end of pulse (exact end state)          4.914205515776492
+  lab-time, surfing: max over trajectory (DOP853 ref.)       3.980162780568583
+wrote data/results/rk4_convergence_smoke.json
+--- 9 RK4 convergence: OK (2 s)
+
+=== 10 focused pulse: scripts/validate_focused_pulse.py --smoke
+CEP-induced spread of the peak angle (plane wave): N=2: 0.052789 rad = 3.0246 deg, N=8: 0.003841 rad = 0.2201 deg
+plane-wave limit of the focused integrator (no correction terms): delta_kappa = 1.6e-15, delta_zeta = 7.1e-13  -> numerical floor of the comparison
+all four correction terms vs the full model: difference 6.7e-15
+
+1. electron initially at rest at the focus, on axis (spin along z)
+   N  mode            w0/lam   eps^2     delta_kappa  delta_zeta(rad)  /CEP spread  net rot.(rad)  |du|_final  max|x|/w0  dz/zR
+   2  isodiffracting     2.0  6.33e-03  1.974e-03    1.148e-03       2.18e-02     7.605e-04      7.52e-04   3.97e-02  2.5e-03
+   2  isodiffracting     3.0  2.81e-03  8.973e-04    5.298e-04       1.00e-02     3.552e-04      3.54e-04   2.68e-02  1.2e-03
+   2  isodiffracting     5.0  1.01e-03  3.267e-04    1.944e-04       3.68e-03     1.311e-04      1.31e-04   1.61e-02  4.2e-04
+      scaling with the waist: delta_zeta ~ w0^-1.94, delta_kappa ~ w0^-1.96; delta_zeta/eps^2 = 0.181 ... 0.192
+smoke test PASSED
+--- 10 focused pulse: OK (3 s)
+
+=== 11 Maxwell residuals of the focused field: scripts/check_focused_maxwell.py
+residuals of Maxwell's equations, divided by a0 = 0.42; 40 random points per case (seed 3), finite-difference step 0.02
+model            w0/lambda    4 eps^4    fields     div B   Faraday     Gauss    Ampere  Gauss/4eps^4  Ampere/4eps^4
+isodiffracting         5.0   4.11e-06   1.1e-08   3.7e-10   3.8e-10   2.7e-07   5.2e-06         0.067          1.265
+isodiffracting         7.5   8.11e-07   1.1e-08   2.5e-10   2.5e-10   3.6e-08   1.0e-06         0.044          1.263
+isodiffracting        10.0   2.57e-07   1.1e-08   1.9e-10   1.9e-10   8.4e-09   3.2e-07         0.033          1.263
+isodiffracting        15.0   5.07e-08   1.1e-08   1.3e-10   1.3e-10   1.0e-09   6.4e-08         0.021          1.263
+isodiffracting        20.0   1.60e-08   1.1e-08   9.4e-11   9.4e-11   2.6e-10   2.0e-08         0.016          1.263
+equal_waist            5.0   4.11e-06   1.2e-08   3.1e-10   3.2e-10   7.8e-07   5.8e-06         0.190          1.408
+equal_waist            7.5   8.11e-07   1.2e-08   2.1e-10   2.1e-10   1.0e-07   1.1e-06         0.126          1.406
+equal_waist           10.0   2.57e-07   1.2e-08   1.6e-10   1.6e-10   2.4e-08   3.6e-07         0.095          1.406
+equal_waist           15.0   5.07e-08   1.2e-08   1.1e-10   1.1e-10   3.2e-09   7.1e-08         0.062          1.405
+equal_waist           20.0   1.60e-08   1.2e-08   7.9e-11   7.9e-11   7.3e-10   2.3e-08         0.046          1.405
+
+identities (div B, Faraday): largest residual 3.8e-10; fields against finite differences of the potentials: 1.2e-08
+Gauss:  at most 0.190 x 4 eps^4;   Ampere: between 1.263 and 1.408 x 4 eps^4
+scaling with eps (isodiffracting): Ampere ~ eps^4.00, Gauss ~ eps^5.03
+scaling with eps (equal_waist): Ampere ~ eps^4.00, Gauss ~ eps^5.03
+Maxwell's equations hold through order eps^3 (residuals O(eps^4)): CONFIRMED
+wrote data/results/focused_maxwell.json
+--- 11 Maxwell residuals of the focused field: OK (4 s)
+
+=== 12 deposited network evaluation: scripts/evaluate_deposited_network.py
+deposited main network (a0 = 0.42, N = 2, CEP = 0.7): this evaluation vs the stored figures
+  max_err_gamma          4.731068e-04   stored 4.731068e-04
+  max_err_S              3.898624e-05   stored 3.898624e-05
+  max_abs_uu_minus_1     9.475306e-04   stored 9.475306e-04
+  max_abs_SS_plus_1      3.416490e-05   stored 3.416490e-05
+  max_abs_S_dot_u        2.170277e-05   stored 2.170277e-05
+  largest relative difference 3.1e-11 -> REPRODUCED
+additional quantities (not stored with the deposit):
+  max_err_u                  4.676672e-04
+  max_err_zeta               4.235045e-05
+  max_err_Sigma_rad          3.663055e-05
+  max_err_Sigma_deg          2.098776e-03
+  max_abs_zeta_norm_minus_1  1.705512e-05
+  end of pulse: gamma - 1 = 9.968e-05, max |u| = 4.650e-04, residual Sigma = -9.539e-06 rad = -5.465e-04 deg (exact values: 0)
+documented training times of the deposited networks (s):
+  main        Adam    3853  L-BFGS   1387  total  87.3 min  (8 threads, 69384 weights)
+  ablation    Adam    3991  L-BFGS    477  total  74.5 min  (6 threads, 67336 weights)
+  baseline    Adam    1048  L-BFGS      0  total  17.5 min  (4 threads, 13128 weights)
+  elliptical  Adam    4601  L-BFGS    512  total  85.2 min  (6 threads, 69384 weights)
+wrote data/results/deposited_network_evaluation.json
+--- 12 deposited network evaluation: OK (3 s)
+
+=== 12b holonomy CEP dependence: scripts/check_holonomy_cep_dependence.py
+a0 = 0.42, a_e = 0.02 (inflated), 30 digits
+  N=2 delta=0.5  phi=0.0000: K_az 0.091925916 (closed 0.091927083)  K_op 0.080815231 (closed 0.080815972)  tilt 8.3271e-08 (pred 8.3273e-08)  azimuth of Omega_perp +3.1416
+  N=2 delta=0.5  phi=0.7000: K_az 0.091277645 (closed 0.091278620)  K_op 0.083625223 (closed 0.083625979)  tilt 6.9106e-08 (pred 6.9108e-08)  azimuth of Omega_perp -2.7430
+  N=2 delta=0.5  phi=0.7854: K_az 0.091144863 (closed 0.091145833)  K_op 0.084200630 (closed 0.084201389)  tilt 6.5831e-08 (pred 6.5833e-08)  azimuth of Omega_perp -2.6780
+  N=2 delta=0.5  phi=1.5708: K_az 0.090363441 (closed 0.090364583)  K_op 0.087586030 (closed 0.087586806)  tilt 4.1633e-08 (pred 4.1636e-08)  azimuth of Omega_perp -1.5708
+   -> CEP variation: K_az 1.56e-03 (closed 1.56e-03), K_op 6.77e-03 (closed 6.77e-03), tilt 4.16e-08 rad (max 8.33e-08), azimuth of Omega_perp 5.885 rad
+  N=2 delta=1    phi=0.0000: K_az 0.091144153 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp +3.1416
+  N=2 delta=1    phi=0.7000: K_az 0.091144438 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -2.4416
+  N=2 delta=1    phi=0.7854: K_az 0.091144442 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -2.3562
+  N=2 delta=1    phi=1.5708: K_az 0.091144153 (closed 0.091145833)  K_op 0.084200300 (closed 0.084201389)  tilt 8.2287e-08 (pred 8.2291e-08)  azimuth of Omega_perp -1.5708
+   -> CEP variation: K_az 2.89e-07 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 8.23e-08), azimuth of Omega_perp 5.583 rad
+  N=3 delta=0.5  phi=0.0000: K_az 0.091144801 (closed 0.091145833)  K_op 0.090836203 (closed 0.090837191)  tilt 2.0817e-08 (pred 2.0818e-08)  azimuth of Omega_perp -0.0000
+  N=3 delta=0.5  phi=0.7000: K_az 0.091144809 (closed 0.091145833)  K_op 0.090932269 (closed 0.090933260)  tilt 1.7275e-08 (pred 1.7277e-08)  azimuth of Omega_perp +0.3985
+  N=3 delta=0.5  phi=0.7854: K_az 0.091144809 (closed 0.091145833)  K_op 0.090951941 (closed 0.090952932)  tilt 1.6456e-08 (pred 1.6458e-08)  azimuth of Omega_perp +0.4636
+  N=3 delta=0.5  phi=1.5708: K_az 0.091144801 (closed 0.091145833)  K_op 0.091067679 (closed 0.091068673)  tilt 1.0406e-08 (pred 1.0409e-08)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 7.89e-09 (closed 0.00e+00), K_op 2.31e-04 (closed 2.31e-04), tilt 1.04e-08 rad (max 2.08e-08), azimuth of Omega_perp 1.571 rad
+  N=3 delta=1    phi=0.0000: K_az 0.091144345 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.0000
+  N=3 delta=1    phi=0.7000: K_az 0.091144357 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.7000
+  N=3 delta=1    phi=0.7854: K_az 0.091144357 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +0.7854
+  N=3 delta=1    phi=1.5708: K_az 0.091144345 (closed 0.091145833)  K_op 0.090951505 (closed 0.090952932)  tilt 2.0569e-08 (pred 2.0573e-08)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 1.20e-08 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 2.06e-08), azimuth of Omega_perp 1.571 rad
+  N=4 delta=0.5  phi=0.0000: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 4.6422e-13 (pred 1.5748e-49)  azimuth of Omega_perp +0.0000
+  N=4 delta=0.5  phi=0.7000: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 6.2097e-13 (pred 1.3926e-49)  azimuth of Omega_perp +0.9621
+  N=4 delta=0.5  phi=0.7854: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 6.4841e-13 (pred 2.1755e-49)  azimuth of Omega_perp +1.0400
+  N=4 delta=0.5  phi=1.5708: K_az 0.091144859 (closed 0.091145833)  K_op 0.091144859 (closed 0.091145833)  tilt 7.9081e-13 (pred 1.5881e-49)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 5.17e-14 (closed 0.00e+00), K_op 1.12e-13 (closed 0.00e+00), tilt 3.27e-13 rad (max 7.91e-13), azimuth of Omega_perp 1.571 rad
+  N=4 delta=1    phi=0.0000: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 3.0209e-49)  azimuth of Omega_perp +0.0000
+  N=4 delta=1    phi=0.7000: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.0718e-49)  azimuth of Omega_perp +0.7000
+  N=4 delta=1    phi=0.7854: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.4295e-49)  azimuth of Omega_perp +0.7854
+  N=4 delta=1    phi=1.5708: K_az 0.091144435 (closed 0.091145833)  K_op 0.091144435 (closed 0.091145833)  tilt 1.0108e-12 (pred 1.8805e-49)  azimuth of Omega_perp +1.5708
+   -> CEP variation: K_az 2.78e-17 (closed 0.00e+00), K_op 0.00e+00 (closed 0.00e+00), tilt 0.00e+00 rad (max 1.01e-12), azimuth of Omega_perp 1.571 rad
+wrote data/results/holonomy_cep_dependence.json
+--- 12b holonomy CEP dependence: OK (22 s)
+
+=== 12c unwrapped versus principal angle: scripts/compare_unwrapped_principal.py
+Sigma_unwrap reaches pi (half-turn) at |a_x| = 58.719479; below that the two definitions coincide
+  check: max |arccos(zeta.zeta_i) - Sigma_unwrap| for |a| < 58.719: 9.9e-13 rad
+N = 2: b+ = 1.000000, b- = 0.869619; half-turn first reached at a0 = 58.719
+    a0      Sigma_max(b+) [deg]  D_unwrap [deg]   D_sep [deg]
+     0.10       5.7315           0.74626        0.74626
+     0.42      23.7475           3.02458        3.02458
+     1.00      53.1965           6.13904        6.13904
+     2.00      90.1329           7.99564        7.99564
+     5.00     136.7294           5.84267        5.84267
+    10.00     158.0446           3.37075        3.37075
+    30.00     174.3651           1.39940        1.39940
+    58.00     179.9038           1.09407        1.09407
+    60.00     180.1683           1.09173        0.92344   <- beyond a half-turn
+    62.87     180.5332           1.09054        0.55738   <- beyond a half-turn
+    63.00     180.5493           1.09054        0.54123   <- beyond a half-turn
+   100.00     184.3528           1.20975        0.00000   <- beyond a half-turn
+   300.00     199.1690           2.71341        0.00000   <- beyond a half-turn
+N = 8: b+ = 1.000000, b- = 0.990467; half-turn first reached at a0 = 58.719
+    a0      Sigma_max(b+) [deg]  D_unwrap [deg]   D_sep [deg]
+     0.10       5.7315           0.05455        0.05455
+     0.42      23.7475           0.22007        0.22007
+     1.00      53.1965           0.43842        0.43842
+     2.00      90.1329           0.55007        0.55007
+     5.00     136.7294           0.38297        0.38297
+    10.00     158.0446           0.21835        0.21835
+    30.00     174.3651           0.09220        0.09220
+    58.00     179.9038           0.07472        0.07472
+    60.00     180.1683           0.07473        0.00000   <- beyond a half-turn
+    62.87     180.5332           0.07487        0.00000   <- beyond a half-turn
+    63.00     180.5493           0.07488        0.00000   <- beyond a half-turn
+   100.00     184.3528           0.08539        0.00000   <- beyond a half-turn
+   300.00     199.1690           0.19737        0.00000   <- beyond a half-turn
+wrote data/results/unwrapped_vs_principal.json
+--- 12c unwrapped versus principal angle: OK (2 s)
+
+=== 12d focused-pulse boundaries: scripts/check_focused_boundaries.py --smoke
+1-2. fields at the switching surfaces (approached from inside the pulse), divided by a0
+     jump defect = max(|E_z|, |B_z|, |B_y - E_x|, |B_x + E_y|): zero for a Maxwell-consistent switch-off
+   isodiffracting N=2 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.58e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, focus         end   |A_x|=1.32e-16 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=9.58e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=6.26e-05 max|F|=1.38e-02 defect=5.22e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=6.26e-05 max|F|=1.38e-02 defect=5.22e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam y0=w0/2, focus         start |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=5.21e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=2.33e-03 |Phi|=0.00e+00 max|F|=1.38e-02 defect=5.21e-04 |dE/deta|=4.02e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=6.61e-17 defect=0.00e+00 |dE/deta|=4.44e-02
+   isodiffracting N=2 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=2.15e-16 |Phi|=0.00e+00 max|F|=6.44e-16 defect=0.00e+00 |dE/deta|=4.44e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=9.38e-04 |Phi|=4.14e-05 max|F|=1.84e-02 defect=1.89e-04 |dE/deta|=4.16e-02
+   isodiffracting N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=9.38e-04 |Phi|=4.14e-05 max|F|=1.84e-02 defect=1.89e-04 |dE/deta|=4.16e-02
+   isodiffracting N=8 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.99e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.65e-17 defect=0.00e+00 |dE/deta|=5.99e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=3.91e-06 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=3.91e-06 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam y0=w0/2, focus         start |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=1.46e-04 |Phi|=0.00e+00 max|F|=8.60e-04 defect=3.25e-05 |dE/deta|=2.48e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=0.00e+00 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=3.30e-17 |Phi|=0.00e+00 max|F|=1.98e-16 defect=0.00e+00 |dE/deta|=2.77e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=5.85e-05 |Phi|=2.59e-06 max|F|=1.15e-03 defect=1.18e-05 |dE/deta|=2.61e-03
+   isodiffracting N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=5.85e-05 |Phi|=2.59e-06 max|F|=1.15e-03 defect=1.18e-05 |dE/deta|=2.61e-03
+   equal_waist    N=2 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=2.18e-04 defect=0.00e+00 |dE/deta|=9.58e-02
+   equal_waist    N=2 w0= 5.0 lam on axis, focus         end   |A_x|=1.32e-16 |Phi|=0.00e+00 max|F|=2.18e-04 defect=0.00e+00 |dE/deta|=9.58e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=2.67e-03 max|F|=1.27e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=2.67e-03 max|F|=1.27e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.70e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=9.91e-17 |Phi|=0.00e+00 max|F|=1.70e-04 defect=4.24e-05 |dE/deta|=7.46e-02
+   equal_waist    N=2 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.90e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=3.83e-02 |Phi|=0.00e+00 max|F|=1.90e-02 defect=0.00e+00 |dE/deta|=1.05e-01
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=3.47e-02 |Phi|=8.83e-04 max|F|=1.33e-02 defect=6.38e-04 |dE/deta|=7.95e-02
+   equal_waist    N=2 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=3.47e-02 |Phi|=8.83e-04 max|F|=1.33e-02 defect=6.38e-04 |dE/deta|=7.95e-02
+   equal_waist    N=8 w0= 5.0 lam on axis, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.04e-05 defect=0.00e+00 |dE/deta|=5.99e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=1.04e-05 defect=0.00e+00 |dE/deta|=5.99e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=1.27e-04 max|F|=6.06e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=1.27e-04 max|F|=6.06e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam y0=w0/2, focus         start |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=8.09e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam y0=w0/2, focus         end   |A_x|=0.00e+00 |Phi|=0.00e+00 max|F|=8.09e-06 defect=2.02e-06 |dE/deta|=4.66e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, z0=zR/2       start |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.60e-03
+   equal_waist    N=8 w0= 5.0 lam on axis, z0=zR/2       end   |A_x|=2.43e-03 |Phi|=0.00e+00 max|F|=1.21e-03 defect=0.00e+00 |dE/deta|=6.60e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       start |A_x|=1.96e-03 |Phi|=8.79e-06 max|F|=7.42e-04 defect=6.51e-05 |dE/deta|=4.93e-03
+   equal_waist    N=8 w0= 5.0 lam x0=w0/2, z0=zR/2       end   |A_x|=1.96e-03 |Phi|=8.79e-06 max|F|=7.42e-04 defect=6.51e-05 |dE/deta|=4.93e-03
+   summary: {'on_axis_max_abs_field_over_a0': '2.18e-04', 'on_axis_max_abs_potential_over_a0': '1.32e-16', 'on_axis_max_jump_defect_over_a0': '0.00e+00', 'on_axis_max_abs_dE_deta_over_a0': '9.58e-02', 'off_axis_max_abs_field_over_a0': '1.90e-02', 'off_axis_max_abs_potential_over_a0': '3.83e-02', 'off_axis_max_jump_defect_over_a0': '6.38e-04'}
+
+2b. Maxwell residuals by finite differences (divided by a0) near the switching surfaces
+   truncated                isodiffracting start, 0.05 < eta < 0.5      Gauss 1.5e-10  Ampere 1.7e-08  Faraday 5.9e-12  divB 5.9e-12   (4 eps^4 = 2.6e-07)
+   truncated                isodiffracting interior, 2 < eta < T-2      Gauss 2.8e-09  Ampere 8.9e-08  Faraday 8.5e-12  divB 8.5e-12   (4 eps^4 = 2.6e-07)
+   truncated                isodiffracting end, 0.05 < T-eta < 0.5      Gauss 2.3e-10  Ampere 1.1e-08  Faraday 3.0e-12  divB 3.0e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    start, 0.05 < eta < 0.5      Gauss 1.2e-08  Ampere 1.4e-07  Faraday 5.9e-12  divB 5.9e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    interior, 2 < eta < T-2      Gauss 1.4e-08  Ampere 2.1e-07  Faraday 4.9e-12  divB 4.9e-12   (4 eps^4 = 2.6e-07)
+   truncated                equal_waist    end, 0.05 < T-eta < 0.5      Gauss 4.6e-09  Ampere 2.0e-07  Faraday 3.1e-12  divB 3.1e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting start, 0.05 < eta < 0.5      Gauss 1.2e-03  Ampere 1.2e-03  Faraday 4.2e-08  divB 4.2e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting interior, 2 < eta < T-2      Gauss 1.3e-09  Ampere 1.9e-07  Faraday 6.4e-12  divB 6.4e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 1.9e-03  Ampere 1.9e-03  Faraday 5.5e-09  divB 5.5e-09   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    start, 0.05 < eta < 0.5      Gauss 8.1e-03  Ampere 8.1e-03  Faraday 1.4e-08  divB 1.4e-08   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    interior, 2 < eta < T-2      Gauss 8.9e-09  Ampere 4.2e-07  Faraday 5.4e-12  divB 5.4e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=0.5   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 2.9e-02  Ampere 2.9e-02  Faraday 7.6e-09  divB 7.6e-09   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting start, 0.05 < eta < 0.5      Gauss 1.9e-03  Ampere 1.9e-03  Faraday 4.0e-10  divB 4.0e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting interior, 2 < eta < T-2      Gauss 6.3e-09  Ampere 2.8e-07  Faraday 4.5e-12  divB 4.5e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 3.0e-03  Ampere 3.0e-03  Faraday 8.9e-10  divB 8.9e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    start, 0.05 < eta < 0.5      Gauss 5.4e-03  Ampere 5.4e-03  Faraday 7.2e-10  divB 7.2e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    interior, 2 < eta < T-2      Gauss 2.4e-08  Ampere 3.6e-07  Faraday 3.0e-12  divB 3.0e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=1.0   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 7.5e-03  Ampere 7.5e-03  Faraday 4.8e-10  divB 4.8e-10   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting start, 0.05 < eta < 0.5      Gauss 2.8e-04  Ampere 2.8e-04  Faraday 6.5e-11  divB 6.5e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting interior, 2 < eta < T-2      Gauss 1.5e-09  Ampere 1.1e-07  Faraday 6.6e-12  divB 6.6e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   isodiffracting end, 0.05 < T-eta < 0.5      Gauss 1.5e-04  Ampere 1.5e-04  Faraday 4.2e-11  divB 4.2e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    start, 0.05 < eta < 0.5      Gauss 5.9e-04  Ampere 5.9e-04  Faraday 6.1e-11  divB 6.1e-11   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    interior, 2 < eta < T-2      Gauss 4.7e-09  Ampere 3.2e-07  Faraday 5.7e-12  divB 5.7e-12   (4 eps^4 = 2.6e-07)
+   window A,Phi delta=2.0   equal_waist    end, 0.05 < T-eta < 0.5      Gauss 3.4e-03  Ampere 3.4e-03  Faraday 1.2e-11  divB 8.2e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting start, 0.05 < eta < 0.5      Gauss 9.2e-07  Ampere 6.4e-05  Faraday 4.3e-09  divB 4.3e-09   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting interior, 2 < eta < T-2      Gauss 7.5e-07  Ampere 1.9e-07  Faraday 6.5e-12  divB 6.4e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 7.1e-07  Ampere 1.8e-05  Faraday 1.2e-08  divB 1.2e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    start, 0.05 < eta < 0.5      Gauss 2.3e-06  Ampere 3.3e-04  Faraday 2.4e-08  divB 2.4e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    interior, 2 < eta < T-2      Gauss 4.3e-06  Ampere 3.2e-07  Faraday 4.5e-12  divB 4.5e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=0.5  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 3.5e-06  Ampere 2.0e-04  Faraday 2.7e-08  divB 2.7e-08   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting start, 0.05 < eta < 0.5      Gauss 3.0e-07  Ampere 3.1e-05  Faraday 5.7e-10  divB 5.7e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting interior, 2 < eta < T-2      Gauss 6.7e-07  Ampere 2.0e-07  Faraday 8.1e-12  divB 8.1e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 6.8e-07  Ampere 1.2e-05  Faraday 1.4e-10  divB 1.4e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    start, 0.05 < eta < 0.5      Gauss 1.2e-07  Ampere 5.3e-05  Faraday 5.2e-10  divB 5.2e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    interior, 2 < eta < T-2      Gauss 4.6e-06  Ampere 1.0e-07  Faraday 6.9e-12  divB 6.9e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=1.0  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 2.4e-06  Ampere 1.9e-04  Faraday 3.0e-10  divB 3.0e-10   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting start, 0.05 < eta < 0.5      Gauss 9.1e-09  Ampere 1.1e-05  Faraday 8.4e-11  divB 8.4e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting interior, 2 < eta < T-2      Gauss 7.1e-07  Ampere 2.9e-07  Faraday 1.1e-11  divB 1.1e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  isodiffracting end, 0.05 < T-eta < 0.5      Gauss 2.2e-06  Ampere 1.8e-07  Faraday 3.0e-11  divB 3.0e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    start, 0.05 < eta < 0.5      Gauss 8.3e-09  Ampere 8.7e-06  Faraday 3.4e-11  divB 3.4e-11   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    interior, 2 < eta < T-2      Gauss 2.5e-06  Ampere 3.8e-07  Faraday 7.3e-12  divB 7.3e-12   (4 eps^4 = 2.6e-07)
+   Lorenz window delta=2.0  equal_waist    end, 0.05 < T-eta < 0.5      Gauss 3.5e-06  Ampere 1.3e-05  Faraday 4.5e-11  divB 4.5e-11   (4 eps^4 = 2.6e-07)
+
+4. focused-pulse diagnostics: truncated fields versus potentials switched off smoothly
+   rest, on axis at focus, N=2, isodiffracting, w0=10 lambda
+      truncated               : delta_kappa 8.2061e-05  delta_zeta 4.8981e-05  net 3.3123e-05 rad
+      window A,Phi delta=0.5  : delta_kappa 8.2039e-05 (-0.0%)  delta_zeta 4.8884e-05 (-0.2%)  net 3.2985e-05 rad (-0.4%)
+      Lorenz window delta=0.5 : delta_kappa 8.1643e-05 (-0.5%)  delta_zeta 4.8738e-05 (-0.5%)  net 3.2821e-05 rad (-0.9%)
+   rest, on axis at focus, N=8, isodiffracting, w0=10 lambda
+      truncated               : delta_kappa 6.7602e-05  delta_zeta 1.2346e-04  net 1.7823e-06 rad
+      window A,Phi delta=0.5  : delta_kappa 6.7601e-05 (-0.0%)  delta_zeta 1.2346e-04 (-0.0%)  net 1.7694e-06 rad (-0.7%)
+      Lorenz window delta=0.5 : delta_kappa 6.7577e-05 (-0.0%)  delta_zeta 1.2343e-04 (-0.0%)  net 1.7154e-06 rad (-3.8%)
+
+SUMMARY {'max_abs_rel_change_net_rotation': '3.756e-02', 'max_abs_rel_change_delta_zeta': '4.965e-03', 'max_abs_rel_change_delta_kappa': '5.089e-03', 'max_abs_change_net_rotation_rad': '3.016e-07'}
+wrote data/results/focused_boundaries_smoke.json
+--- 12d focused-pulse boundaries: OK (5 s)
+
+=== 13 ablation training (smoke budget): scripts/run_invariant_ablation.py --smoke --variants A D --workers 2
+smoke_inv: 2 runs requested, 2 to do, 2 workers x 1 thread(s)
+[      0s] started A seed 0 (pid 4920)
+[      0s] started D seed 0 (pid 4921)
+[     20s] finished A seed 0 rc=0
+[     20s] finished D seed 0 rc=0
+all runs complete in 20 s
+--- 13 ablation training (smoke budget): OK (20 s)
+
+=== 14 ablation summary (smoke runs): scripts/summarize_invariant_ablation.py --config invariant_ablation_smoke
+2 finished runs of 4 requested; seeds per variant: A: [0], B: [], C: [], D: [0]
+THE STUDY IS INCOMPLETE: the summary below covers the finished runs only.
+
+FINAL NETWORKS (after the L-BFGS polish): median [min, max] over seeds
+variant                                            max_err_gamma                         max_err_u                         max_err_S                      max_err_zeta                 max_err_Sigma_deg                max_abs_uu_minus_1                 max_abs_SS_plus_1                   max_abs_S_dot_u
+A: both penalties                6.02e-02 [6.0e-02,6.0e-02]   2.47e-01 [2.5e-01,2.5e-01]   2.86e-01 [2.9e-01,2.9e-01]   2.72e-01 [2.7e-01,2.7e-01]   1.56e+01 [1.6e+01,1.6e+01]   2.06e-02 [2.1e-02,2.1e-02]   4.93e-03 [4.9e-03,4.9e-03]   4.76e-02 [4.8e-02,4.8e-02]
+D: no invariant penalties        7.25e-02 [7.3e-02,7.3e-02]   2.67e-01 [2.7e-01,2.7e-01]   2.91e-01 [2.9e-01,2.9e-01]   2.71e-01 [2.7e-01,2.7e-01]   1.52e+01 [1.5e+01,1.5e+01]   3.22e-02 [3.2e-02,3.2e-02]   2.37e-01 [2.4e-01,2.4e-01]   1.77e-02 [1.8e-02,1.8e-02]
+
+training time (s), median [min, max]; runs were executed concurrently as single-thread processes:
+  A: 13 [13, 13]  (Adam 11, L-BFGS 2)
+  D: 13 [13, 13]  (Adam 11, L-BFGS 2)
+
+ratio of medians relative to variant A (>1: worse than with both penalties); * = ranges over seeds overlap;
+(k/n) = number of seeds for which the variant is more accurate than A at the same seed
+                     max_err_gamma               max_err_u               max_err_S            max_err_zeta       max_err_Sigma_deg      max_abs_uu_minus_1       max_abs_SS_plus_1         max_abs_S_dot_u
+D / A                1.21  (0/1)            1.08  (0/1)            1.02  (0/1)            1.00  (1/1)            0.97  (1/1)            1.56  (0/1)           48.11  (0/1)            0.37  (1/1) 
+
+variant A, seed 0 (this rerun) against the deposited main network of lfspin v1.1.1:
+  max_err_gamma          rerun 6.020e-02   deposit 4.731e-04
+  max_err_S              rerun 2.864e-01   deposit 3.899e-05
+  max_abs_uu_minus_1     rerun 2.063e-02   deposit 9.475e-04
+  max_abs_SS_plus_1      rerun 4.925e-03   deposit 3.416e-05
+  max_abs_S_dot_u        rerun 4.763e-02   deposit 2.170e-05
+manuscript-layout tables NOT written: 28644.734248994133 does not fit the plain-number table format (the layout is meant for trained networks)
+wrote data/results/smoke_inv_summary.json, smoke_inv_runs.csv
+--- 14 ablation summary (smoke runs): OK (3 s)
+[SKIPPED] 15 figures: figures are made from full results only; smoke outputs are not plotted
+[SKIPPED] 16 manuscript numbers: the number check compares the manuscript with full results only
+
+=== 17 unit tests: -m unittest discover -s tests -p test_*.py
+...........F..ssssssssssss...........................
+======================================================================
+FAIL: test_step_zero_reproduces_the_deposited_run (test_pinn_ablation.TestMaskedLoss.test_step_zero_reproduces_the_deposited_run)
+The loss before the first update depends only on the seeded initialization and collocation
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/smoketest/pkg/tests/test_pinn_ablation.py", line 38, in test_step_zero_reproduces_the_deposited_run
+    np.testing.assert_allclose(h[0][1:4], dep[1:4], rtol=1e-8)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-08, atol=0
+
+Mismatched elements: 1 / 3 (33.3%)
+Mismatch at index:
+ [2]: 0.020603380499530363 (ACTUAL), 0.02060338148598241 (DESIRED)
+Max absolute difference among violations: 9.86452049e-10
+Max relative difference among violations: 4.78781626e-08
+ ACTUAL: array([3.272279e+01, 6.620354e-02, 2.060338e-02])
+ DESIRED: array([3.272279e+01, 6.620354e-02, 2.060338e-02])
+
+----------------------------------------------------------------------
+Ran 53 tests in 5.219s
+
+FAILED (failures=1, skipped=12)
+--- 17 unit tests: FAILED (8 s)
+
+==============================================================================
+  OK       0 deposit integrity
+  OK       1 units  (4.3 s)
+  OK       2 quantum parameter  (16.6 s)
+  OK       3 radiation reaction  (2.4 s)
+  SKIPPED  3a radiation fit sensitivity  -- post-processes the full radiation-reaction result only; smoke outputs are not results
+  OK       4 general initial conditions  (2.7 s)
+  OK       5 CEP spread versus a0  (2.9 s)
+  OK       6 large-N scaling  (5.0 s)
+  OK       7 energy-spin relation  (2.3 s)
+  OK       8 holonomy correction  (2.2 s)
+  OK       9 RK4 convergence  (2.4 s)
+  OK       10 focused pulse  (3.3 s)
+  OK       11 Maxwell residuals of the focused field  (3.6 s)
+  OK       12 deposited network evaluation  (2.9 s)
+  OK       12b holonomy CEP dependence  (21.7 s)
+  OK       12c unwrapped versus principal angle  (2.2 s)
+  OK       12d focused-pulse boundaries  (5.0 s)
+  OK       13 ablation training (smoke budget)  (20.0 s)
+  OK       14 ablation summary (smoke runs)  (2.8 s)
+  SKIPPED  15 figures  -- figures are made from full results only; smoke outputs are not plotted
+  SKIPPED  16 manuscript numbers  -- the number check compares the manuscript with full results only
+  FAILED   17 unit tests  (7.7 s)
+total wall time 110 s
+FAILED STEPS: ['17 unit tests']
